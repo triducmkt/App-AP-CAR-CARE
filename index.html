@@ -1260,6 +1260,76 @@
     /* =========================================================================
        KHOẢNG GIỮA SIDEBAR: 7 NÚT SHORTCUT PHÒNG BAN (GRADIENT HOVER & CLICK)
        ========================================================================= */
+    
+    /* ACTION DROPDOWN VỚI 400MS DELAY & SELECTION GUARD (SME OS V14) */
+    .media-thumb-card.is-selected {
+      outline: 2px solid #0066FF !important;
+      box-shadow: 0 0 12px rgba(0, 102, 255, 0.5) !important;
+    }
+    .media-list-table tbody tr.is-selected {
+      background: rgba(0, 102, 255, 0.16) !important;
+      outline: 1.5px solid #0066FF !important;
+    }
+    .ap-media-action-dropdown-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .ap-media-action-dropdown-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 6px;
+      min-width: 175px;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ap-media-action-dropdown-menu.is-open {
+      display: flex;
+      pointer-events: auto;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ap-media-action-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: #F8FAFC;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+    .ap-media-action-item:hover {
+      background: rgba(0, 102, 255, 0.16);
+      color: #60A5FA;
+    }
+    .ap-media-action-item.is-danger:hover {
+      background: rgba(244, 63, 94, 0.22);
+      color: #FB7185;
+    }
+    .ap-media-action-item svg {
+      flex-shrink: 0;
+    }
+
     .ap-sidebar-middle-zone {
       display: flex;
       flex-direction: column;
@@ -4384,11 +4454,58 @@
                 </div>
 
                 <div>
+                  <!-- THANH CLIPBOARD DÁN TỆP TỐI GIẢN (MINIMALIST CLIPBOARD ACTION BAR) -->
+                  <div id="mediaClipboardBar" style="display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; margin-bottom: 8px; border-radius: 10px; background: rgba(0, 102, 255, 0.08); border: 1px dashed rgba(0, 102, 255, 0.4); font-size: 11.5px;">
+                    <div style="display: flex; align-items: center; gap: 6px; overflow: hidden; min-width: 0;">
+                      <span id="clipboardActionIcon" style="font-size: 13px;">📋</span>
+                      <span id="clipboardItemText" style="color: var(--ap-text-heading); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;">Đang sao chép tệp...</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                      <button type="button" id="btnExecutePasteMedia" onclick="window.executePasteMediaItem()" class="btn-dark-glass" style="height: 27px; padding: 0 10px; font-size: 11px; font-weight: 700; background: linear-gradient(135deg, #0066FF 0%, #0A6CFF 100%); color: #FFF; border: none; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" title="Dán tệp này vào thư mục đang chọn">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                        <span>Dán vào đây</span>
+                      </button>
+                      <button type="button" onclick="window.cancelMediaClipboard()" class="btn-dark-glass" style="height: 27px; width: 27px; padding: 0; font-size: 11px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: var(--ap-text-muted); cursor: pointer;" title="Hủy thao tác">✕</button>
+                    </div>
+                  </div>
+
                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                     <div style="display: flex; align-items: center; gap: 8px;">
                       <span style="font-size: 12px; font-weight: 700; color: var(--ap-text-heading);">Tệp trong thư mục:</span>
                     </div>
                     <div style="display: flex; align-items: center; gap: 6px;">
+                      <!-- NÚT THU GỌN THAO TÁC CƠ BẢN (HOVER VỚI DELAY 400MS) -->
+                      <div class="ap-media-action-dropdown-wrapper" id="mediaActionDropdownWrapper" onmouseenter="window.handleMediaActionMenuEnter()" onmouseleave="window.handleMediaActionMenuLeave()">
+                        <button type="button" id="btnMediaActionDropdown" class="btn-dark-glass" style="padding: 4px 10px; font-size: 11px; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; cursor: pointer; border-radius: 8px; border: 1px solid rgba(0, 102, 255, 0.35); background: rgba(0, 102, 255, 0.08); color: #60A5FA;" title="Thao tác nhanh trên tệp hoặc thư mục đang chọn">
+                          <span style="font-size: 12px;">⚡</span>
+                          <span>Thao tác</span>
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div id="mediaActionMenu" class="ap-media-action-dropdown-menu" onmouseenter="window.handleMediaActionMenuEnter()" onmouseleave="window.handleMediaActionMenuLeave()">
+                          <button type="button" class="ap-media-action-item" onclick="window.triggerMediaToolbarAction('rename')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            <span>Đổi tên</span>
+                          </button>
+                          <button type="button" class="ap-media-action-item" onclick="window.triggerMediaToolbarAction('copy')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span>Sao chép</span>
+                          </button>
+                          <button type="button" class="ap-media-action-item" onclick="window.triggerMediaToolbarAction('move')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"></polyline><polyline points="9 5 12 2 15 5"></polyline><polyline points="15 19 12 22 9 19"></polyline><polyline points="19 9 22 12 19 15"></polyline><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line></svg>
+                            <span>Di chuyển</span>
+                          </button>
+                          <button type="button" class="ap-media-action-item" onclick="window.triggerMediaToolbarAction('paste')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+                            <span>Dán vào đây</span>
+                          </button>
+                          <div id="sepMediaActionDelete" style="height: 1px; background: rgba(255, 255, 255, 0.08); margin: 3px 0; display: none;"></div>
+                          <button type="button" id="btnMediaActionDelete" class="ap-media-action-item is-danger" style="display: none;" onclick="window.triggerMediaToolbarAction('delete')">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            <span>Xóa</span>
+                          </button>
+                        </div>
+                      </div>
+
                       <button type="button" id="btnMediaViewThumb" class="btn-dark-glass ap-media-view-btn-active" onclick="window.setMediaExplorerViewMode('grid')" style="padding: 4px 8px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;" title="Chế độ Lưới (Thumbnail)">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                         <span>Lưới</span>
@@ -5594,6 +5711,38 @@
     </main>
 
     <!-- MODAL XEM TRỰC TIẾP TỆP MEDIA (VIDEO & HÌNH ẢNH) -->
+    
+    <!-- MODAL ĐỔI TÊN TỆP / THƯ MỤC DRIVE (MINIMALISM) -->
+    <div class="modal-overlay" id="modalRenameMediaItem" role="dialog" aria-modal="true" aria-hidden="true" style="z-index: 10001; display: none; align-items: center; justify-content: center;">
+      <div class="modal-card" style="max-width: 380px; width: 90vw; padding: 22px; border-radius: 16px; background: var(--ap-card-bg); border: 1px solid var(--ap-card-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: left;">
+        <div style="font-size: 15px; font-weight: 800; color: var(--ap-text-heading); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 18px;">✏️</span>
+          <span>Đổi tên tệp / thư mục</span>
+        </div>
+        <div id="renameMediaItemSubtitle" style="font-size: 12px; color: var(--ap-text-muted); margin-bottom: 12px; word-break: break-all;">Tên hiện tại: ...</div>
+        <input type="text" id="inputRenameMediaName" class="ap-sidebar-mini-input" style="width: 100%; height: 38px; border-radius: 10px; margin-bottom: 16px; padding: 0 10px; font-size: 13px;" placeholder="Nhập tên mới..." onkeydown="if(event.key==='Enter')window.executeRenameMediaItem()" />
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn-dark-glass" onclick="window.closeRenameMediaModal()" style="padding: 7px 14px; font-size: 12px;">Hủy</button>
+          <button type="button" id="btnDoRenameMedia" onclick="window.executeRenameMediaItem()" class="btn-dark-glass" style="padding: 7px 16px; font-size: 12px; font-weight: 700; background: linear-gradient(135deg, #0066FF 0%, #0A6CFF 100%); color: #FFF; border: none; border-radius: 8px; cursor: pointer;">Lưu tên mới</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN XÓA TỆP DRIVE (MINIMALISM) -->
+    <div class="modal-overlay" id="modalConfirmDeleteMedia" role="dialog" aria-modal="true" aria-hidden="true" style="z-index: 10001; display: none; align-items: center; justify-content: center;">
+      <div class="modal-card" style="max-width: 360px; width: 90vw; padding: 22px; border-radius: 16px; background: var(--ap-card-bg); border: 1px solid var(--ap-card-border); box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center;">
+        <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(225, 29, 72, 0.12); color: #E11D48; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        </div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--ap-text-heading); margin-bottom: 6px;">Xác nhận xóa tệp?</div>
+        <div id="confirmDeleteMediaItemName" style="font-size: 12px; color: var(--ap-text-muted); margin-bottom: 18px; word-break: break-all; line-height: 1.5;">Tệp này sẽ được chuyển vào thùng rác Google Drive.</div>
+        <div style="display: flex; gap: 8px; justify-content: center;">
+          <button type="button" onclick="window.closeConfirmDeleteMediaModal()" class="btn-dark-glass" style="flex: 1; height: 34px; font-size: 12px; border-radius: 8px; cursor: pointer;">Hủy</button>
+          <button type="button" id="btnDoDeleteMedia" onclick="window.executeDeleteMediaItem()" class="btn-dark-glass" style="flex: 1; height: 34px; font-size: 12px; font-weight: 700; background: linear-gradient(135deg, #FA2253 0%, #E11D48 100%); color: #FFF; border: none; border-radius: 8px; cursor: pointer;">Xóa ngay</button>
+        </div>
+      </div>
+    </div>
+
     <div class="modal-overlay" id="apMediaViewerModal" role="dialog" aria-modal="true" aria-hidden="true" style="z-index: 10000;">
       <div class="modal-card" style="max-width: 860px; width: 92vw; padding: 20px; border-radius: 18px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; background: var(--ap-card-bg); border: 1px solid var(--ap-card-border); box-shadow: 0 20px 60px rgba(0,0,0,0.6);">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--ap-border-subtle); padding-bottom: 12px; margin-bottom: 14px;">
@@ -5678,6 +5827,7 @@
         users: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
         box: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>',
         wallet: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+        trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>',
         shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>',
         grip: '<svg width="12" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>',
         settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>',
@@ -5730,6 +5880,7 @@
         { deptId: 'DEPT_INV',  code: 'KHO',   name: 'Kho & Mua Hàng',      subLabel: 'Tồn kho & Vật tư Focal',       icon: 'box',       enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kế toán', 'Kĩ thuật viên', 'ADMIN_CEO'] },
         { deptId: 'DEPT_FIN',  code: 'FIN',   name: 'Kế Toán & Tài Chính', subLabel: 'Đối soát & Sổ quỹ',            icon: 'wallet',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Kế toán', 'ADMIN_CEO'] },
         { deptId: 'DEPT_OPS',  code: 'OPS',   name: 'Bảo Vệ & Ca Trực',    subLabel: 'Cổng xe 10s & Checklist',      icon: 'shield',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kĩ thuật viên', 'ADMIN_CEO'] },
+        { deptId: 'PERM_MEDIA_DELETE', code: 'DEL-MEDIA', name: 'Xóa Tệp & Thư Mục Media', subLabel: 'Quyền xóa tệp/thư mục vào thùng rác Drive (Chỉ Admin & CEO)', icon: 'trash', enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] },
         { deptId: 'SETTINGS',  code: 'ADMIN', name: 'Cài Đặt Hệ Thống',    subLabel: 'Phân quyền & Giao diện',       icon: 'settings',  enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] }
       ];
 
@@ -6489,7 +6640,7 @@
 
         for (var i = 0; i < list.length; i++) {
           var d = list[i];
-          if (d.deptId === 'SETTINGS') continue; // Cài đặt hệ thống được điều khiển riêng ở đáy sidebar
+          if (d.deptId === 'SETTINGS' || (d.deptId && d.deptId.indexOf('PERM_') === 0)) continue; // Cài đặt hệ thống được điều khiển riêng ở đáy sidebar
           var hasAccess = isMasterAdmin ? (d.enabled !== false) : (d.enabled && ((d.allowedRoles || []).indexOf(roleCode) !== -1 || (d.allowedRoles || []).indexOf(rName) !== -1));
           if (!hasAccess) continue;
 
@@ -9525,10 +9676,12 @@
         var container = document.getElementById('mediaFilesContainer');
         if (!container) return;
 
-        if (!currentMediaExplorerFilesList || !currentMediaExplorerFilesList.length) {
-          renderEmptyFolderContainer();
-          return;
-        }
+        var mainRootId = (function () {
+          try { return localStorage.getItem('AP_MKT_DRIVE_MAIN_ID') || ''; } catch (e) { return ''; }
+        })() || (document.getElementById('inputDriveMainFolderUrl') ? (document.getElementById('inputDriveMainFolderUrl').value.match(/[-\w]{25,}/) ? document.getElementById('inputDriveMainFolderUrl').value.match(/[-\w]{25,}/)[0] : '') : '') || (document.getElementById('selMediaParentFolder') && document.getElementById('selMediaParentFolder').options[0] ? document.getElementById('selMediaParentFolder').options[0].value : '') || '';
+
+        var currentFolderId = window.apCurrentSelectedFolderId || (document.getElementById('selMediaParentFolder') ? document.getElementById('selMediaParentFolder').value : '') || '';
+        var isAtRoot = (!currentFolderId || currentFolderId === mainRootId);
 
         var sortedFiles = getSortedMediaFiles();
         var curCol = window.apMediaSortState.column;
@@ -9548,15 +9701,37 @@
         var folderSvgSmall = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
         var folderSvgBig = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
 
+        // CHẾ ĐỘ DANH SÁCH (LIST VIEW)
         if (apCurrentMediaViewMode === 'list') {
           var htmlList = '<div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">';
           htmlList += '<table class="media-list-table" style="width:100%;table-layout:fixed;border-collapse:collapse;">';
           htmlList += '<thead><tr>';
-          htmlList += '<th class="ap-col-name" style="width:40%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'name\')" title="Bấm để sắp xếp theo tên"><span class="ap-th-wrap"><span>TỆP</span> ' + getSortIcon('name') + '</span></th>';
-          htmlList += '<th class="ap-col-ext" style="width:18%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'ext\')" title="Bấm để sắp xếp theo đuôi file"><span class="ap-th-wrap"><span>ĐUÔI<br class="ap-br-mobile"/>TỆP</span> ' + getSortIcon('ext') + '</span></th>';
-          htmlList += '<th class="ap-col-size" style="width:18%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'size\')" title="Bấm để sắp xếp theo dung lượng"><span class="ap-th-wrap"><span>DUNG<br class="ap-br-mobile"/>LƯỢNG</span> ' + getSortIcon('size') + '</span></th>';
-          htmlList += '<th class="ap-col-time" style="width:24%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'time\')" title="Bấm để sắp xếp theo thời gian (từ cao đến thấp: phút, giờ, ngày, tháng, năm)"><span class="ap-th-wrap"><span>THỜI<br class="ap-br-mobile"/>GIAN</span> ' + getSortIcon('time') + '</span></th>';
+          htmlList += '<th class="ap-col-name" style="width:48%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'name\')" title="Bấm để sắp xếp theo tên"><span class="ap-th-wrap"><span>TỆP / THƯ MỤC</span> ' + getSortIcon('name') + '</span></th>';
+          htmlList += '<th class="ap-col-ext" style="width:16%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'ext\')" title="Bấm để sắp xếp theo đuôi file"><span class="ap-th-wrap"><span>LOẠI</span> ' + getSortIcon('ext') + '</span></th>';
+          htmlList += '<th class="ap-col-size" style="width:16%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'size\')" title="Bấm để sắp xếp theo dung lượng"><span class="ap-th-wrap"><span>DUNG LƯỢNG</span> ' + getSortIcon('size') + '</span></th>';
+          htmlList += '<th class="ap-col-time" style="width:20%;cursor:pointer;user-select:none;" onclick="window.sortMediaList(\'time\')" title="Bấm để sắp xếp theo thời gian"><span class="ap-th-wrap"><span>THỜI GIAN</span> ' + getSortIcon('time') + '</span></th>';
           htmlList += '</tr></thead><tbody>';
+
+          // DÒNG ĐẦU TIÊN CỐ ĐỊNH: NÚT QUAY RA
+          if (isAtRoot) {
+            htmlList += '<tr style="opacity:0.38;cursor:not-allowed;background:rgba(255,255,255,0.02);user-select:none;" title="Đang ở thư mục cha cao nhất (không thể quay ra)">' +
+              '<td colspan="4" style="padding:9px 12px;color:#94A3B8;font-size:12px;font-weight:600;">' +
+                '<span style="display:inline-flex;align-items:center;gap:8px;">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>' +
+                  '<span>.. Quay ra (Đang ở thư mục cha gốc)</span>' +
+                '</span>' +
+              '</td>' +
+            '</tr>';
+          } else {
+            htmlList += '<tr onclick="window.navigateMediaToParentFolder()" style="cursor:pointer;background:rgba(0,102,255,0.08);transition:background 0.15s ease;" title="Bấm để quay trở ra thư mục cha">' +
+              '<td colspan="4" style="padding:9px 12px;color:#38BDF8;font-size:12px;font-weight:700;">' +
+                '<span style="display:inline-flex;align-items:center;gap:8px;">' +
+                  '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>' +
+                  '<span>.. Quay ra thư mục cha</span>' +
+                '</span>' +
+              '</td>' +
+            '</tr>';
+          }
 
           sortedFiles.forEach(function (f) {
             var isFolder = (f.isFolder === true) || (f.mimeType && f.mimeType.indexOf('folder') !== -1) || (f.mimeType === 'application/vnd.google-apps.folder') || (f.size === 'Thư mục');
@@ -9570,7 +9745,9 @@
             var extColor = isFolder ? '#F59E0B' : (isVid ? '#60A5FA' : (isImg ? '#34D399' : '#A78BFA'));
             var extBg = isFolder ? 'rgba(245, 158, 11, 0.15)' : (isVid ? 'rgba(96, 165, 250, 0.12)' : (isImg ? 'rgba(52, 211, 153, 0.12)' : 'rgba(167, 139, 250, 0.12)'));
 
-            htmlList += '<tr style="cursor:pointer;transition:background 0.15s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', ' + (isFolder ? 'true' : 'false') + ', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="' + (isFolder ? ('Bấm để mở thư mục ' + f.name) : 'Bấm vào dòng để xem trực tiếp file') + '">';
+            var isSelected = (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileId === f.id);
+
+            htmlList += '<tr class="' + (isSelected ? 'is-selected' : '') + '" data-file-id="' + f.id + '" style="cursor:pointer;transition:all 0.15s ease;" onclick="window.handleMediaItemClick(event, \'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', ' + (isFolder ? 'true' : 'false') + ', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" ondblclick="window.handleMediaItemDblClick(\'' + encodeURIComponent(f.id) + '\', ' + (isFolder ? 'true' : 'false') + ', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="' + (isFolder ? ('Bấm để chọn; Bấm đúp để mở thư mục ' + f.name) : ('Bấm để chọn; Bấm đúp để xem tệp ' + f.name)) + '">';
 
             // Cột 1: TỆP
             htmlList += '<td style="overflow:hidden;">';
@@ -9582,11 +9759,10 @@
             } else {
               htmlList += '<div style="width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ap-text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>';
             }
-            htmlList += '<span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ap-text-heading);font-size:12px;">' + (isFolder ? ('📁 ' + f.name) : f.name) + '</span>';
-            htmlList += '</div>';
-            htmlList += '</td>';
+            htmlList += '<span style="font-size:12px;font-weight:600;color:var(--ap-text-heading);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + f.name + '</span>';
+            htmlList += '</div></td>';
 
-            // Cột 2: ĐUÔI TỆP
+            // Cột 2: LOẠI TỆP
             htmlList += '<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">';
             htmlList += '<span style="display:inline-block;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:700;font-family:var(--font-mono, monospace);background:' + extBg + ';color:' + extColor + ';">' + extBadge + '</span>';
             htmlList += '</td>';
@@ -9594,71 +9770,536 @@
             // Cột 3: DUNG LƯỢNG
             htmlList += '<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--ap-text-muted);font-family:var(--font-mono, monospace);">' + sizeText + '</td>';
 
-            // Cột 4: THỜI GIAN (Phút, Giờ, Ngày, Tháng, Năm)
+            // Cột 4: THỜI GIAN
             htmlList += '<td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--ap-text-muted);font-family:var(--font-mono, monospace);">' + timeText + '</td>';
-
             htmlList += '</tr>';
           });
 
           htmlList += '</tbody></table></div>';
           container.innerHTML = htmlList;
-
-        } else {
-          // LƯỚI THUMBNAIL TỶ LỆ 1:1 (GRID VIEW)
-          var htmlGrid = '<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(95px, 1fr));gap:10px;align-items:start;">';
-          sortedFiles.forEach(function (f) {
-            var isFolder = (f.isFolder === true) || (f.mimeType && f.mimeType.indexOf('folder') !== -1) || (f.mimeType === 'application/vnd.google-apps.folder') || (f.size === 'Thư mục');
-            var isVid = !isFolder && ((f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name));
-            var isImg = !isFolder && ((f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
-            var lh3 = f.lh3Url || ('https://lh3.googleusercontent.com/d/' + f.id);
-            var iconBadge = '';
-
-            if (isFolder) {
-              htmlGrid += '<div class="media-thumb-card" style="aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(245,158,11,0.35);overflow:hidden;position:relative;background:rgba(245,158,11,0.06);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', true, false, false)" title="Bấm để mở thư mục ' + f.name + '">';
-              htmlGrid += folderSvgBig;
-              htmlGrid += '<span style="position:absolute;top:5px;left:5px;background:#F59E0B;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">THƯ MỤC</span>';
-              htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.88);color:#FDE68A;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">📁 ' + f.name + '</div>';
-              htmlGrid += '</div>';
-              return;
-            }
-
-            if (isVid) {
-              iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#0066FF;color:#FFF;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">▶ VIDEO</span>';
-            } else if (isImg) {
-              iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#10B981;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">ẢNH</span>';
-            }
-
-            htmlGrid += '<div class="media-thumb-card" style="aspect-ratio:1/1;border-radius:10px;border:1px solid var(--ap-border-subtle);overflow:hidden;position:relative;background:rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', false, ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="Bấm để xem trực tiếp hoặc chọn file">';
-            if (isVid || isImg) {
-              htmlGrid += '<img src="' + lh3 + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.src=\'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\';" />';
-            } else {
-              htmlGrid += '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ap-text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
-            }
-            htmlGrid += iconBadge;
-            htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.85);color:#F8FAFC;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">' + f.name + '</div>';
-            htmlGrid += '</div>';
-          });
-          htmlGrid += '</div>';
-          container.innerHTML = htmlGrid;
+          return;
         }
+
+        // CHẾ ĐỘ LƯỚI (GRID VIEW)
+        var htmlGrid = '<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(90px, 1fr));gap:8px;padding:4px;">';
+
+        // PHẦN TỬ CỐ ĐỊNH 0: NÚT QUAY RA
+        if (isAtRoot) {
+          htmlGrid += '<div class="media-thumb-card card-back-nav is-disabled" style="aspect-ratio:1/1;border-radius:10px;border:1.5px dashed rgba(148,163,184,0.35);background:rgba(255,255,255,0.03);color:#94A3B8;opacity:0.38;cursor:not-allowed;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;user-select:none;box-sizing:border-box;" title="Đang ở thư mục cha cao nhất (không thể quay ra)">' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>' +
+            '<span style="font-size:10px;font-weight:700;letter-spacing:0.3px;">Quay ra</span>' +
+          '</div>';
+        } else {
+          htmlGrid += '<div class="media-thumb-card card-back-nav is-active" onclick="window.navigateMediaToParentFolder()" style="aspect-ratio:1/1;border-radius:10px;border:1.5px solid rgba(0,102,255,0.65);background:rgba(0,102,255,0.1);color:#FFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;transition:all 0.2s cubic-bezier(0.16,1,0.3,1);box-sizing:border-box;" title="Bấm để quay trở ra thư mục cha">' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>' +
+            '<span style="font-size:10.5px;font-weight:800;color:#38BDF8;letter-spacing:0.3px;">Quay ra</span>' +
+          '</div>';
+        }
+
+        if (sortedFiles.length === 0) {
+          htmlGrid += '</div>';
+          htmlGrid += '<div style="text-align:center;padding:24px 10px;color:var(--ap-text-muted);font-size:12px;">' +
+            '<div style="font-size:24px;margin-bottom:6px;">📂</div>' +
+            '<div>Thư mục hiện tại chưa có tệp nào.</div>' +
+          '</div>';
+          container.innerHTML = htmlGrid;
+          return;
+        }
+
+        sortedFiles.forEach(function (f) {
+          var isFolder = (f.isFolder === true) || (f.mimeType && f.mimeType.indexOf('folder') !== -1) || (f.mimeType === 'application/vnd.google-apps.folder') || (f.size === 'Thư mục');
+          var isVid = !isFolder && ((f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name));
+          var isImg = !isFolder && ((f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
+          var lh3 = f.lh3Url || ('https://lh3.googleusercontent.com/d/' + f.id);
+          var iconBadge = '';
+
+          var isSelected = (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileId === f.id);
+
+          if (isFolder) {
+            htmlGrid += '<div class="media-thumb-card' + (isSelected ? ' is-selected' : '') + '" data-file-id="' + f.id + '" style="aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(245,158,11,0.35);overflow:hidden;position:relative;background:rgba(245,158,11,0.06);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;box-sizing:border-box;" onclick="window.handleMediaItemClick(event, \'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', true, false, false)" ondblclick="window.handleMediaItemDblClick(\'' + encodeURIComponent(f.id) + '\', true)" title="Bấm để chọn; Bấm đúp để mở thư mục ' + f.name + '">';
+            htmlGrid += folderSvgBig;
+            htmlGrid += '<span style="position:absolute;top:5px;left:5px;background:#F59E0B;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">THƯ MỤC</span>';
+            htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.88);color:#FDE68A;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">📁 ' + f.name + '</div>';
+            htmlGrid += '</div>';
+            return;
+          }
+
+          if (isVid) {
+            iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#0066FF;color:#FFF;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">▶ VIDEO</span>';
+          } else if (isImg) {
+            iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#10B981;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">ẢNH</span>';
+          }
+
+          htmlGrid += '<div class="media-thumb-card' + (isSelected ? ' is-selected' : '') + '" data-file-id="' + f.id + '" style="aspect-ratio:1/1;border-radius:10px;border:1px solid var(--ap-border-subtle);overflow:hidden;position:relative;background:rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;box-sizing:border-box;" onclick="window.handleMediaItemClick(event, \'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', false, ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" ondblclick="window.handleMediaItemDblClick(\'' + encodeURIComponent(f.id) + '\', false, ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="Bấm để chọn; Bấm đúp để xem tệp ' + f.name + '">';
+          if (isVid || isImg) {
+            htmlGrid += '<img src="' + lh3 + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.src=\'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\';" />';
+          } else {
+            htmlGrid += '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ap-text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>';
+          }
+          htmlGrid += iconBadge;
+          htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.85);color:#F8FAFC;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">' + f.name + '</div>';
+          htmlGrid += '</div>';
+        });
+        htmlGrid += '</div>';
+        container.innerHTML = htmlGrid;
       }
       window.renderCurrentMediaExplorerView = renderCurrentMediaExplorerView;
 
-      window.handleMediaItemClick = function (encodedId, encodedName, isFolder, isVid, isImg) {
-        var fid = decodeURIComponent(encodedId || '');
-        var fname = decodeURIComponent(encodedName || '');
-        if (isFolder) {
-          showPublishToast('Đang mở thư mục: ' + fname, 'info');
-          if (typeof window.syncMediaFolderSelection === 'function') {
-            window.syncMediaFolderSelection(fid);
-          } else {
-            window.loadMediaFolderFiles(fid);
+      /* =========================================================================
+         BỘ ĐIỀU KHIỂN MENU THAO TÁC (DROPDOWN HOVER VỚI DELAY 400MS & SELECTION GUARD)
+         ========================================================================= */
+      // HÀM KIỂM TRA QUYỀN XÓA TỆP / THƯ MỤC DRIVE
+      window.canUserDeleteMedia = function () {
+        var user = (AppStore && AppStore.state && AppStore.state.currentUser) || {};
+        var roleCode = user.roleCode || '';
+        var roleName = (user.role || '').trim();
+        var uName = (user.username || '').toUpperCase();
+        var isMaster = (roleCode === 'ADMIN_CEO' || roleCode === 'CEO_FOUNDER' || uName === 'DUC' || (typeof window.isCurrentUserMasterAdmin === 'function' && window.isCurrentUserMasterAdmin()));
+
+        // 1. Admin tổng và CEO luôn có quyền tuyệt đối
+        if (isMaster || roleCode === 'CEO' || roleName.toLowerCase().indexOf('ceo') !== -1 || roleName.toLowerCase().indexOf('giám đốc') !== -1 || roleName.toLowerCase().indexOf('admin') !== -1) {
+          return true;
+        }
+
+        // 2. Tra cứu cấu hình ma trận cấp quyền
+        var list = (AppStore && AppStore.state && AppStore.state.deptAccessConfig) || DEFAULT_DEPT_ACCESS_MATRIX;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].deptId === 'PERM_MEDIA_DELETE') {
+            if (list[i].enabled === false) return false;
+            var allowed = list[i].allowedRoles || [];
+            return (allowed.indexOf(roleCode) !== -1 || allowed.indexOf(roleName) !== -1);
           }
+        }
+        return false;
+      };
+
+      var mediaActionMenuTimer = null;
+      window.handleMediaActionMenuEnter = function () {
+        if (mediaActionMenuTimer) {
+          clearTimeout(mediaActionMenuTimer);
+          mediaActionMenuTimer = null;
+        }
+        var menu = document.getElementById('mediaActionMenu');
+        if (menu) {
+          // Kiểm soát ẩn/hiện nút Xóa theo quyền Admin tổng & CEO
+          var canDel = window.canUserDeleteMedia();
+          var btnDel = document.getElementById('btnMediaActionDelete');
+          var sepDel = document.getElementById('sepMediaActionDelete');
+          if (btnDel) btnDel.style.display = canDel ? 'flex' : 'none';
+          if (sepDel) sepDel.style.display = canDel ? 'block' : 'none';
+          menu.classList.add('is-open');
+        }
+      };
+
+      window.handleMediaActionMenuLeave = function () {
+        if (mediaActionMenuTimer) clearTimeout(mediaActionMenuTimer);
+        mediaActionMenuTimer = setTimeout(function () {
+          var menu = document.getElementById('mediaActionMenu');
+          if (menu) menu.classList.remove('is-open');
+        }, 400); // 400ms delay chống tắt đột ngột
+      };
+
+      // ĐIỀU PHỐI TÁC VỤ TỪ TOOLBAR VỚI SELECTION GUARD
+      window.triggerMediaToolbarAction = function (action) {
+        var menu = document.getElementById('mediaActionMenu');
+        if (menu) menu.classList.remove('is-open');
+
+        var item = window.apCurrentSelectedItem;
+        var curFolderId = window.apCurrentSelectedFolderId || (document.getElementById('selMediaParentFolder') ? document.getElementById('selMediaParentFolder').value : '') || '';
+
+        if (action === 'paste') {
+          if (!window.apMediaClipboard) {
+            showPublishToast('Chưa có tệp nào trong bộ nhớ tạm để dán! Vui lòng chọn tệp và bấm Sao chép hoặc Di chuyển trước.', 'warning');
+            return;
+          }
+          window.executePasteMediaItem();
           return;
         }
-        var mime = isVid ? 'video/mp4' : (isImg ? 'image/jpeg' : 'application/octet-stream');
-        window.openMediaPreviewModal(fid, fname, mime);
+
+        // Với Đổi tên, Sao chép, Di chuyển, Xóa -> BẮT BUỘC ĐÃ SELECT FILE HOẶC FOLDER
+        if (!item || !item.fileId) {
+          showPublishToast('Vui lòng chọn file hoặc thư mục trong khu vực duyệt file để thực hiện!', 'warning');
+          return;
+        }
+
+        if (action === 'rename') {
+          window.openRenameMediaModal(item.fileId, item.fileName, item.isFolder);
+        } else if (action === 'copy') {
+          window.apMediaClipboard = {
+            action: 'copy',
+            fileId: item.fileId,
+            fileName: item.fileName,
+            isFolder: item.isFolder,
+            sourceFolderId: curFolderId
+          };
+          window.updateMediaClipboardBarUI();
+          showPublishToast('Đã sao chép "' + item.fileName + '". Hãy chọn thư mục đích và chọn Dán!', 'info');
+        } else if (action === 'move') {
+          window.apMediaClipboard = {
+            action: 'move',
+            fileId: item.fileId,
+            fileName: item.fileName,
+            isFolder: item.isFolder,
+            sourceFolderId: curFolderId
+          };
+          window.updateMediaClipboardBarUI();
+          showPublishToast('Đã chọn di chuyển "' + item.fileName + '". Hãy chọn thư mục đích và chọn Dán!', 'info');
+        } else if (action === 'delete') {
+          if (!window.canUserDeleteMedia()) {
+            showPublishToast('Bạn không có quyền xóa tệp / thư mục. Chỉ Admin tổng & CEO mới được thực hiện!', 'error');
+            return;
+          }
+          window.confirmDeleteMediaItem(null, item.fileId, encodeURIComponent(item.fileName), item.isFolder);
+        }
       };
+
+      // CẬP NHẬT THANH CLIPBOARD DÁN
+      window.updateMediaClipboardBarUI = function () {
+        var bar = document.getElementById('mediaClipboardBar');
+        var textEl = document.getElementById('clipboardItemText');
+        var iconEl = document.getElementById('clipboardActionIcon');
+        if (!bar) return;
+
+        var cb = window.apMediaClipboard;
+        if (!cb || !cb.fileId) {
+          bar.style.display = 'none';
+          return;
+        }
+
+        if (iconEl) iconEl.textContent = cb.action === 'move' ? '✂️' : '📋';
+        if (textEl) {
+          textEl.textContent = (cb.action === 'move' ? 'Di chuyển: ' : 'Sao chép: ') + cb.fileName;
+        }
+        bar.style.display = 'flex';
+      };
+
+      window.cancelMediaClipboard = function () {
+        window.apMediaClipboard = null;
+        window.updateMediaClipboardBarUI();
+        showPublishToast('Đã hủy thao tác bộ nhớ tạm.', 'info');
+      };
+
+      // THỰC THI DÁN TỆP / THƯ MỤC
+      window.executePasteMediaItem = function () {
+        var cb = window.apMediaClipboard;
+        if (!cb || !cb.fileId) {
+          showPublishToast('Không có tệp nào trong bộ nhớ tạm để dán!', 'warning');
+          return;
+        }
+
+        var targetFolderId = window.apCurrentSelectedFolderId || (document.getElementById('selMediaParentFolder') ? document.getElementById('selMediaParentFolder').value : '') || '';
+        if (!targetFolderId) {
+          showPublishToast('Vui lòng chọn thư mục đích hợp lệ trước khi dán!', 'warning');
+          return;
+        }
+
+        if (cb.isFolder && cb.fileId === targetFolderId) {
+          showPublishToast('Không thể dán thư mục vào chính nó!', 'error');
+          return;
+        }
+
+        var btn = document.getElementById('btnExecutePasteMedia');
+        if (btn) {
+          btn.disabled = true;
+          btn.innerHTML = '<span>Đang dán...</span>';
+        }
+
+        function onPasteSuccess(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg><span>Dán vào đây</span>';
+          }
+          if (res && res.success) {
+            showPublishToast('Thành công: ' + (res.message || 'Đã dán tệp vào thư mục!'), 'success');
+            if (cb.action === 'move') {
+              window.apMediaClipboard = null;
+              window.updateMediaClipboardBarUI();
+            }
+            window.loadMediaFolderFiles(targetFolderId);
+            if (typeof window.loadMediaFolderTree === 'function') {
+              window.loadMediaFolderTree(true, targetFolderId);
+            }
+          } else {
+            showPublishToast('Lỗi dán tệp: ' + ((res && res.error) || 'Thất bại'), 'error');
+          }
+        }
+
+        function onPasteFailure(err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg><span>Dán vào đây</span>';
+          }
+          showPublishToast('Lỗi kết nối khi dán: ' + (err ? err.toString() : 'Thất bại'), 'error');
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          if (cb.action === 'copy') {
+            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).copyMediaDriveItem(cb.fileId, targetFolderId, cb.isFolder);
+          } else {
+            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).moveMediaDriveItem(cb.fileId, targetFolderId, cb.sourceFolderId, cb.isFolder);
+          }
+        } else {
+          showPublishToast('Môi trường cục bộ: Đã giả lập dán tệp thành công!', 'success');
+          if (cb.action === 'move') {
+            window.apMediaClipboard = null;
+            window.updateMediaClipboardBarUI();
+          }
+        }
+      };
+
+      /* =========================================================================
+         MODAL ĐỔI TÊN TỆP / THƯ MỤC
+         ========================================================================= */
+      window.openRenameMediaModal = function (fileId, fileName, isFolder) {
+        window.apPendingRenameItem = { fileId: fileId, fileName: fileName, isFolder: isFolder === true };
+        var modal = document.getElementById('modalRenameMediaItem');
+        var input = document.getElementById('inputRenameMediaName');
+        var sub = document.getElementById('renameMediaItemSubtitle');
+        if (sub) sub.textContent = 'Tên hiện tại: ' + fileName;
+        if (input) input.value = fileName;
+        if (modal) {
+          modal.style.display = 'flex';
+          modal.classList.add('active');
+        }
+        setTimeout(function () {
+          if (input) {
+            input.focus();
+            var dotIdx = fileName.lastIndexOf('.');
+            if (!isFolder && dotIdx > 0) {
+              input.setSelectionRange(0, dotIdx);
+            } else {
+              input.select();
+            }
+          }
+        }, 120);
+      };
+
+      window.closeRenameMediaModal = function () {
+        var modal = document.getElementById('modalRenameMediaItem');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+        window.apPendingRenameItem = null;
+      };
+
+      window.executeRenameMediaItem = function () {
+        var item = window.apPendingRenameItem;
+        if (!item || !item.fileId) {
+          window.closeRenameMediaModal();
+          return;
+        }
+
+        var input = document.getElementById('inputRenameMediaName');
+        var newName = (input ? input.value : '').trim();
+        if (!newName) {
+          showPublishToast('Vui lòng nhập tên mới!', 'warning');
+          return;
+        }
+        if (newName === item.fileName) {
+          window.closeRenameMediaModal();
+          return;
+        }
+
+        var btn = document.getElementById('btnDoRenameMedia');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Đang lưu...';
+        }
+
+        function onRenameDone(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Lưu tên mới';
+          }
+          window.closeRenameMediaModal();
+          if (res && res.success) {
+            showPublishToast('Đã đổi tên thành "' + newName + '"!', 'success');
+            if (Array.isArray(window.currentMediaExplorerFilesList)) {
+              window.currentMediaExplorerFilesList.forEach(function (f) {
+                if (f.id === item.fileId) f.name = newName;
+              });
+              if (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileId === item.fileId) {
+                window.apCurrentSelectedItem.fileName = newName;
+              }
+              renderCurrentMediaExplorerView();
+            }
+            if (item.isFolder && typeof window.loadMediaFolderTree === 'function') {
+              window.loadMediaFolderTree(true);
+            }
+          } else {
+            showPublishToast('Lỗi đổi tên: ' + ((res && res.error) || 'Thất bại'), 'error');
+          }
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(onRenameDone)
+            .withFailureHandler(function (err) {
+              if (btn) { btn.disabled = false; btn.textContent = 'Lưu tên mới'; }
+              window.closeRenameMediaModal();
+              showPublishToast('Lỗi kết nối khi đổi tên: ' + (err ? err.toString() : 'Thất bại'), 'error');
+            })
+            .renameMediaDriveItem(item.fileId, newName, item.isFolder);
+        } else {
+          onRenameDone({ success: true });
+        }
+      };
+
+      /* =========================================================================
+         XÁC NHẬN & THỰC THI XÓA TỆP / THƯ MỤC (FIX LỖI XÓA FILE DRIVE)
+         ========================================================================= */
+      window.confirmDeleteMediaItem = function (event, itemId, encodedName, isFolder) {
+        if (event && event.stopPropagation) event.stopPropagation();
+        var name = decodeURIComponent(encodedName || '');
+        window.apPendingDeleteItem = { fileId: itemId, fileName: name, isFolder: isFolder === true };
+        var modal = document.getElementById('modalConfirmDeleteMedia');
+        var nameEl = document.getElementById('confirmDeleteMediaItemName');
+        if (nameEl) {
+          nameEl.textContent = 'Bạn có chắc chắn muốn xóa ' + (isFolder ? 'thư mục' : 'tệp') + ' "' + name + '" vào thùng rác Google Drive?';
+        }
+        if (modal) {
+          modal.style.display = 'flex';
+          modal.classList.add('active');
+        }
+      };
+
+      window.closeConfirmDeleteMediaModal = function () {
+        var modal = document.getElementById('modalConfirmDeleteMedia');
+        if (modal) {
+          modal.classList.remove('active');
+          modal.style.display = 'none';
+        }
+        window.apPendingDeleteItem = null;
+      };
+
+      window.executeDeleteMediaItem = function () {
+        var item = window.apPendingDeleteItem;
+        if (!item || !item.fileId) {
+          window.closeConfirmDeleteMediaModal();
+          return;
+        }
+
+        var curFolderId = window.apCurrentSelectedFolderId || (document.getElementById('selMediaParentFolder') ? document.getElementById('selMediaParentFolder').value : '') || '';
+
+        var btn = document.getElementById('btnDoDeleteMedia');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Đang xóa...';
+        }
+
+        function onDeleteDone(res) {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Xóa ngay';
+          }
+          window.closeConfirmDeleteMediaModal();
+          if (res && res.success) {
+            showPublishToast('Đã xóa thành công "' + item.fileName + '"!', 'success');
+            if (Array.isArray(window.currentMediaExplorerFilesList)) {
+              window.currentMediaExplorerFilesList = window.currentMediaExplorerFilesList.filter(function (x) {
+                return x.id !== item.fileId;
+              });
+              if (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileId === item.fileId) {
+                window.apCurrentSelectedItem = null;
+              }
+              renderCurrentMediaExplorerView();
+            }
+            if (item.isFolder && typeof window.loadMediaFolderTree === 'function') {
+              window.loadMediaFolderTree(true);
+            }
+          } else {
+            showPublishToast('Không thể xóa: ' + ((res && res.error) || 'Thất bại'), 'error');
+          }
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          var userRole = (AppStore && AppStore.state && AppStore.state.currentUser && AppStore.state.currentUser.roleCode) || '';
+          google.script.run
+            .withSuccessHandler(onDeleteDone)
+            .withFailureHandler(function (err) {
+              if (btn) { btn.disabled = false; btn.textContent = 'Xóa ngay'; }
+              window.closeConfirmDeleteMediaModal();
+              showPublishToast('Lỗi xóa: ' + (err ? err.toString() : 'Thất bại'), 'error');
+            })
+            .deleteMediaDriveItem(item.fileId, item.isFolder, curFolderId, userRole);
+        } else {
+          onDeleteDone({ success: true });
+        }
+      };
+
+      // ĐIỀU HƯỚNG QUAY TRỞ RA THƯ MỤC CHA
+      window.navigateMediaToParentFolder = function () {
+        var mainRootId = (function () {
+          try { return localStorage.getItem('AP_MKT_DRIVE_MAIN_ID') || ''; } catch (e) { return ''; }
+        })() || (document.getElementById('inputDriveMainFolderUrl') ? (document.getElementById('inputDriveMainFolderUrl').value.match(/[-\w]{25,}/) ? document.getElementById('inputDriveMainFolderUrl').value.match(/[-\w]{25,}/)[0] : '') : '') || (document.getElementById('selMediaParentFolder') && document.getElementById('selMediaParentFolder').options[0] ? document.getElementById('selMediaParentFolder').options[0].value : '') || '';
+
+        var currentId = window.apCurrentSelectedFolderId || (document.getElementById('selMediaParentFolder') ? document.getElementById('selMediaParentFolder').value : '') || '';
+
+        if (!currentId || currentId === mainRootId) {
+          showPublishToast('Đang ở thư mục cha cao nhất rồi!', 'info');
+          return;
+        }
+
+        var parentTargetId = mainRootId;
+        if (Array.isArray(window.apMediaFolderTreeMap)) {
+          var foundNode = window.apMediaFolderTreeMap.find(function (n) { return n.id === currentId; });
+          if (foundNode && foundNode.parentId) {
+            parentTargetId = foundNode.parentId;
+          }
+        }
+
+        window.syncMediaFolderSelection(parentTargetId);
+      };
+
+      /* =========================================================================
+         XỬ LÝ CLICK CHỌN (SELECT) & BẤM ĐÚP MỞ TỆP / THƯ MỤC
+         ========================================================================= */
+      window.handleMediaItemClick = function (event, encodedId, encodedName, isFolder, isVid, isImg) {
+        if (event && event.stopPropagation) event.stopPropagation();
+        var fid = decodeURIComponent(encodedId || '');
+        var fname = decodeURIComponent(encodedName || '');
+
+        var wasAlreadySelected = (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileId === fid);
+
+        window.apCurrentSelectedItem = {
+          fileId: fid,
+          fileName: fname,
+          isFolder: isFolder === true,
+          isVid: isVid === true,
+          isImg: isImg === true
+        };
+
+        // Cập nhật class .is-selected trực tiếp trên DOM
+        document.querySelectorAll('.media-thumb-card, .media-list-table tbody tr').forEach(function (el) {
+          el.classList.remove('is-selected');
+        });
+        var activeEl = document.querySelector('[data-file-id="' + fid + '"]');
+        if (activeEl) activeEl.classList.add('is-selected');
+
+        // Nếu người dùng click lần thứ hai vào item đã chọn sẵn -> Mở thư mục hoặc xem tệp
+        if (wasAlreadySelected) {
+          if (isFolder) {
+            showPublishToast('Đang mở thư mục: ' + fname, 'info');
+            window.syncMediaFolderSelection(fid);
+          } else {
+            var mime = isVid ? 'video/mp4' : (isImg ? 'image/jpeg' : 'application/octet-stream');
+            window.openMediaPreviewModal(fid, fname, mime);
+          }
+        }
+      };
+
+      window.handleMediaItemDblClick = function (encodedId, isFolder, isVid, isImg) {
+        var fid = decodeURIComponent(encodedId || '');
+        if (isFolder) {
+          window.syncMediaFolderSelection(fid);
+        } else {
+          var fname = (window.apCurrentSelectedItem && window.apCurrentSelectedItem.fileName) || '';
+          var mime = isVid ? 'video/mp4' : (isImg ? 'image/jpeg' : 'application/octet-stream');
+          window.openMediaPreviewModal(fid, fname, mime);
+        }
+      };
+
       window.handleMediaFileSelectClick = window.handleMediaItemClick;
 
       window.copyMediaFileLH3 = function (encodedId, encodedName) {
