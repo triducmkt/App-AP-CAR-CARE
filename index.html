@@ -9353,10 +9353,12 @@
 
       function renderMediaFilesGrid(filesList) {
         currentMediaExplorerFilesList = Array.isArray(filesList) ? filesList : [];
+        window.currentMediaExplorerFilesList = currentMediaExplorerFilesList;
         var badge = document.getElementById('badgeFolderTotalFiles');
         if (badge) badge.textContent = currentMediaExplorerFilesList.length + ' tệp';
         renderCurrentMediaExplorerView();
       }
+      window.renderMediaFilesGrid = renderMediaFilesGrid;
 
       /* =========================================================================
          SẮP XẾP & HIỂN THỊ KHO MEDIA (LOGIC SORT THỜI GIAN ƯU TIÊN CAO ĐẾN THẤP)
@@ -9608,6 +9610,7 @@
           container.innerHTML = htmlGrid;
         }
       }
+      window.renderCurrentMediaExplorerView = renderCurrentMediaExplorerView;
 
       window.handleMediaItemClick = function (encodedId, encodedName, isFolder, isVid, isImg) {
         var fid = decodeURIComponent(encodedId || '');
