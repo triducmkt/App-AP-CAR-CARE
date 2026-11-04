@@ -3973,14 +3973,15 @@
           <div class="ap-role-switcher-box" title="Chuyển đổi góc nhìn để kiểm thử phân quyền ẩn/hiện Phòng ban & Cài đặt Admin">
             <span class="ap-role-switcher-label">Góc nhìn:</span>
             <select id="selRolePreviewSwitcher" class="ap-role-switcher-select">
-              <option value="ADMIN_CEO">Admin / Ban Giám Đốc (Toàn quyền)</option>
-              <option value="MKT">Nhân sự Marketing (TT-MKT)</option>
-              <option value="SALE">Cố vấn Dịch vụ &amp; Sale (CVDV)</option>
-              <option value="TECH">Kỹ thuật viên &amp; Quản đốc (KTV)</option>
-              <option value="HR">Nhân sự &amp; Đào tạo (HR - AP Education)</option>
-              <option value="INV">Thủ kho &amp; Mua hàng (SKU)</option>
-              <option value="FIN">Kế toán &amp; Kiểm toán (KTNB)</option>
-              <option value="OPS">Bảo vệ Cổng &amp; Ca trực (OPS)</option>
+              <option value="ADMIN_CEO">Admin &amp; CEO (Chung)</option>
+              <option value="Admin">Admin (Quản trị tối cao)</option>
+              <option value="CEO">CEO (Giám đốc điều hành)</option>
+              <option value="Quản lý">Quản lý / Trưởng phòng</option>
+              <option value="Sale">Kinh doanh &amp; CVDV</option>
+              <option value="Kĩ thuật viên">Kĩ thuật viên &amp; Thợ thi công</option>
+              <option value="Kế toán">Kế toán &amp; Tài chính</option>
+              <option value="Freelancer">Freelancer &amp; CTV Content</option>
+              <option value="Khách lạ">Khách lạ / Trải nghiệm</option>
             </select>
           </div>
 
@@ -5391,7 +5392,7 @@
               <div class="panel-section-title">
                 <span class="panel-label">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                  <span>BẬT / TẮT (TOGGLE ON/OFF) &amp; DROPDOWN MULTISELECT PHÂN QUYỀN 8 SECTION PHÒNG BAN</span>
+                  <span>BẬT / TẮT (TOGGLE ON/OFF) &amp; DROPDOWN MULTISELECT PHÂN QUYỀN PHÒNG BAN &amp; CÀI ĐẶT HỆ THỐNG</span>
                 </span>
                 <span class="char-badge">Tắt Toggle sẽ ẩn ngay nút Shortcut ở Sidebar Trang Home</span>
               </div>
@@ -5734,7 +5735,8 @@
         { deptId: 'DEPT_HR',   code: 'HR-ĐT', name: 'Phòng HR - Đào Tạo',  subLabel: 'Nhân sự 6 tầng & Học viện AP', icon: 'users',     enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kế toán', 'ADMIN_CEO'] },
         { deptId: 'DEPT_INV',  code: 'KHO',   name: 'Kho & Mua Hàng',      subLabel: 'Tồn kho & Vật tư Focal',       icon: 'box',       enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kế toán', 'Kĩ thuật viên', 'ADMIN_CEO'] },
         { deptId: 'DEPT_FIN',  code: 'FIN',   name: 'Kế Toán & Tài Chính', subLabel: 'Đối soát & Sổ quỹ',            icon: 'wallet',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Kế toán', 'ADMIN_CEO'] },
-        { deptId: 'DEPT_OPS',  code: 'OPS',   name: 'Bảo Vệ & Ca Trực',    subLabel: 'Cổng xe 10s & Checklist',      icon: 'shield',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kĩ thuật viên', 'ADMIN_CEO'] }
+        { deptId: 'DEPT_OPS',  code: 'OPS',   name: 'Bảo Vệ & Ca Trực',    subLabel: 'Cổng xe 10s & Checklist',      icon: 'shield',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kĩ thuật viên', 'ADMIN_CEO'] },
+        { deptId: 'SETTINGS',  code: 'ADMIN', name: 'Cài Đặt Hệ Thống',    subLabel: 'Phân quyền & Giao diện',       icon: 'settings',  enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] }
       ];
 
       var DEPT_TITLES_MAP = {
@@ -6073,11 +6075,29 @@
 
         switchDepartment: function (deptId) {
           var roleCode = this.state.currentUser.roleCode || 'ADMIN_CEO';
-          if (deptId === 'SETTINGS' && roleCode !== 'ADMIN_CEO') {
-            showPublishToast('Chỉ quyền Admin / Ban Giám Đốc mới được mở Cài Đặt Hệ Thống.', 'error');
-            return;
-          }
-          if (deptId !== 'SETTINGS' && !canUserAccessDepartment(deptId, roleCode)) {
+          var rName = (this.state.currentUser.role || '').trim();
+          var isMaster = (roleCode === 'ADMIN_CEO' || roleCode === 'CEO_FOUNDER');
+
+          if (deptId === 'SETTINGS') {
+            var cfgList = this.state.deptAccessConfig || DEFAULT_DEPT_ACCESS_MATRIX;
+            var setCfg = null;
+            for (var sc = 0; sc < cfgList.length; sc++) {
+              if (cfgList[sc].deptId === 'SETTINGS') { setCfg = cfgList[sc]; break; }
+            }
+            var canAccessSet = false;
+            if (setCfg && setCfg.enabled !== false) {
+              if (isMaster) {
+                canAccessSet = true;
+              } else {
+                var allowedR = setCfg.allowedRoles || ['Admin', 'CEO', 'ADMIN_CEO'];
+                canAccessSet = (allowedR.indexOf(roleCode) !== -1 || allowedR.indexOf(rName) !== -1);
+              }
+            }
+            if (!canAccessSet) {
+              showPublishToast('Chức năng Cài Đặt Hệ Thống đang tắt hoặc bạn chưa được phân quyền truy cập.', 'error');
+              return;
+            }
+          } else if (!canUserAccessDepartment(deptId, roleCode)) {
             showPublishToast('Phòng ban này đang ẩn hoặc chưa cấp quyền cho vị trí của bạn.', 'error');
             return;
           }
@@ -6243,7 +6263,7 @@
           var id = orderArray[j];
           var deptObj = mapById[id];
           if (deptObj) {
-            var hasAccess = isMasterAdmin ? (deptObj.enabled !== false) : (deptObj.enabled && (deptObj.allowedRoles || []).indexOf(roleCode) !== -1);
+            var hasAccess = isMasterAdmin ? (deptObj.enabled !== false) : (deptObj.enabled && ((deptObj.allowedRoles || []).indexOf(roleCode) !== -1 || (deptObj.allowedRoles || []).indexOf(rName) !== -1));
             if (hasAccess) {
               sorted.push(deptObj);
               prunedOrderArray.push(id);
@@ -6262,7 +6282,7 @@
           if (Object.prototype.hasOwnProperty.call(mapById, remId)) {
             var remObj = mapById[remId];
             sorted.push(remObj);
-            var remHasAccess = isMasterAdmin ? (remObj.enabled !== false) : (remObj.enabled && (remObj.allowedRoles || []).indexOf(roleCode) !== -1);
+            var remHasAccess = isMasterAdmin ? (remObj.enabled !== false) : (remObj.enabled && ((remObj.allowedRoles || []).indexOf(roleCode) !== -1 || (remObj.allowedRoles || []).indexOf(rName) !== -1));
             if (remHasAccess) {
               prunedOrderArray.push(remId);
             }
@@ -6432,21 +6452,19 @@
       }
 
       function canUserAccessDepartment(deptId, roleCode) {
-        var uName = (AppStore.state.currentUser.username || '').toUpperCase();
         var rName = (AppStore.state.currentUser.role || '').trim();
         var rCode = roleCode || AppStore.state.currentUser.roleCode || '';
-        if (rCode === 'ADMIN_CEO' || rCode === 'CEO_FOUNDER' || rName === 'Admin' || rName === 'CEO' || uName === 'DUC' || uName === 'LOC') {
-          return true;
-        }
+        var isMaster = (rCode === 'ADMIN_CEO' || rCode === 'CEO_FOUNDER');
         var list = AppStore.state.deptAccessConfig || DEFAULT_DEPT_ACCESS_MATRIX;
         for (var i = 0; i < list.length; i++) {
           if (list[i].deptId === deptId) {
             if (!list[i].enabled) return false;
+            if (isMaster) return true;
             var allowed = list[i].allowedRoles || [];
             return (allowed.indexOf(rCode) !== -1 || allowed.indexOf(rName) !== -1);
           }
         }
-        return true;
+        return isMaster;
       }
 
       function renderSidebarDepartmentShortcuts() {
@@ -6460,7 +6478,7 @@
         var roleCode = AppStore.state.currentUser.roleCode || 'ADMIN_CEO';
         var list = sanitizeDeptAccessConfig(AppStore.state.deptAccessConfig || DEFAULT_DEPT_ACCESS_MATRIX);
         AppStore.state.deptAccessConfig = list;
-        var isMasterAdmin = (roleCode === 'ADMIN_CEO' || roleCode === 'CEO_FOUNDER' || rName === 'Admin' || rName === 'CEO' || uName === 'DUC' || uName === 'LOC');
+        var isMasterAdmin = (roleCode === 'ADMIN_CEO' || roleCode === 'CEO_FOUNDER');
         var html = '';
         var visibleCount = 0;
         var firstVisibleDept = null;
@@ -6468,7 +6486,8 @@
 
         for (var i = 0; i < list.length; i++) {
           var d = list[i];
-          var hasAccess = isMasterAdmin ? (d.enabled !== false) : (d.enabled && (d.allowedRoles || []).indexOf(roleCode) !== -1);
+          if (d.deptId === 'SETTINGS') continue; // Cài đặt hệ thống được điều khiển riêng ở đáy sidebar
+          var hasAccess = isMasterAdmin ? (d.enabled !== false) : (d.enabled && ((d.allowedRoles || []).indexOf(roleCode) !== -1 || (d.allowedRoles || []).indexOf(rName) !== -1));
           if (!hasAccess) continue;
 
           visibleCount++;
@@ -6495,17 +6514,35 @@
 
         navEl.innerHTML = html;
 
-        var isAdmin = (roleCode === 'ADMIN_CEO');
-        if (btnSettingsSidebar) btnSettingsSidebar.style.display = isAdmin ? 'flex' : 'none';
-        if (btnSettingsTopbar) btnSettingsTopbar.style.display = isAdmin ? 'inline-flex' : 'none';
+        // KIỂM SOÁT BẬT/TẮT & PHÂN QUYỀN NÚT CÀI ĐẶT HỆ THỐNG Ở ĐÁY SIDEBAR VÀ TOPBAR
+        var settingsConfig = null;
+        for (var s = 0; s < list.length; s++) {
+          if (list[s].deptId === 'SETTINGS') {
+            settingsConfig = list[s];
+            break;
+          }
+        }
+        var canAccessSettings = false;
+        if (settingsConfig && settingsConfig.enabled !== false) {
+          if (isMasterAdmin) {
+            canAccessSettings = true;
+          } else {
+            var allowedSettingsRoles = settingsConfig.allowedRoles || ['Admin', 'CEO', 'ADMIN_CEO'];
+            canAccessSettings = (allowedSettingsRoles.indexOf(roleCode) !== -1 || allowedSettingsRoles.indexOf(rName) !== -1);
+          }
+        }
+
+        if (btnSettingsSidebar) btnSettingsSidebar.style.display = canAccessSettings ? 'flex' : 'none';
+        if (btnSettingsTopbar) btnSettingsTopbar.style.display = canAccessSettings ? 'inline-flex' : 'none';
 
         var curDept = AppStore.state.activeDepartment || firstVisibleDept || 'DEPT_MKT';
         var hasActivePane = !!document.querySelector('.ap-dept-pane.active');
-        if (!hasActivePane || (curDept === 'SETTINGS' && !isAdmin) || (!isMasterAdmin && !canUserAccessDepartment(curDept, roleCode))) {
-          curDept = (curDept === 'SETTINGS' && isAdmin) ? 'SETTINGS' : (firstVisibleDept || 'DEPT_MKT');
+        if (!hasActivePane || (curDept === 'SETTINGS' && !canAccessSettings) || (!isMasterAdmin && !canUserAccessDepartment(curDept, roleCode))) {
+          curDept = (curDept === 'SETTINGS' && canAccessSettings) ? 'SETTINGS' : (firstVisibleDept || 'DEPT_MKT');
         }
         AppStore.switchDepartment(curDept);
       }
+      window.renderSidebarDepartmentShortcuts = renderSidebarDepartmentShortcuts;
 
       /* =========================================================================
          5. RENDER BẢNG TOGGLE ON/OFF & DROPDOWN MULTISELECT TRONG CÀI ĐẶT ADMIN
@@ -6574,6 +6611,7 @@
 
         container.innerHTML = html;
       }
+      window.renderSettingsDeptAccessMatrix = renderSettingsDeptAccessMatrix;
 
       window.toggleDeptVisibilitySwitch = function (deptId) {
         var list = AppStore.state.deptAccessConfig;
@@ -6634,7 +6672,7 @@
       if (btnSaveAcl) {
         btnSaveAcl.addEventListener('click', function () {
           persistDeptAccessLocal();
-          showPublishToast('Đã lưu cấu hình Bật/Tắt & Phân quyền 7 Phòng Ban.', 'success');
+          showPublishToast('Đã lưu cấu hình Bật/Tắt & Phân quyền Hệ thống & Phòng ban.', 'success');
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
               .withSuccessHandler(function () {})
@@ -10350,9 +10388,31 @@
               .withSuccessHandler(function (res) {
                 if (btnSubmit) btnSubmit.disabled = false;
                 if (res && (res.status === 'success' || res.success || res.ok)) {
-                  var uObj = (res.user && typeof res.user === 'object')
-                    ? res.user
-                    : { username: u.toUpperCase(), fullName: res.user || 'Tăng Trí Đức', role: res.role || 'Admin • Ban Giám Đốc', roleCode: 'ADMIN_CEO' };
+                  var profile = res.userProfile || (typeof res.user === 'object' ? res.user : null);
+                  var uObj;
+                  if (profile) {
+                    var pRole = profile.role || res.role || 'Nhân sự';
+                    var pRoleCode = profile.roleCode || res.roleCode || ((pRole === 'Admin' || pRole === 'CEO') ? 'ADMIN_CEO' : pRole);
+                    uObj = {
+                      username: profile.username || u.toUpperCase(),
+                      fullName: profile.name || profile.fullName || res.user || u,
+                      role: pRole,
+                      roleCode: pRoleCode,
+                      email: profile.email || '',
+                      department: profile.department || '',
+                      avatar: profile.avatar || '',
+                      phone: profile.phone || ''
+                    };
+                  } else {
+                    var resRole = res.role || 'Nhân sự';
+                    var resRoleCode = res.roleCode || ((u.toUpperCase() === 'DUC' || u.toUpperCase() === 'LOC' || resRole === 'Admin' || resRole === 'CEO') ? 'ADMIN_CEO' : resRole);
+                    uObj = {
+                      username: u.toUpperCase(),
+                      fullName: res.user || u,
+                      role: resRole,
+                      roleCode: resRoleCode
+                    };
+                  }
                   switchSpaView('home', uObj);
                 } else {
                   setFeedback((res && res.message) ? res.message : 'Thông tin đăng nhập không chính xác!', 'error');
@@ -10365,12 +10425,39 @@
               .checkLogin(u, p);
           } else {
             // Môi trường Demo tĩnh (GitHub Pages) không có GAS runtime: đối soát với mật khẩu 7668 chính thức
-            if (u.toUpperCase() === 'DUC' && p === '7668') {
-              setFeedback('Đăng nhập thành công (Demo Mode)! Đang vào hệ thống...', 'success');
-              var sessionObj = { username: 'DUC', fullName: 'Tăng Trí Đức', role: 'Admin • Ban Giám Đốc', roleCode: 'ADMIN_CEO' };
+            var uUp = u.toUpperCase();
+            if (p === '7668') {
+              var demoRole = 'ADMIN_CEO';
+              var demoRoleLabel = 'Admin • Ban Giám Đốc';
+              var demoName = 'Tăng Trí Đức';
+
+              if (uUp === 'FREELANCER' || uUp === 'CTV' || uUp === 'FL') {
+                demoRole = 'Freelancer';
+                demoRoleLabel = 'Freelancer & CTV Content';
+                demoName = 'Nguyễn Content (Demo Freelancer)';
+              } else if (uUp === 'SALE' || uUp === 'CVDV') {
+                demoRole = 'Sale';
+                demoRoleLabel = 'Kinh doanh & CVDV';
+                demoName = 'Trần Tư Vấn (Demo Sale)';
+              } else if (uUp === 'KTV' || uUp === 'THO') {
+                demoRole = 'Kĩ thuật viên';
+                demoRoleLabel = 'Kĩ thuật viên & Thợ thi công';
+                demoName = 'Lê Kỹ Thuật (Demo KTV)';
+              } else if (uUp === 'KETOAN' || uUp === 'KT') {
+                demoRole = 'Kế toán';
+                demoRoleLabel = 'Kế toán & Tài chính';
+                demoName = 'Phạm Thủ Quỹ (Demo Kế toán)';
+              } else if (uUp === 'LOC') {
+                demoRole = 'ADMIN_CEO';
+                demoRoleLabel = 'CEO (Giám đốc điều hành)';
+                demoName = 'Nguyễn Thanh Lộc';
+              }
+
+              setFeedback('Đăng nhập thành công (' + demoRole + ')! Đang vào hệ thống...', 'success');
+              var sessionObj = { username: uUp, fullName: demoName, role: demoRoleLabel, roleCode: demoRole };
               switchSpaView('home', sessionObj);
             } else {
-              setFeedback('Tên đăng nhập hoặc mật khẩu không đúng! (Tài khoản DUC mật khẩu chính thức: 7668)', 'error');
+              setFeedback('Tên đăng nhập hoặc mật khẩu không đúng! (Mật khẩu chính thức: 7668)', 'error');
             }
           }
         });
@@ -10419,14 +10506,15 @@
             username: uUpper,
             fullName: (uUpper === 'DUC') ? 'Tăng Trí Đức' : uUpper,
             role: (uUpper === 'DUC') ? 'Admin • Ban Giám Đốc' : 'Nhân sự',
-            roleCode: (uUpper === 'DUC') ? 'ADMIN_CEO' : 'STAFF'
+            roleCode: (uUpper === 'DUC' || uUpper === 'LOC') ? 'ADMIN_CEO' : 'Freelancer'
           };
           switchSpaView('home', initialObj);
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
               .withSuccessHandler(function (res) {
-                if (res && res.user) {
-                  switchSpaView('home', res.user);
+                if (res && (res.roleCode || res.username || res.user)) {
+                  var restored = (res.user && typeof res.user === 'object') ? res.user : res;
+                  switchSpaView('home', restored);
                 }
               })
               .getUserSession(uUpper);
