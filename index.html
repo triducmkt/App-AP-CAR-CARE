@@ -9511,6 +9511,9 @@
           return m ? ('.' + m[1].toUpperCase()) : '---';
         }
 
+        var folderSvgSmall = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
+        var folderSvgBig = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>';
+
         if (apCurrentMediaViewMode === 'list') {
           var htmlList = '<div style="width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;">';
           htmlList += '<table class="media-list-table" style="width:100%;table-layout:fixed;border-collapse:collapse;">';
@@ -9522,27 +9525,30 @@
           htmlList += '</tr></thead><tbody>';
 
           sortedFiles.forEach(function (f) {
-            var isVid = (f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name);
-            var isImg = (f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name);
+            var isFolder = (f.isFolder === true) || (f.mimeType && f.mimeType.indexOf('folder') !== -1) || (f.mimeType === 'application/vnd.google-apps.folder') || (f.size === 'Thư mục');
+            var isVid = !isFolder && ((f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name));
+            var isImg = !isFolder && ((f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
             var lh3 = f.lh3Url || ('https://lh3.googleusercontent.com/d/' + f.id);
-            var extBadge = extractExt(f.name);
-            var sizeText = f.size || (f.sizeBytes ? (Math.round(f.sizeBytes / 1024 / 1024 * 10) / 10 + ' MB') : '---');
+            var extBadge = isFolder ? 'THƯ MỤC' : extractExt(f.name);
+            var sizeText = isFolder ? 'Thư mục' : (f.size || (f.sizeBytes ? (Math.round(f.sizeBytes / 1024 / 1024 * 10) / 10 + ' MB') : '---'));
             var timeText = formatDisplayTime(f);
 
-            var extColor = isVid ? '#60A5FA' : (isImg ? '#34D399' : '#A78BFA');
-            var extBg = isVid ? 'rgba(96, 165, 250, 0.12)' : (isImg ? 'rgba(52, 211, 153, 0.12)' : 'rgba(167, 139, 250, 0.12)');
+            var extColor = isFolder ? '#F59E0B' : (isVid ? '#60A5FA' : (isImg ? '#34D399' : '#A78BFA'));
+            var extBg = isFolder ? 'rgba(245, 158, 11, 0.15)' : (isVid ? 'rgba(96, 165, 250, 0.12)' : (isImg ? 'rgba(52, 211, 153, 0.12)' : 'rgba(167, 139, 250, 0.12)'));
 
-            htmlList += '<tr style="cursor:pointer;transition:background 0.15s ease;" onclick="window.handleMediaFileSelectClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="Bấm vào dòng để xem trực tiếp file">';
+            htmlList += '<tr style="cursor:pointer;transition:background 0.15s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', ' + (isFolder ? 'true' : 'false') + ', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="' + (isFolder ? ('Bấm để mở thư mục ' + f.name) : 'Bấm vào dòng để xem trực tiếp file') + '">';
 
             // Cột 1: TỆP
             htmlList += '<td style="overflow:hidden;">';
             htmlList += '<div style="display:flex;align-items:center;gap:8px;">';
-            if (isImg || isVid) {
+            if (isFolder) {
+              htmlList += '<div style="width:28px;height:28px;border-radius:6px;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">' + folderSvgSmall + '</div>';
+            } else if (isImg || isVid) {
               htmlList += '<img src="' + lh3 + '" style="width:28px;height:28px;border-radius:6px;object-fit:cover;border:1px solid var(--ap-border-subtle);flex-shrink:0;" loading="lazy" onerror="this.src=\'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\';" />';
             } else {
               htmlList += '<div style="width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ap-text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>';
             }
-            htmlList += '<span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ap-text-heading);font-size:12px;">' + f.name + '</span>';
+            htmlList += '<span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ap-text-heading);font-size:12px;">' + (isFolder ? ('📁 ' + f.name) : f.name) + '</span>';
             htmlList += '</div>';
             htmlList += '</td>';
 
@@ -9567,12 +9573,28 @@
           // LƯỚI THUMBNAIL TỶ LỆ 1:1 (GRID VIEW)
           var htmlGrid = '<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(95px, 1fr));gap:10px;align-items:start;">';
           sortedFiles.forEach(function (f) {
-            var isVid = (f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name);
-            var isImg = (f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name);
-            var iconBadge = isVid ? '<span style="position:absolute;top:4px;right:4px;background:rgba(0,0,0,0.7);color:#60A5FA;border-radius:4px;font-size:9px;padding:1px 4px;font-weight:700;">MP4</span>' : '';
+            var isFolder = (f.isFolder === true) || (f.mimeType && f.mimeType.indexOf('folder') !== -1) || (f.mimeType === 'application/vnd.google-apps.folder') || (f.size === 'Thư mục');
+            var isVid = !isFolder && ((f.mimeType && f.mimeType.indexOf('video') !== -1) || /\.(mp4|mov|webm|mkv)$/i.test(f.name));
+            var isImg = !isFolder && ((f.mimeType && f.mimeType.indexOf('image') !== -1) || /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f.name));
             var lh3 = f.lh3Url || ('https://lh3.googleusercontent.com/d/' + f.id);
+            var iconBadge = '';
 
-            htmlGrid += '<div class="media-thumb-card" style="aspect-ratio:1/1;border-radius:10px;border:1px solid var(--ap-border-subtle);overflow:hidden;position:relative;background:rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;" onclick="window.handleMediaFileSelectClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="Bấm để xem trực tiếp hoặc chọn file">';
+            if (isFolder) {
+              htmlGrid += '<div class="media-thumb-card" style="aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(245,158,11,0.35);overflow:hidden;position:relative;background:rgba(245,158,11,0.06);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', true, false, false)" title="Bấm để mở thư mục ' + f.name + '">';
+              htmlGrid += folderSvgBig;
+              htmlGrid += '<span style="position:absolute;top:5px;left:5px;background:#F59E0B;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">THƯ MỤC</span>';
+              htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.88);color:#FDE68A;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">📁 ' + f.name + '</div>';
+              htmlGrid += '</div>';
+              return;
+            }
+
+            if (isVid) {
+              iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#0066FF;color:#FFF;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">▶ VIDEO</span>';
+            } else if (isImg) {
+              iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#10B981;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">ẢNH</span>';
+            }
+
+            htmlGrid += '<div class="media-thumb-card" style="aspect-ratio:1/1;border-radius:10px;border:1px solid var(--ap-border-subtle);overflow:hidden;position:relative;background:rgba(0,0,0,0.3);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;" onclick="window.handleMediaItemClick(\'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', false, ' + (isVid ? 'true' : 'false') + ', ' + (isImg ? 'true' : 'false') + ')" title="Bấm để xem trực tiếp hoặc chọn file">';
             if (isVid || isImg) {
               htmlGrid += '<img src="' + lh3 + '" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.src=\'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7\';" />';
             } else {
@@ -9587,12 +9609,22 @@
         }
       }
 
-      window.handleMediaFileSelectClick = function (encodedId, encodedName, isVid, isImg) {
-        var fid = decodeURIComponent(encodedId);
-        var fname = decodeURIComponent(encodedName);
+      window.handleMediaItemClick = function (encodedId, encodedName, isFolder, isVid, isImg) {
+        var fid = decodeURIComponent(encodedId || '');
+        var fname = decodeURIComponent(encodedName || '');
+        if (isFolder) {
+          showPublishToast('Đang mở thư mục: ' + fname, 'info');
+          if (typeof window.syncMediaFolderSelection === 'function') {
+            window.syncMediaFolderSelection(fid);
+          } else {
+            window.loadMediaFolderFiles(fid);
+          }
+          return;
+        }
         var mime = isVid ? 'video/mp4' : (isImg ? 'image/jpeg' : 'application/octet-stream');
         window.openMediaPreviewModal(fid, fname, mime);
       };
+      window.handleMediaFileSelectClick = window.handleMediaItemClick;
 
       window.copyMediaFileLH3 = function (encodedId, encodedName) {
         var fid = decodeURIComponent(encodedId);
