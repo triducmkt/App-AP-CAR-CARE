@@ -1269,6 +1269,7 @@
       justify-content: center;
     }
     .ap-sidebar-section-label {
+      display: none !important;
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 700;
@@ -1415,6 +1416,7 @@
     }
     .ap-dept-tier-pill,
     .ap-dept-code-tag {
+      display: none !important;
       font-family: var(--font-mono);
       font-size: 9.5px;
       font-weight: 600;
@@ -1620,6 +1622,7 @@
 
     /* Badge đồng bộ OptiSync gọn */
     .ap-sync-pill {
+      display: none !important;
       height: 36px;
       display: inline-flex;
       align-items: center;
@@ -2867,6 +2870,7 @@
        & TRẠM EDIT VIDEO AI 7-SKILL + MIND-MAP SCHEMATIC CANVAS (SHEET TT-MKT)
        ========================================================================= */
     .ap-sidebar-drag-hint {
+      display: none !important;
       padding: 0 10px 6px;
       font-family: var(--font-sans);
       font-size: 10.5px;
@@ -3907,13 +3911,7 @@
 
       <!-- KHU VỰC KHOẢNG GIỮA SIDEBAR TRANG HOME: 8 NÚT SHORTCUT PHÒNG BAN CHUẨN HÓA (KÉO THẢ LƯU JSON) -->
       <div class="ap-sidebar-middle-zone">
-        <div class="ap-sidebar-section-label">
-          <span>PHÂN HỆ PHÒNG BAN</span>
-        </div>
-        <div class="ap-sidebar-drag-hint">
-          <span>Kéo thả sắp xếp thứ tự nút</span>
-          <button type="button" id="btnResetSidebarOrder" style="background:transparent;border:none;color:#60A5FA;font-size:10px;font-weight:700;cursor:pointer;padding:0;">Mặc định</button>
-        </div>
+        <button type="button" id="btnResetSidebarOrder" style="display:none;"></button>
         <nav class="ap-dept-nav-list" id="sidebarDeptNav"></nav>
       </div>
 
@@ -3922,13 +3920,12 @@
         <div class="ap-divider-line"></div>
         <button type="button" class="ap-dept-tab-btn" data-dept="SETTINGS" id="btnSidebarSettings">
           <span class="ap-dept-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </span>
           <span class="ap-dept-text-wrap">
             <span class="ap-dept-name">Cài Đặt Hệ Thống</span>
             <span class="ap-dept-sub">Phân quyền &amp; Giao diện</span>
           </span>
-          <span class="ap-dept-tier-pill">ADMIN</span>
         </button>
 
         <button type="button" class="ap-btn-logout-sidebar" id="btnLogout">
@@ -3969,8 +3966,8 @@
             <span id="labelQuickTheme">Showroom Trắng</span>
           </button>
 
-          <!-- BỘ CHUYỂN ĐỔI XEM THỬ QUYỀN (ROLE PREVIEW SWITCHER) -->
-          <div class="ap-role-switcher-box" title="Chuyển đổi góc nhìn để kiểm thử phân quyền ẩn/hiện Phòng ban & Cài đặt Admin">
+          <!-- BỘ CHUYỂN ĐỔI XEM THỬ QUYỀN (ROLE PREVIEW SWITCHER - CHỈ HIỂN THỊ KHI ĐĂNG NHẬP ADMIN CAO NHẤT) -->
+          <div class="ap-role-switcher-box" id="boxRolePreviewSwitcher" style="display: none;" title="Chuyển đổi góc nhìn để kiểm thử phân quyền ẩn/hiện Phòng ban & Cài đặt Admin">
             <span class="ap-role-switcher-label">Góc nhìn:</span>
             <select id="selRolePreviewSwitcher" class="ap-role-switcher-select">
               <option value="ADMIN_CEO">Admin &amp; CEO (Chung)</option>
@@ -3985,10 +3982,7 @@
             </select>
           </div>
 
-          <div class="ap-sync-pill" id="optiSyncStatusBadge">
-            <span class="ap-sync-dot"></span>
-            <span id="optiSyncStatusText">Đã đồng bộ</span>
-          </div>
+          <div id="optiSyncStatusBadge" style="display:none !important;"><span id="optiSyncStatusText" style="display:none !important;"></span></div>
 
           <button type="button" class="btn-dark-glass" id="btnTopbarOpenSettings" title="Mở Cài đặt Admin">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -5954,6 +5948,12 @@
                   this.state.currentUser[k] = parsed[k];
                 }
               }
+              if (!this.state.currentUser.originalUsername && parsed.username) {
+                this.state.currentUser.originalUsername = parsed.username;
+              }
+              if (!this.state.currentUser.originalRoleCode && (parsed.roleCode || parsed.role)) {
+                this.state.currentUser.originalRoleCode = parsed.roleCode || parsed.role;
+              }
             }
             var AP_CACHE_SCHEMA_VERSION = 'v2.3_clean_20261025';
             var currentCacheVer = localStorage.getItem('AP_CACHE_SCHEMA_VERSION');
@@ -6203,6 +6203,9 @@
           renderSettingsThemeCards();
           renderSettingsLogoSlots();
           renderModules14Table();
+          if (typeof updateRolePreviewVisibility === 'function') {
+            updateRolePreviewVisibility();
+          }
         }
       };
       window.AppStore = AppStore;
@@ -6508,7 +6511,6 @@
                       '<span class="ap-dept-name">' + escapeHtml(d.name) + '</span>' +
                       '<span class="ap-dept-sub">' + escapeHtml(d.subLabel) + '</span>' +
                     '</span>' +
-                    '<span class="ap-dept-tier-pill">' + escapeHtml(d.code) + '</span>' +
                   '</button>';
         }
 
@@ -6684,6 +6686,35 @@
       /* =========================================================================
          6. BỘ CHUYỂN ĐỔI XEM THỬ QUYỀN (ROLE PREVIEW SWITCHER TRÊN TOPBAR)
          ========================================================================= */
+      function isCurrentUserMasterAdmin() {
+        var u = (AppStore && AppStore.state && AppStore.state.currentUser) ? AppStore.state.currentUser : {};
+        var origUser = String(u.originalUsername || u.username || '').toUpperCase().trim();
+        var origRole = String(u.originalRoleCode || u.roleCode || '').toUpperCase().trim();
+        var curRole = String(u.roleCode || '').toUpperCase().trim();
+
+        // 1. Kiểm tra tài khoản của anh Đức:
+        var isDuc = (origUser === 'DUC' || origUser === 'TRIDUC' || origUser === 'TANG TRÍ ĐỨC' || origUser.indexOf('DUC') !== -1);
+
+        // 2. Quyền Admin cao nhất: ADMIN_CEO hoặc CEO_FOUNDER
+        var isHighAdmin = (origRole === 'ADMIN_CEO' || origRole === 'CEO_FOUNDER' || curRole === 'ADMIN_CEO' || curRole === 'CEO_FOUNDER');
+
+        return (isDuc || isHighAdmin);
+      }
+      window.isCurrentUserMasterAdmin = isCurrentUserMasterAdmin;
+
+      function updateRolePreviewVisibility() {
+        var box = document.getElementById('boxRolePreviewSwitcher') || document.querySelector('.ap-role-switcher-box');
+        if (!box) return;
+        var isMaster = isCurrentUserMasterAdmin();
+        box.style.display = isMaster ? '' : 'none';
+        var sel = document.getElementById('selRolePreviewSwitcher');
+        if (sel && isMaster) {
+          var curCode = (AppStore && AppStore.state && AppStore.state.currentUser && AppStore.state.currentUser.roleCode) || 'ADMIN_CEO';
+          if (sel.value !== curCode) sel.value = curCode;
+        }
+      }
+      window.updateRolePreviewVisibility = updateRolePreviewVisibility;
+
       var selRolePreview = document.getElementById('selRolePreviewSwitcher');
       if (selRolePreview) {
         selRolePreview.addEventListener('change', function () {
@@ -6697,6 +6728,7 @@
           }
           renderSidebarUserCard();
           renderSidebarDepartmentShortcuts();
+          updateRolePreviewVisibility();
         });
       }
 
@@ -10365,6 +10397,8 @@
             AppStore.state.currentUser.fullName = userData.fullName || 'Tăng Trí Đức';
             AppStore.state.currentUser.role = userData.role || 'Admin • Ban Giám Đốc';
             AppStore.state.currentUser.roleCode = userData.roleCode || 'ADMIN_CEO';
+            AppStore.state.currentUser.originalUsername = userData.username || AppStore.state.currentUser.username;
+            AppStore.state.currentUser.originalRoleCode = userData.roleCode || AppStore.state.currentUser.roleCode;
 
             // Lưu phiên đa tầng SSOT: localStorage + sessionStorage + URL Query Parameter (Chuẩn TDCM Team App)
             try { localStorage.setItem('apUserSession', JSON.stringify(userData)); } catch (err) {}
@@ -10380,6 +10414,9 @@
             } catch (hErr) {}
           }
           AppStore.init();
+          if (typeof updateRolePreviewVisibility === 'function') {
+            updateRolePreviewVisibility();
+          }
         } else {
           document.documentElement.classList.remove('ap-authenticated');
           if (vHome) vHome.classList.remove('active');
@@ -10391,6 +10428,8 @@
       if (btnLogout) {
         btnLogout.addEventListener('click', function () {
           document.documentElement.classList.remove('ap-authenticated');
+          AppStore.state.currentUser.originalUsername = '';
+          AppStore.state.currentUser.originalRoleCode = '';
           try { localStorage.removeItem('apUserSession'); } catch (e) {}
           try { sessionStorage.removeItem('apUserSession'); } catch (e) {}
           try { localStorage.removeItem('apUserProfileV5'); } catch (e) {}
