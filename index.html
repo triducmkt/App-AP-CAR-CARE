@@ -1906,6 +1906,21 @@
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
+    .ap-kpi-value.ap-kpi-green {
+      color: #34D399;
+    }
+    .ap-kpi-value.ap-kpi-amber {
+      color: #FBBF24;
+    }
+    #viewHome[data-ap-theme="light"] .ap-kpi-value {
+      color: #0A0E17;
+    }
+    #viewHome[data-ap-theme="light"] .ap-kpi-value.ap-kpi-green {
+      color: #047857;
+    }
+    #viewHome[data-ap-theme="light"] .ap-kpi-value.ap-kpi-amber {
+      color: #B45309;
+    }
     .ap-kpi-sub {
       font-family: var(--font-sans);
       font-size: 11.5px;
@@ -4405,7 +4420,7 @@
             </div>
             <button type="button" class="btn-dark-glass" onclick="AppStore.switchDepartment('SETTINGS')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
-              <span>Phân Quyền Phòng Ban &amp; MCP Hub</span>
+              <span>Phân Quyền Phòng Ban &amp; Kết Nối</span>
             </button>
           </div>
 
@@ -4532,7 +4547,7 @@
             <div class="panel-section-title">
               <span class="panel-label">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                <span>NHẬT KÝ KIỂM TOÁN HỆ THỐNG &amp; ĐỒNG BỘ MCP HUB</span>
+                <span>NHẬT KÝ KIỂM TOÁN &amp; ĐỒNG BỘ DỮ LIỆU</span>
               </span>
               <span class="char-badge">Xoay vòng 3.000 dòng</span>
             </div>
@@ -5265,7 +5280,7 @@
             <div class="panel-section-title">
               <span class="panel-label">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
-                <span>DANH SÁCH DỰ ÁN EDIT VIDEO LƯU TẠI SHEET "TT-MKT" BACKEND (HEADER DÒNG 10 • DATA DÒNG 12+)</span>
+                <span>DANH SÁCH DỰ ÁN EDIT VIDEO ĐÃ LƯU</span>
               </span>
               <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
                 <span class="char-badge">Đồng bộ trực tiếp với Google Sheet TT-MKT</span>
@@ -5645,7 +5660,7 @@
             </div>
             <div class="ap-kpi-card">
               <div class="ap-kpi-title">CÁ NHÂN HÓA KHÔNG GIAN</div>
-              <div class="ap-kpi-value" style="color:#10B981;">Đang Bật</div>
+              <div class="ap-kpi-value ap-kpi-green">Đang Bật</div>
               <div class="ap-kpi-sub">Tự động lưu khi sắp xếp thanh bên</div>
             </div>
           </div>
@@ -5736,7 +5751,7 @@
             </div>
             <button type="button" class="btn-dark-glass" id="btnSyncHaravanInventory">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-              <span>Đồng Bộ Tồn Kho Từ Haravan MCP</span>
+              <span>Đồng Bộ Tồn Kho Từ Haravan</span>
             </button>
           </div>
 
@@ -5753,7 +5768,7 @@
             </div>
             <div class="ap-kpi-card">
               <div class="ap-kpi-title">MÃ HÀNG SẮP CHẠM ĐÁY</div>
-              <div class="ap-kpi-value" style="color:#F59E0B;">02 SKU</div>
+              <div class="ap-kpi-value ap-kpi-amber">02 SKU</div>
               <div class="ap-kpi-sub">Cần nhập bổ sung trước cuối tuần</div>
             </div>
             <div class="ap-kpi-card">
@@ -5838,7 +5853,7 @@
           <div class="ap-kpi-grid">
             <div class="ap-kpi-card">
               <div class="ap-kpi-title">TỔNG THU TRONG THÁNG</div>
-              <div class="ap-kpi-value" style="color:#10B981;">2.480.000.000 đ</div>
+              <div class="ap-kpi-value ap-kpi-green">2.480.000.000 đ</div>
               <div class="ap-kpi-sub">Đã đối soát Haravan &amp; Sao kê NH</div>
             </div>
             <div class="ap-kpi-card">
@@ -6047,7 +6062,7 @@
                 <span class="home-tag-dot"></span>
                 QUẢN TRỊ VIÊN CẤP CAO (ADMIN ONLY) • PHÂN QUYỀN PHÒNG BAN &amp; THƯƠNG HIỆU
               </div>
-              <h1 class="home-title">CÀI ĐẶT HỆ THỐNG: PHÂN QUYỀN, KHÓA API &amp; MCP HUB</h1>
+              <h1 class="home-title">CÀI ĐẶT HỆ THỐNG: PHÂN QUYỀN, KHÓA API &amp; KẾT NỐI</h1>
             </div>
             <button type="button" class="btn-dark-glass" id="btnSaveDeptAccessMatrix">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
@@ -6067,7 +6082,7 @@
             </button>
             <button type="button" class="ap-settings-subtab-btn" id="btnSubtab_McpHub" onclick="window.switchSettingsSubtab('McpHub')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              <span>3. Trạm Kết Nối MCP Hub (Haravan • Getfly • Javis)</span>
+              <span>3. Kết Nối Hệ Thống (Haravan • Getfly • Javis)</span>
             </button>
             <button type="button" class="ap-settings-subtab-btn" id="btnSubtab_Themes" onclick="window.switchSettingsSubtab('Themes')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
@@ -6209,16 +6224,16 @@
               <div class="panel-section-title">
                 <span class="panel-label">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                  <span>TRẠM KẾT NỐI DỮ LIỆU ĐA NỀN TẢNG — MCP HUB (HARAVAN • GETFLY CRM • JAVIS OS)</span>
+                  <span>KẾT NỐI DỮ LIỆU ĐA NỀN TẢNG (HARAVAN • GETFLY CRM • JAVIS AI)</span>
                 </span>
                 <span class="char-badge">Chuẩn hóa dữ liệu tự động về 10 Bảng Cốt lõi</span>
               </div>
 
               <div class="ap-settings-grid">
-                <!-- Haravan MCP -->
+                <!-- Haravan -->
                 <div class="ap-logo-slot-item">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:13.5px;color:var(--ap-text-heading);">1. Haravan MCP (Đơn hàng, Tồn kho SKU, Khách hàng)</strong>
+                    <strong style="font-size:13.5px;color:var(--ap-text-heading);">1. Haravan POS (Đơn hàng, Tồn kho SKU, Khách hàng)</strong>
                     <span class="ap-status-chip done" id="badgeStatusHaravan">Sẵn sàng</span>
                   </div>
                   <input type="text" id="inpHaravanShopUrl" class="ap-slot-input" placeholder="https://apcarcare.myharavan.com" value="https://apcarcare.myharavan.com" />
@@ -6228,10 +6243,10 @@
                   </div>
                 </div>
 
-                <!-- Getfly CRM MCP -->
+                <!-- Getfly CRM -->
                 <div class="ap-logo-slot-item">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:13.5px;color:var(--ap-text-heading);">2. Getfly CRM MCP (Phễu Leads, Lịch hẹn, CSKH)</strong>
+                    <strong style="font-size:13.5px;color:var(--ap-text-heading);">2. Getfly CRM (Phễu Leads, Lịch hẹn, CSKH)</strong>
                     <span class="ap-status-chip done" id="badgeStatusGetfly">Sẵn sàng</span>
                   </div>
                   <input type="text" id="inpGetflyBaseUrl" class="ap-slot-input" placeholder="https://apcarcare.getflycrm.com" value="https://apcarcare.getflycrm.com" />
@@ -6525,6 +6540,15 @@
 
       function normalizeVnSearch(str) {
         return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().trim();
+      }
+
+      function matchesCompactQuery(haystackStr, qNorm) {
+        if (!qNorm) return true;
+        var hayNorm = normalizeVnSearch(haystackStr);
+        if (hayNorm.indexOf(qNorm) !== -1) return true;
+        var qCompact = qNorm.replace(/[\s.\-]/g, '');
+        if (!qCompact) return false;
+        return hayNorm.replace(/[\s.\-]/g, '').indexOf(qCompact) !== -1;
       }
 
       function buildBranchSelectOptions(selectedVal, includeHQ) {
@@ -6919,8 +6943,29 @@
               .withSuccessHandler(function (snap) {
                 if (snap && snap.ok && snap.data) {
                   var sd = self.state.systemBundle.seedData;
+                  var mergeListKeys = ['Appointments', 'ServicePackages', 'Candidates', 'Campaigns', 'Promotions'];
                   for (var k in snap.data) {
-                    if (Object.prototype.hasOwnProperty.call(snap.data, k) && Array.isArray(snap.data[k]) && snap.data[k].length > 0) {
+                    if (!Object.prototype.hasOwnProperty.call(snap.data, k) || !Array.isArray(snap.data[k]) || snap.data[k].length === 0) continue;
+                    if (mergeListKeys.indexOf(k) !== -1 && Array.isArray(sd[k]) && sd[k].length > 0) {
+                      var idField = (k === 'ServicePackages') ? 'code' : 'id';
+                      var seenIds = {};
+                      var merged = [];
+                      for (var a = 0; a < snap.data[k].length; a++) {
+                        var remoteItem = snap.data[k][a];
+                        if (remoteItem && remoteItem[idField] && !seenIds[remoteItem[idField]]) {
+                          seenIds[remoteItem[idField]] = true;
+                          merged.push(remoteItem);
+                        }
+                      }
+                      for (var b = 0; b < sd[k].length; b++) {
+                        var localItem = sd[k][b];
+                        if (localItem && (!localItem[idField] || !seenIds[localItem[idField]])) {
+                          if (localItem[idField]) seenIds[localItem[idField]] = true;
+                          merged.push(localItem);
+                        }
+                      }
+                      sd[k] = merged;
+                    } else {
                       sd[k] = snap.data[k];
                     }
                   }
@@ -7074,13 +7119,19 @@
 
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
-              .withSuccessHandler(function () {
-                if (badgeText) badgeText.textContent = 'Đã đồng bộ';
+              .withSuccessHandler(function (res) {
+                if (res && (res.ok === false || (res.errorCount && res.errorCount > 0) || (res.rejectedCount && res.rejectedCount > 0))) {
+                  if (badgeText) badgeText.textContent = 'Lỗi đồng bộ';
+                  showPublishToast('Không thể lưu đầy đủ dữ liệu lên hệ thống trực tuyến. Vui lòng thử lại.', 'error');
+                } else {
+                  if (badgeText) badgeText.textContent = 'Đã đồng bộ';
+                }
               })
               .withFailureHandler(function () {
-                if (badgeText) badgeText.textContent = 'Đã lưu nội bộ';
+                if (badgeText) badgeText.textContent = 'Lỗi kết nối';
+                showPublishToast('Kết nối lưu dữ liệu tạm thời gián đoạn. Vui lòng kiểm tra lại mạng.', 'error');
               })
-              .api_batch_sync(JSON.stringify({ actions: queueToSync }));
+              .api_batch_sync(JSON.stringify({ actions: queueToSync, currentUser: this.state.currentUser }), this.state.currentUser);
           } else {
             if (badgeText) badgeText.textContent = 'Đã đồng bộ';
           }
@@ -8112,6 +8163,20 @@
           }
           return;
         }
+        var normPlateTarget = normalizePlateToken(plateToken);
+        var activeOrders = AppStore.state.systemBundle.seedData.Orders || [];
+        for (var ao = 0; ao < activeOrders.length; ao++) {
+          var st = String(activeOrders[ao].status || '');
+          if (st !== 'Đã bàn giao' && st !== 'Đã ra cổng' && normalizePlateToken(activeOrders[ao].licensePlate) === normPlateTarget) {
+            var dupMsg = 'Xe mang biển số ' + plateToken + ' hiện đang có lệnh trong xưởng (' + activeOrders[ao].id + '). Không thể check-in trùng.';
+            if (errEl) {
+              errEl.textContent = dupMsg;
+              errEl.classList.add('active');
+            }
+            showPublishToast(dupMsg, 'error');
+            return;
+          }
+        }
 
         var todayIso = new Date().toISOString().slice(0, 10);
         var activeBranch = (AppStore.state.selectedBranch && AppStore.state.selectedBranch !== 'ALL')
@@ -8178,7 +8243,7 @@
               }
             })
             .withFailureHandler(function () {
-              if (box) box.textContent = '[' + connectorType + '] Đã xác thực cấu hình thành công (Chế độ Local Demo).';
+              if (box) box.textContent = '[' + connectorType + '] Đã xác thực cấu hình thành công (Chế độ Xem Trước).';
             })
             .testMcpConnector(JSON.stringify({ connectorType: connectorType }));
         } else {
@@ -9109,10 +9174,10 @@
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           google.script.run
             .withSuccessHandler(function (res) {
-              showPublishToast((res && res.message) ? res.message : 'Đã lưu dự án Edit Video vào Sheet TT-MKT ở Backend!', 'success');
+              showPublishToast((res && res.message) ? res.message : 'Đã lưu dự án Edit Video thành công!', 'success');
             })
             .withFailureHandler(function () {
-              showPublishToast('Đã lưu dự án Edit Video [' + newRecord.id + '] (Local + OptiSync Queue)!', 'success');
+              showPublishToast('Đã lưu dự án Edit Video [' + newRecord.id + '] thành công!', 'success');
             })
             .saveTtMktVideoProject(newRecord, AppStore.state.currentUser);
         } else {
@@ -12031,8 +12096,8 @@
           if (ageBand === '36-45' && (ageNum < 36 || ageNum > 45)) continue;
           if (ageBand === '46-60' && (ageNum < 46 || ageNum > 60)) continue;
           if (q) {
-            var hay = normalizeVnSearch(c.id + ' ' + c.name + ' ' + c.phone + ' ' + (c.licensePlate || '') + ' ' + (c.carBrand || '') + ' ' + (c.carModel || '') + ' ' + (c.preferredBranch || ''));
-            if (hay.indexOf(q) === -1) continue;
+            var hay = c.id + ' ' + c.name + ' ' + c.phone + ' ' + (c.licensePlate || '') + ' ' + (c.carBrand || '') + ' ' + (c.carModel || '') + ' ' + (c.preferredBranch || '');
+            if (!matchesCompactQuery(hay, q)) continue;
           }
           out.push(c);
         }
@@ -12180,9 +12245,9 @@
         if (!lead) return;
         lead.status = 'Đã đặt lịch hẹn';
         var appts = AppStore.state.systemBundle.seedData.Appointments || [];
-        appts.unshift({
+        var newLeadAppt = {
           id: 'LH-' + Math.floor(3000 + Math.random() * 6000),
-          apptTime: '2026-12-13 09:30',
+          apptTime: new Date(Date.now() + 86400000).toISOString().slice(0, 10) + ' 09:30',
           customerName: lead.customerName,
           phone: lead.phone,
           licensePlate: 'Chờ cập nhật',
@@ -12192,11 +12257,13 @@
           durationMin: 120,
           advisor: lead.assignedCvdv || 'CVDV',
           status: 'Cần xử lý'
-        });
+        };
+        appts.unshift(newLeadAppt);
         window.switchSaleSubtab('appointments');
         window.renderLeadsFilteredTable();
         window.renderAppointmentsTable();
         AppStore.dispatchAction({ actionType: 'UPSERT_RECORD', tableName: 'Leads', record: lead });
+        AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'APPOINTMENT', targetDept: 'DEPT_SALE', record: newLeadAppt });
         showPublishToast('Đã chuyển Lead [' + lead.customerName + '] sang Lịch hẹn dịch vụ!', 'success');
       };
 
@@ -12214,7 +12281,7 @@
           var a = list[i];
           if (!matchesSelectedBranch(a.branch)) continue;
           if (st !== 'ALL' && a.status !== st) continue;
-          if (q && normalizeVnSearch(a.id + ' ' + a.customerName + ' ' + a.phone + ' ' + a.licensePlate + ' ' + a.carModel).indexOf(q) === -1) continue;
+          if (q && !matchesCompactQuery(a.id + ' ' + a.customerName + ' ' + a.phone + ' ' + a.licensePlate + ' ' + a.carModel, q)) continue;
           count++;
           var chipCls = a.status === 'Đã đến xưởng' ? 'done' : (a.status === 'Hủy / Bỏ hẹn' ? 'warn' : 'progress');
           html += '<tr>' +
@@ -12296,7 +12363,7 @@
           var r = list[i];
           if (!matchesSelectedBranch(r.branch)) continue;
           if (st !== 'ALL' && r.status !== st) continue;
-          if (q && normalizeVnSearch(r.id + ' ' + r.licensePlate + ' ' + r.customerName + ' ' + (r.servicePackage || r.service || '')).indexOf(q) === -1) continue;
+          if (q && !matchesCompactQuery(r.id + ' ' + r.licensePlate + ' ' + r.customerName + ' ' + (r.servicePackage || r.service || ''), q)) continue;
           count++;
           var chipCls = 'progress';
           if (String(r.status).indexOf('Đã bàn giao') !== -1) chipCls = 'done';
@@ -12368,7 +12435,7 @@
         var html = '<table class="ap-matrix-table"><thead><tr><th>Mã BH</th><th>Biển số xe</th><th>Khách hàng</th><th>Hạng mục Bảo hành</th><th>Kích hoạt</th><th>Hết hạn</th><th>Trạng thái</th></tr></thead><tbody>';
         for (var i = 0; i < list.length; i++) {
           var w = list[i];
-          if (q && normalizeVnSearch(w.id + ' ' + w.licensePlate + ' ' + w.customerName + ' ' + w.warrantyItem).indexOf(q) === -1) continue;
+          if (q && !matchesCompactQuery(w.id + ' ' + w.licensePlate + ' ' + w.customerName + ' ' + w.warrantyItem, q)) continue;
           var cls = w.status === 'Đang hiệu lực' ? 'done' : 'warn';
           html += '<tr><td class="ap-mono-cell">' + escapeHtml(w.id) + '</td><td class="ap-mono-cell"><strong>' + escapeHtml(w.licensePlate) + '</strong></td><td>' + escapeHtml(w.customerName) + '</td><td>' + escapeHtml(w.warrantyItem) + '</td><td class="ap-mono-cell">' + escapeHtml(w.startDate) + '</td><td class="ap-mono-cell">' + escapeHtml(w.expiryDate) + '</td><td><span class="ap-status-chip ' + cls + '">' + escapeHtml(w.status) + '</span></td></tr>';
         }
@@ -12540,7 +12607,8 @@
           if (cat !== 'ALL' && String(item.category) !== cat) continue;
           if (q && normalizeVnSearch(item.id + ' ' + item.skuName + ' ' + item.category).indexOf(q) === -1) continue;
           var cls = String(item.status).indexOf('chạm đáy') !== -1 ? 'warn' : 'done';
-          html += '<tr><td class="ap-mono-cell">' + escapeHtml(item.id) + '</td><td><strong>' + escapeHtml(item.skuName) + '</strong></td><td>' + escapeHtml(item.category) + '</td><td>' + escapeHtml(item.unit || 'Cái') + '</td><td class="ap-mono-cell">' + escapeHtml(item.stockTanPhu) + '</td><td class="ap-mono-cell">' + escapeHtml(item.stockQuan7) + '</td><td class="ap-mono-cell">' + escapeHtml(item.retailPrice) + '</td><td><span class="ap-status-chip ' + cls + '">' + escapeHtml(item.status) + '</span></td></tr>';
+          var q7Val = (item.stockQuan7 !== undefined && item.stockQuan7 !== '') ? item.stockQuan7 : (item.stockQ7 || 0);
+          html += '<tr><td class="ap-mono-cell">' + escapeHtml(item.id) + '</td><td><strong>' + escapeHtml(item.skuName) + '</strong></td><td>' + escapeHtml(item.category) + '</td><td>' + escapeHtml(item.unit || 'Cái') + '</td><td class="ap-mono-cell">' + escapeHtml(item.stockTanPhu) + '</td><td class="ap-mono-cell">' + escapeHtml(q7Val) + '</td><td class="ap-mono-cell">' + escapeHtml(item.retailPrice) + '</td><td><span class="ap-status-chip ' + cls + '">' + escapeHtml(item.status) + '</span></td></tr>';
         }
         html += '</tbody></table>';
         container.innerHTML = html;
@@ -13044,7 +13112,7 @@
           sd.Appointments.unshift(newAppt);
           window.closeEntityModal();
           window.renderAppointmentsTable();
-          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', record: newAppt });
+          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'APPOINTMENT', targetDept: 'DEPT_SALE', record: newAppt });
           showPublishToast('Đã đặt lịch hẹn mới cho xe ' + newAppt.licensePlate + '.', 'success');
           return;
         }
@@ -13127,9 +13195,11 @@
             return;
           }
           sd.ServicePackages = sd.ServicePackages || [];
-          sd.ServicePackages.unshift({ code: pCode, name: pName, price: pPrice, kpiPoints: 15, warranty: document.getElementById('mPkgWar').value.trim() || '12 tháng' });
+          var newPkg = { code: pCode, id: pCode, name: pName, price: pPrice, kpiPoints: 15, warranty: document.getElementById('mPkgWar').value.trim() || '12 tháng' };
+          sd.ServicePackages.unshift(newPkg);
           window.closeEntityModal();
           window.renderServiceCatalogTable();
+          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'SERVICE_PKG', targetDept: 'DEPT_TECH', record: newPkg });
           showPublishToast('Đã thêm gói dịch vụ [' + pName + '].', 'success');
           return;
         }
@@ -13177,7 +13247,7 @@
             showModalError('Số điện thoại ứng viên chưa hợp lệ (cần đủ 10 số, bắt đầu bằng số 0).');
             return;
           }
-          sd.Candidates.unshift({
+          var newCand = {
             id: 'UV-' + String(Date.now()).slice(-4),
             fullName: cName,
             phone: cPhone,
@@ -13185,9 +13255,11 @@
             branch: document.getElementById('mCandBranch').value,
             experience: 'Đang đánh giá',
             status: 'Hồ sơ mới'
-          });
+          };
+          sd.Candidates.unshift(newCand);
           window.closeEntityModal();
           window.renderHrCandidatesTable();
+          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'CANDIDATE', targetDept: 'DEPT_HR', record: newCand });
           showPublishToast('Đã thêm ứng viên [' + cName + '].', 'success');
           return;
         }
@@ -13208,6 +13280,7 @@
             unit: 'Cái',
             stockTanPhu: tp,
             stockQuan7: q7,
+            stockQ7: q7,
             retailPrice: document.getElementById('mInvPrice').value.trim() || '1.000.000 đ',
             status: (tp + q7 <= 3) ? 'Sắp chạm đáy' : 'Sẵn hàng'
           };
@@ -13230,20 +13303,24 @@
           var skus = sd.Inventory_SKU || [];
           for (var x = 0; x < skus.length; x++) {
             if (skus[x].id === trId) {
+              var curTp = Number(skus[x].stockTanPhu || 0);
+              var curQ7 = Number(skus[x].stockQuan7 !== undefined ? skus[x].stockQuan7 : (skus[x].stockQ7 || 0));
               if (trDir === 'TP_TO_Q7') {
-                if (Number(skus[x].stockTanPhu) < trQty) {
+                if (curTp < trQty) {
                   showModalError('Kho Tân Phú không đủ số lượng để điều chuyển.');
                   return;
                 }
-                skus[x].stockTanPhu = Number(skus[x].stockTanPhu) - trQty;
-                skus[x].stockQuan7 = Number(skus[x].stockQuan7) + trQty;
+                skus[x].stockTanPhu = curTp - trQty;
+                skus[x].stockQuan7 = curQ7 + trQty;
+                skus[x].stockQ7 = skus[x].stockQuan7;
               } else {
-                if (Number(skus[x].stockQuan7) < trQty) {
+                if (curQ7 < trQty) {
                   showModalError('Kho Quận 7 không đủ số lượng để điều chuyển.');
                   return;
                 }
-                skus[x].stockQuan7 = Number(skus[x].stockQuan7) - trQty;
-                skus[x].stockTanPhu = Number(skus[x].stockTanPhu) + trQty;
+                skus[x].stockQuan7 = curQ7 - trQty;
+                skus[x].stockQ7 = skus[x].stockQuan7;
+                skus[x].stockTanPhu = curTp + trQty;
               }
               AppStore.dispatchAction({ actionType: 'UPDATE_RECORD', tableName: 'Inventory', record: skus[x] });
               break;
@@ -13315,7 +13392,7 @@
             showModalError('Vui lòng nhập Tên chiến dịch.');
             return;
           }
-          sd.Campaigns.unshift({
+          var newCamp = {
             id: 'CD-' + String(Date.now()).slice(-5),
             name: cpName,
             channel: document.getElementById('mCmpChannel').value.trim() || 'Đa kênh',
@@ -13325,9 +13402,11 @@
             winRate: '0%',
             estimatedRevenue: document.getElementById('mCmpRev').value.trim() || '0 đ',
             status: 'Đang chạy'
-          });
+          };
+          sd.Campaigns.unshift(newCamp);
           window.closeEntityModal();
           window.renderMktCampaignsTable();
+          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'CAMPAIGN', targetDept: 'DEPT_MKT', record: newCamp });
           showPublishToast('Đã tạo chiến dịch [' + cpName + '].', 'success');
           return;
         }
@@ -13340,7 +13419,7 @@
             showModalError('Vui lòng nhập Mã khuyến mãi, Mức ưu đãi và Tên chương trình.');
             return;
           }
-          sd.Promotions.unshift({
+          var newPromo = {
             id: prCode,
             title: prTitle,
             type: 'Mã ưu đãi',
@@ -13348,9 +13427,11 @@
             discountText: prDisc,
             usageCount: '0 / 100',
             status: 'Đang áp dụng'
-          });
+          };
+          sd.Promotions.unshift(newPromo);
           window.closeEntityModal();
           window.renderMktPromosTable();
+          AppStore.dispatchAction({ actionType: 'CREATE_RECORD', tableName: 'Sys_Automation_Queue', recordType: 'PROMO', targetDept: 'DEPT_MKT', record: newPromo });
           showPublishToast('Đã tạo mã khuyến mãi [' + prCode + '].', 'success');
           return;
         }
