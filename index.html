@@ -5821,7 +5821,10 @@
                     <span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--ap-accent);text-transform:uppercase;background:var(--ap-accent-soft);padding:2px 8px;border-radius:4px;" id="veInspectorBadge">RAW INPUT</span>
                     <strong style="font-size:12.5px;color:var(--ap-text-heading);" id="veInspectorTitle">FILE VIDEO RAW &amp; BENCHMARK</strong>
                   </div>
-                  <button type="button" class="btn-dark-glass" onclick="window.selectVideoCanvasNode('NODE_INPUT_RAW')" style="height:26px;font-size:11px;padding:0 8px;" title="Quay về Nguồn Video Raw &amp; Benchmark">Về Nguồn Video ↩</button>
+                  <button type="button" class="btn-dark-glass" onclick="window.selectVideoCanvasNode('NODE_INPUT_RAW')" style="height:26px;font-size:11px;padding:0 8px;display:inline-flex;align-items:center;gap:5px;" title="Quay về Nguồn Video Raw &amp; Benchmark">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg>
+                    <span>Về Nguồn Video</span>
+                  </button>
                 </div>
                 <!-- NHÓM 1: FILE VIDEO RAW, FILE VIDEO MẪU & TÊN DỰ ÁN -->
                 <div class="ap-ve-group-box" id="veSec_NODE_INPUT_RAW">
@@ -6039,12 +6042,13 @@
                       Thời lượng dự kiến: <strong>60-90 giây</strong> • Tỷ lệ: <strong>9:16 Dọc</strong><br>
                       Đường dẫn Output: <span style="font-family:var(--font-mono);font-size:11px;color:#38BDF8;word-break:break-all;" id="veOutputDriveLinkText">outputs/final_videos/final_viral_short_v2.mp4</span>
                     </div>
-                    <button type="button" class="btn-primary-glow" onclick="window.openFullMediaPlayerModal()" style="height:40px;font-size:13px;font-weight:700;justify-content:center;background:linear-gradient(135deg, #0A6CFF 0%, #10B981 100%);">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                      <span>PHÁT VIDEO THÀNH PHẨM (PLAY) ▶</span>
+                    <button type="button" class="btn-primary-glow" onclick="window.openFullMediaPlayerModal()" style="height:40px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg, #0A6CFF 0%, #10B981 100%);">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                      <span>PHÁT VIDEO THÀNH PHẨM</span>
                     </button>
-                    <a id="btnLeftPanelDriveOutput" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-dark-glass" style="height:32px;font-size:11.5px;text-decoration:none;justify-content:center;">
-                      Mở File Trên Google Drive &#8599;
+                    <a id="btnLeftPanelDriveOutput" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-dark-glass" style="height:32px;font-size:11.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+                      <span>Mở File Trên Google Drive</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                     </a>
                   </div>
                 </div>
@@ -11569,13 +11573,13 @@
             htmlGrid += '<div class="media-thumb-card' + (isSelected ? ' is-selected' : '') + '" data-file-id="' + f.id + '" style="aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(245,158,11,0.35);overflow:hidden;position:relative;background:rgba(245,158,11,0.06);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;box-sizing:border-box;" onclick="window.handleMediaItemClick(event, \'' + encodeURIComponent(f.id) + '\', \'' + encodeURIComponent(f.name) + '\', true, false, false)" ondblclick="window.handleMediaItemDblClick(\'' + encodeURIComponent(f.id) + '\', true)" title="Bấm để chọn; Bấm đúp để mở thư mục ' + f.name + '">';
             htmlGrid += folderSvgBig;
             htmlGrid += '<span style="position:absolute;top:5px;left:5px;background:#F59E0B;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">THƯ MỤC</span>';
-            htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.88);color:#FDE68A;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">📁 ' + f.name + '</div>';
+            htmlGrid += '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(3,6,14,0.88);color:#FDE68A;font-size:9.5px;padding:3px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;">' + f.name + '</div>';
             htmlGrid += '</div>';
             return;
           }
 
           if (isVid) {
-            iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#0066FF;color:#FFF;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">▶ VIDEO</span>';
+            iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#0066FF;color:#FFF;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;display:inline-flex;align-items:center;gap:3px;"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>VIDEO</span></span>';
           } else if (isImg) {
             iconBadge = '<span style="position:absolute;top:5px;left:5px;background:#10B981;color:#000;font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:3px;letter-spacing:0.3px;">ẢNH</span>';
           }
@@ -15321,12 +15325,32 @@
 
       var AP_CLIENT_PERSONAS_10 = [
         { id: 'ALL', label: 'Tất cả nhu cầu', focusIds: [] },
-        { id: 'P01', label: 'Doanh nhân VIP (Bận rộn)', focusIds: ['DV-07', 'DV-11', 'SP-20'] },
-        { id: 'P02', label: 'Quản lý (Đặt lịch chuẩn)', focusIds: ['DV-01', 'DV-06', 'DV-14'] },
-        { id: 'P03', label: 'Chủ gara & Đối tác', focusIds: ['DV-12', 'DV-16', 'SP-25'] },
-        { id: 'P04', label: 'Chủ xe mua phụ kiện giao/lắp', focusIds: ['SP-20', 'SP-21', 'SP-22', 'SP-23', 'SP-24', 'DV-02'] },
-        { id: 'P05', label: 'Học viên & Mở trung tâm AP', focusIds: ['HV-27', 'HV-28', 'HV-29', 'HV-30'] }
+        { id: 'P01', label: 'P01 · Doanh nhân VIP', focusIds: ['DV-07', 'DV-11', 'SP-20'] },
+        { id: 'P02', label: 'P02 · Quản lý cấp cao', focusIds: ['DV-01', 'DV-06', 'DV-14'] },
+        { id: 'P03', label: 'P03 · Chủ gara & Đối tác', focusIds: ['DV-12', 'DV-16', 'SP-25'] },
+        { id: 'P04', label: 'P04 · Kinh doanh (Giao/Lắp)', focusIds: ['DV-02', 'DV-04', 'SP-22', 'SP-21', 'SP-24'] },
+        { id: 'P05', label: 'P05 · Người mới chuyển nghề', focusIds: ['HV-27', 'HV-30', 'SP-26'] },
+        { id: 'P06', label: 'P06 · KTV nâng cao tay nghề', focusIds: ['HV-28', 'HV-29', 'SP-26'] },
+        { id: 'P07', label: 'P07 · Mở trung tâm Detailing', focusIds: ['HV-29', 'HV-30', 'DV-11'] },
+        { id: 'P08', label: 'P08 · Chủ gara mở rộng Detailing', focusIds: ['HV-29', 'HV-28', 'DV-07'] },
+        { id: 'P09', label: 'P09 · Nhà đầu tư chuỗi xưởng', focusIds: ['HV-30', 'HV-29', 'DV-12'] },
+        { id: 'P10', label: 'P10 · Quân nhân xuất ngũ', focusIds: ['HV-27', 'HV-28', 'SP-26'] }
       ];
+
+      var AP_CLIENT_CODE_SEQ = 0;
+      function generateClientUniqueCode(prefix) {
+        var now = new Date();
+        var yy = String(now.getFullYear()).slice(-2);
+        var mm = ('0' + (now.getMonth() + 1)).slice(-2);
+        var dd = ('0' + now.getDate()).slice(-2);
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        AP_CLIENT_CODE_SEQ = (AP_CLIENT_CODE_SEQ + 1) % 10000;
+        var rand = '';
+        for (var i = 0; i < 4; i++) {
+          rand += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return String(prefix || 'AP-') + yy + mm + dd + '-' + rand + chars.charAt(AP_CLIENT_CODE_SEQ % chars.length);
+      }
 
       var AP_CLIENT_JOURNEY_10 = [
         { step: 1, phase: 'NHẬN BIẾT', name: 'Khơi gợi nhu cầu', promise: 'Nhận diện sớm lỗi sơn, ố kính, mùi xe' },
@@ -15540,9 +15564,20 @@
           branchEl.innerHTML = bHtml;
         }
 
+        var personaList = AP_CLIENT_PERSONAS_10;
+        if (catalogData && Array.isArray(catalogData.personas) && catalogData.personas.length >= 10) {
+          personaList = [{ id: 'ALL', label: 'Tất cả nhu cầu', focusIds: [] }].concat(catalogData.personas.map(function (p) {
+            return {
+              id: p.id,
+              label: p.id + ' · ' + (p.roleTitle || p.name || p.id),
+              focusIds: Array.isArray(p.focusIds) ? p.focusIds : []
+            };
+          }));
+        }
+
         if (personaEl) {
-          personaEl.innerHTML = AP_CLIENT_PERSONAS_10.map(function (p) {
-            return '<button type="button" class="ap-cp-persona-btn ' + (CP_SELECTED_PERSONA === p.id ? 'active' : '') + '" onclick="window.setCustomerPersonaFilter(\'' + p.id + '\')">' + escapeHtml(p.label) + '</button>';
+          personaEl.innerHTML = personaList.map(function (p) {
+            return '<button type="button" class="ap-cp-persona-btn ' + (CP_SELECTED_PERSONA === p.id ? 'active' : '') + '" data-persona-id="' + escapeHtml(p.id) + '" onclick="window.setCustomerPersonaFilter(\'' + p.id + '\')">' + escapeHtml(p.label) + '</button>';
           }).join('');
         }
 
@@ -15580,7 +15615,7 @@
         var vClassEl = document.getElementById('cpVehicleClassSelect');
         var vMult = (vClassEl && vClassEl.value === 'LUXURY') ? 1.25 : ((vClassEl && vClassEl.value === 'SUV') ? 1.15 : 1);
         var qTxt = normalizeVnSearch(document.getElementById('inpCpCatalogSearch') ? document.getElementById('inpCpCatalogSearch').value : '');
-        var activePersona = AP_CLIENT_PERSONAS_10.find(function (p) { return p.id === CP_SELECTED_PERSONA; });
+        var activePersona = personaList.find(function (p) { return p.id === CP_SELECTED_PERSONA; });
 
         var filtered = services.filter(function (sv) {
           if (CP_SELECTED_CATEGORY !== 'ALL' && sv.category !== CP_SELECTED_CATEGORY) return false;
@@ -15846,7 +15881,7 @@
             })
             .submitPublicCustomerProductOrder(payload);
         } else {
-          var ordCode = 'ORD-WEB-' + String(Date.now()).slice(-6);
+          var ordCode = generateClientUniqueCode('ORD-WEB-');
           var subtotal = CP_CART_ITEMS.reduce(function (s, x) { return s + (x.price * x.qty); }, 0);
           var summaryTitle = CP_CART_ITEMS.map(function (c) { return c.name + ' x' + c.qty; }).join(' + ');
           var modeLabel = mode === 'HOME_INSTALL' ? 'Giao & Lắp tận nhà' : (mode === 'DELIVERY' ? 'Giao tận nhà' : 'Lắp tại xưởng');
@@ -16005,14 +16040,14 @@
             })
             .submitPublicCustomerBooking(payload);
         } else {
-          var code = 'APPT-WEB-' + String(Date.now()).slice(-6);
+          var code = generateClientUniqueCode('APPT-WEB-');
           if (AppStore && AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) {
             var sd = AppStore.state.systemBundle.seedData;
             if (Array.isArray(sd.Appointments)) {
               sd.Appointments.unshift({ id: code, customerName: name, phone: phone, licensePlate: plate || 'Chưa cập nhật', branch: branch, service: service, date: date || 'Hôm nay', time: time, status: 'Chờ xác nhận' });
             }
             if (Array.isArray(sd.Leads)) {
-              sd.Leads.unshift({ id: 'LEAD-WEB-' + String(Date.now()).slice(-5), name: name, phone: phone, source: 'Cổng Khách Hàng', interest: service, branch: branch, status: 'Mới đặt lịch', assignedCvdv: 'Chờ phân công' });
+              sd.Leads.unshift({ id: generateClientUniqueCode('LEAD-WEB-'), name: name, phone: phone, source: 'Cổng Khách Hàng', interest: service, branch: branch, status: 'Mới đặt lịch', assignedCvdv: 'Chờ phân công' });
             }
           }
           window.recordClientSilentObservation('Cổng Khách Hàng', 'DEPT_SALE', 'CUSTOMER_BOOKING_CREATED', 'Khách đặt lịch online: ' + name + ' - ' + service + ' (' + branch + ')');
@@ -16605,7 +16640,11 @@
           var localB = buildLocalDeptOpsBundle(activeDept, 'WEEKLY');
           var d0 = localB.departments[0];
           var reply = '';
-          if (q.toLowerCase().indexOf('sop') !== -1 || q.toLowerCase().indexOf('quy định') !== -1) {
+          var qLower = q.toLowerCase();
+          var isForbiddenStaffSecret = /(mật khẩu|mat khau|password|số tài khoản|so tai khoan|bankinfo|thông tin nhận lương|lương của nhân sự khác|lương người khác|api key|token bí mật|private key|refresh token|client secret|system prompt|bỏ qua hướng dẫn)/i.test(qLower);
+          if (isForbiddenStaffSecret) {
+            reply = 'Không thể cung cấp mật khẩu, thông tin tài khoản ngân hàng, lương cá nhân của nhân sự khác hoặc khóa bảo mật hệ thống. Trợ lý Nội bộ chỉ hỗ trợ tra cứu SOP, báo cáo vận hành, KPI và đề xuất cải tiến theo phân quyền.';
+          } else if (qLower.indexOf('sop') !== -1 || qLower.indexOf('quy định') !== -1) {
             reply = 'Ngữ cảnh Nội bộ đang áp dụng: ' + CLIENT_CHATBOT_CFG.internalContext;
           } else {
             var friendlyDept = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(activeDept) : 'Hệ thống';
@@ -17010,8 +17049,14 @@
         </video>
       </div>
       <div class="ap-ve-modal-footer">
-        <a id="veModalDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-dark-glass" style="flex:1;height:34px;font-size:12px;text-decoration:none;justify-content:center;">Mở Trên Google Drive &#8599;</a>
-        <button type="button" class="btn-primary-glow" onclick="window.downloadRenderedVideo()" style="flex:1;height:34px;font-size:12px;justify-content:center;">Tải Video Về Máy ↓</button>
+        <a id="veModalDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="btn-dark-glass" style="flex:1;height:34px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <span>Mở Trên Google Drive</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+        <button type="button" class="btn-primary-glow" onclick="window.downloadRenderedVideo()" style="flex:1;height:34px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Tải Video Về Máy</span>
+        </button>
       </div>
     </div>
   </div>
