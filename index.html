@@ -1718,14 +1718,16 @@
 
     /* NÚT HÀNH ĐỘNG CHÍNH (BUTTON DARK GLASS & COBALT GRADIENT) */
     .btn-dark-glass,
-    .btn-publish-3d {
+    .btn-publish-3d,
+    .btn-primary-glow {
       height: 38px;
       padding: 0 16px;
       border-radius: 9px;
-      background: linear-gradient(120deg, #0052CC 0%, #0A6CFF 50%, #1D4ED8 100%);
+      background-color: #0066FF;
+      background: linear-gradient(120deg, #0052CC 0%, #0066FF 50%, #1D4ED8 100%);
       background-size: 200% 200%;
       background-position: 0% 50%;
-      border: 1px solid rgba(147, 197, 253, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.55);
       color: #FFFFFF;
       font-family: var(--font-sans);
       font-size: 12px;
@@ -1739,18 +1741,26 @@
       position: relative;
       overflow: hidden;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(10, 108, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 102, 255, 0.28);
       transition: background-position 0.4s ease, transform 0.18s ease, box-shadow 0.2s ease;
     }
+    .btn-primary-glow {
+      box-shadow: 0 6px 20px rgba(0, 102, 255, 0.36);
+    }
     .btn-dark-glass:hover:not(:disabled),
-    .btn-publish-3d:hover:not(:disabled) {
+    .btn-publish-3d:hover:not(:disabled),
+    .btn-primary-glow:hover:not(:disabled) {
       background-position: 100% 50%;
       transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(10, 108, 255, 0.38);
+      box-shadow: 0 10px 24px rgba(0, 102, 255, 0.42);
     }
     .btn-dark-glass:active:not(:disabled),
-    .btn-publish-3d:active:not(:disabled) {
+    .btn-publish-3d:active:not(:disabled),
+    .btn-primary-glow:active:not(:disabled) {
       transform: translateY(0) scale(0.985);
+    }
+    body[data-ui-mode="easy"] .ap-easy-hide {
+      display: none !important;
     }
 
     /* =========================================================================
@@ -5029,7 +5039,7 @@
             <div>
               <div class="home-tag-pill">
                 <span class="home-tag-dot"></span>
-                <span>THƯ KÝ CÁ NHÂN &bull; KẾT NỐI ĐA CỔNG &amp; 4 PHÂN LÀN AI</span>
+                <span>TRỢ LÝ ĐIỀU HÀNH CÁ NHÂN &bull; BÁO CÁO ĐA PHÒNG BAN</span>
               </div>
               <h1 class="home-title">TRỢ LÝ CÁ NHÂN JAVIS AI</h1>
             </div>
@@ -5055,26 +5065,26 @@
                 <input type="text" id="inpJavisAccount" class="ap-slot-input" placeholder="Ví dụ: DUC hoặc email công việc" />
               </div>
               <div>
-                <label class="ap-field-label" for="selJavisRuntimeEnv">Môi trường xử lý AI</label>
+                <label class="ap-field-label" for="selJavisRuntimeEnv">Kênh xử lý ưu tiên</label>
                 <select id="selJavisRuntimeEnv" class="ap-slot-input">
-                  <option value="ROG">Máy trực ROG 24/7</option>
-                  <option value="VPS">Máy chủ VPS Cloud</option>
-                  <option value="LOCAL">Máy cục bộ (Localhost)</option>
+                  <option value="ROG">Trạm xử lý thường trực</option>
+                  <option value="VPS">Máy chủ đám mây</option>
+                  <option value="LOCAL">Thiết bị cá nhân</option>
                 </select>
               </div>
               <div>
-                <label class="ap-field-label" for="inpJavisCustomUrl">Địa chỉ máy chủ (tùy chọn)</label>
-                <input type="text" id="inpJavisCustomUrl" class="ap-slot-input" placeholder="https://javis.yourdomain.vn" />
+                <label class="ap-field-label" for="inpJavisCustomUrl">Địa chỉ dịch vụ (nếu có)</label>
+                <input type="text" id="inpJavisCustomUrl" class="ap-slot-input" placeholder="Nhập địa chỉ dịch vụ Javis của bạn" />
               </div>
               <div>
-                <label class="ap-field-label" for="inpJavisPersonalToken">Mã khóa cá nhân (tùy chọn)</label>
+                <label class="ap-field-label" for="inpJavisPersonalToken">Mã khóa cá nhân</label>
                 <input type="password" id="inpJavisPersonalToken" class="ap-slot-input" placeholder="Nhập mã kết nối Javis" />
               </div>
             </div>
             <div id="javisLoginFeedback" class="ap-inline-error" style="margin-top:8px;"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
               <button type="button" class="btn-primary-glow" id="btnJavisUserLogin" onclick="window.connectPersonalJavisAccount()">Đăng nhập Javis</button>
-              <button type="button" class="btn-dark-glass" id="btnJavisTestConn" onclick="window.testPersonalJavisConnection()">Kiểm tra cổng kết nối</button>
+              <button type="button" class="btn-dark-glass" id="btnJavisTestConn" onclick="window.testPersonalJavisConnection()">Kiểm tra kết nối</button>
               <button type="button" class="btn-dark-glass" id="btnJavisLogout" style="display:none;" onclick="window.disconnectPersonalJavisAccount()">Ngắt kết nối Javis</button>
             </div>
           </div>
@@ -5119,13 +5129,13 @@
               <div id="javisSyncFeedback" class="ap-inline-success" style="margin-top:8px;"></div>
             </div>
 
-            <!-- CỘT PHẢI: 4 PHÂN LÀN AI (8 LÀN CON) & GIÁM SÁT NGẦM -->
+            <!-- CỘT PHẢI: BẢNG ĐIỀU PHỐI TÁC VỤ TỰ ĐỘNG & GIÁM SÁT -->
             <div class="ap-collapsible-card" id="apFourLaneMonitorCard" data-easy-collapse="true">
               <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apFourLaneMonitorCard')">
                 <div class="ap-collapsible-head-left">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-                  <span class="ap-collapsible-title">4 PHÂN LÀN AI (8 LÀN CON) &amp; GIÁM SÁT NGẦM</span>
-                  <span class="ap-collapsible-summary" id="apFourLaneSummaryText">ROG 24/7 &bull; 4 phân làn / 8 làn con</span>
+                  <span class="ap-collapsible-title">BẢNG ĐIỀU PHỐI TÁC VỤ TỰ ĐỘNG &amp; GIÁM SÁT</span>
+                  <span class="ap-collapsible-summary" id="apFourLaneSummaryText">Trạm thường trực &bull; 4 nhóm tác vụ</span>
                 </div>
                 <span class="ap-collapsible-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
               </button>
@@ -5133,10 +5143,10 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
                   <div style="display:flex;align-items:center;gap:6px;">
                     <select id="selAdminAiRuntimeEnv" class="ap-toolbar-select">
-                      <option value="ROG">Môi trường: Máy trực ROG 24/7</option>
-                      <option value="VPS">Môi trường: Máy chủ VPS Cloud</option>
+                      <option value="ROG">Kênh: Trạm thường trực</option>
+                      <option value="VPS">Kênh: Máy chủ đám mây</option>
                     </select>
-                    <button type="button" class="btn-dark-glass" id="btnSaveAiRuntimeEnv" onclick="window.saveAdminAiRuntimeEnv()">Lưu môi trường</button>
+                    <button type="button" class="btn-dark-glass" id="btnSaveAiRuntimeEnv" onclick="window.saveAdminAiRuntimeEnv()">Lưu lựa chọn</button>
                   </div>
                   <button type="button" class="btn-dark-glass" onclick="window.runSilentSystemAuditScan()">Chạy quét giám sát</button>
                 </div>
@@ -5144,7 +5154,7 @@
                 <div class="ap-four-lane-grid" id="apFourLaneGrid"></div>
 
                 <div style="font-size:12px;font-weight:700;color:var(--ap-text-heading);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
-                  <span>LUỒNG GIÁM SÁT NGẦM THAO TÁC &amp; BẤT THƯỜNG</span>
+                  <span>NHẬT KÝ GIÁM SÁT VẬN HÀNH &amp; CẢNH BÁO</span>
                   <span class="char-badge" id="apSilentAlertCountBadge">0 ngoại lệ</span>
                 </div>
                 <div class="ap-silent-feed" id="apSilentAuditFeed"></div>
@@ -5979,7 +5989,7 @@
             </div>
           </div>
 
-          <div class="ap-ai-insight-strip">
+          <div class="ap-ai-insight-strip ap-easy-hide" id="saleAiInsightStrip">
             <div class="ap-ai-left">
               <div class="ap-ai-orb">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -6010,19 +6020,19 @@
             <div class="ap-dept-subpane active" id="saleSubpane_customers">
               <div class="ap-filter-toolbar">
                 <input type="text" id="inpCustSearch" class="ap-toolbar-input" placeholder="Tìm tên, SĐT, biển số, dòng xe, mã KH..." oninput="window.onCustomerFilterChanged()" />
-                <select id="selCustTierFilter" class="ap-toolbar-select" onchange="window.onCustomerFilterChanged()">
+                <select id="selCustTierFilter" class="ap-toolbar-select ap-easy-hide" onchange="window.onCustomerFilterChanged()">
                   <option value="ALL">Tất cả hạng</option>
                   <option value="VIP">VIP</option>
                   <option value="Thân thiết">Thân thiết</option>
                   <option value="Thường">Thường</option>
                 </select>
-                <select id="selCustAgeFilter" class="ap-toolbar-select" onchange="window.onCustomerFilterChanged()">
+                <select id="selCustAgeFilter" class="ap-toolbar-select ap-easy-hide" onchange="window.onCustomerFilterChanged()">
                   <option value="ALL">Tuổi 25–60 (Tất cả)</option>
                   <option value="25-35">25–35 tuổi</option>
                   <option value="36-45">36–45 tuổi</option>
                   <option value="46-60">46–60 tuổi</option>
                 </select>
-                <select id="selCustBrandFilter" class="ap-toolbar-select" onchange="window.onCustomerFilterChanged()">
+                <select id="selCustBrandFilter" class="ap-toolbar-select ap-easy-hide" onchange="window.onCustomerFilterChanged()">
                   <option value="ALL">Tất cả hãng xe</option>
                   <option value="VinFast">VinFast</option>
                   <option value="Mercedes-Benz">Mercedes-Benz</option>
@@ -6037,7 +6047,7 @@
                   <option value="KIA">KIA</option>
                 </select>
                 <button type="button" class="btn-dark-glass" id="btnAddCustomer" onclick="window.openEntityModal('CUSTOMER')">+ Thêm Khách Hàng</button>
-                <button type="button" class="ap-page-btn" id="btnExportCustomersCsv" onclick="window.exportCustomersCsv()">Xuất CSV</button>
+                <button type="button" class="ap-page-btn ap-easy-hide" id="btnExportCustomersCsv" onclick="window.exportCustomersCsv()">Xuất CSV</button>
               </div>
               <div class="ap-table-wrap" id="tableContainerCustomers"></div>
               <div class="ap-pagination-bar" id="custPaginationBar">
@@ -6137,7 +6147,7 @@
             </div>
           </div>
 
-          <div class="ap-ai-insight-strip">
+          <div class="ap-ai-insight-strip ap-easy-hide" id="techAiInsightStrip">
             <div class="ap-ai-left">
               <div class="ap-ai-orb">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
@@ -6162,7 +6172,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                 <span>TRẠNG THÁI 6 KHOANG DỊCH VỤ TRỰC TIẾP (TÂN PHÚ &amp; QUẬN 7)</span>
               </span>
-              <span class="char-badge">Giám sát Khoang Thời Gian Thực</span>
+              <span class="char-badge ap-easy-hide">Giám sát Khoang Thời Gian Thực</span>
             </div>
             <div class="ap-bay-grid" id="workshopBayGrid"></div>
           </div>
@@ -6263,7 +6273,7 @@
             </div>
           </div>
 
-          <div class="ap-ai-insight-strip">
+          <div class="ap-ai-insight-strip ap-easy-hide" id="saleAiInsightStrip">
             <div class="ap-ai-left">
               <div class="ap-ai-orb">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -10052,39 +10062,16 @@
               projectName: projectName,
               driveFolderId: driveFolderId,
               rawVideoUrl: rawInputVal
-            });
+            }, AppStore.state.currentUser);
         } else {
-          // Demo Mode / GitHub Pages: Gọi trực tiếp Local Gateway qua Cloudflare Tunnel
-          fetch('https://gateway.triduccar.media/v1/video/render', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Secret-Key': 'tdcm_secret_2026'
-            },
-            body: JSON.stringify({
-              contentType: contentType,
-              projectName: projectName,
-              driveFolderId: driveFolderId,
-              rawVideoUrl: rawInputVal
-            })
-          })
-            .then(function (r) { return r.json(); })
-            .then(function (res) {
-              if (res && res.success) {
-                finishPipeline(res.downloadUrl, res.fileName);
-              } else {
-                var fallbackDriveUrl = (rawInputVal.indexOf('http') === 0 || rawInputVal.indexOf('drive.google.com') !== -1)
-                  ? rawInputVal
-                  : ('https://drive.google.com/drive/folders/' + driveFolderId);
-                finishPipeline(fallbackDriveUrl, 'Video_AP_Output_Rendered.mp4');
-              }
-            })
-            .catch(function () {
-              var fallbackDriveUrl = (rawInputVal.indexOf('http') === 0 || rawInputVal.indexOf('drive.google.com') !== -1)
-                ? rawInputVal
-                : ('https://drive.google.com/drive/folders/' + driveFolderId);
-              finishPipeline(fallbackDriveUrl, 'Video_AP_Output_Rendered.mp4');
-            });
+          // Demo Mode / GitHub Pages: Không nhúng secret máy chủ vào client tĩnh
+          var fallbackDriveUrl = (rawInputVal.indexOf('http') === 0 || rawInputVal.indexOf('drive.google.com') !== -1)
+            ? rawInputVal
+            : ('https://drive.google.com/drive/folders/' + driveFolderId);
+          if (typeof showPublishToast === 'function') {
+            showPublishToast('Chế độ xem thử tĩnh: Render video trực tiếp được kích hoạt trên hệ thống chính thức.', 'info');
+          }
+          finishPipeline(fallbackDriveUrl, 'Video_AP_Output_Rendered.mp4');
         }
       };
 
@@ -10547,7 +10534,7 @@
                 }
               }
             })
-            .getSavedDriveUploadFolders();
+            .getSavedDriveUploadFolders(AppStore.state.currentUser);
         }
       };
 
@@ -13396,7 +13383,7 @@
           { name: 'Facebook Pages (Hội thoại)', status: 'Chờ cấp Token', detail: 'Điền Page Access Token trong tab Khóa API để đồng bộ tin nhắn.' },
           { name: 'Zalo OA (Hội thoại & ZBS)', status: 'Chờ cấp Token', detail: 'Điền Zalo OA Token / Refresh Token để nhận và gửi tin.' },
           { name: 'Haravan POS (Kho & Khuyến mãi)', status: 'Chờ cấp Token', detail: 'Đã có cấu trúc đồng bộ SKU & Khuyến mãi; cần Token thật.' },
-          { name: 'Getfly CRM (Lead & Đối soát)', status: 'Chờ cấp API Key', detail: 'Đã chuẩn bị sẵn cổng kết nối đồng bộ; cần khóa API chính thức để kích hoạt.' },
+          { name: 'Getfly CRM (Lead & Đối soát)', status: 'Chờ cấp API Key', detail: 'Đã chuẩn bị sẵn cấu trúc đồng bộ; cần khóa API chính thức để kích hoạt.' },
           { name: 'eSMS & Resend (SMS / Email)', status: 'Chờ cấp API Key', detail: 'Hỗ trợ gửi tin xác nhận lịch hẹn & CSKH tự động.' },
           { name: 'Tổng đài OmiCall', status: 'Chờ cấu hình Webhook', detail: 'Ghi nhận cuộc gọi nhỡ & tạo việc gọi lại cho CVDV.' }
         ];
@@ -14404,14 +14391,14 @@
         window.setUiDensityMode(initialMode, false);
       };
 
-      // Giám sát ngầm & 4 Phân làn / 8 Làn con (Demo + Live Backend Sync)
+      // Giám sát vận hành & Điều phối 4 nhóm tác vụ tự động
       var CLIENT_SILENT_EVENTS = [];
       var CLIENT_FOUR_LANE_STATE = {
         runtimeEnv: { env: 'ROG', status: 'STANDBY', silentMonitorEnabled: true },
         lanes: {
           LLM_POOL: {
             key: 'LLM_POOL',
-            title: 'Phân làn 1 · Trí Tuệ AI & Javis',
+            title: 'Nhóm 1 · Trợ Lý & Báo Cáo',
             icon: 'sparkles',
             subtitle: '1A: Trợ lý Javis cá nhân | 1B: Tổng hợp báo cáo & phân tích ngoại lệ',
             subLanes: ['1A', '1B'],
@@ -14420,27 +14407,27 @@
           },
           MEDIA_RENDER: {
             key: 'MEDIA_RENDER',
-            title: 'Phân làn 2 · Dựng Media & Nội Dung',
+            title: 'Nhóm 2 · Nội Dung & Video',
             icon: 'film',
-            subtitle: '2A: Kịch bản & AI Cloud | 2B: Render Video ROG/VPS cục bộ',
+            subtitle: '2A: Biên tập kịch bản | 2B: Xử lý video tự động',
             subLanes: ['2A', '2B'],
             activeTasks: [],
             queuedTasks: []
           },
           BROWSER_AIR: {
             key: 'BROWSER_AIR',
-            title: 'Phân làn 3 · Tự Động Hóa Kênh & CSKH',
+            title: 'Nhóm 3 · Chăm Sóc & Đặt Lịch',
             icon: 'globe',
-            subtitle: '3A: Thu Lead Cổng Khách & Đa kênh | 3B: Nhắc lịch & CSKH tự động',
+            subtitle: '3A: Tiếp nhận yêu cầu đặt lịch | 3B: Nhắc lịch & chăm sóc khách',
             subLanes: ['3A', '3B'],
             activeTasks: [],
             queuedTasks: []
           },
           DATA_SYNC: {
             key: 'DATA_SYNC',
-            title: 'Phân làn 4 · Giám Sát Ngầm & Đồng Bộ',
+            title: 'Nhóm 4 · Đối Soát & Đồng Bộ',
             icon: 'activity',
-            subtitle: '4A: Đồng bộ Kho/CRM/Drive | 4B: Giám sát ngầm & soi bất thường',
+            subtitle: '4A: Đồng bộ Kho/CRM/Drive | 4B: Kiểm tra vận hành & cảnh báo',
             subLanes: ['4A', '4B'],
             activeTasks: [],
             queuedTasks: []
@@ -14483,9 +14470,9 @@
         if (!grid) return;
 
         var data = (snapObj && snapObj.lanes) ? snapObj : CLIENT_FOUR_LANE_STATE;
-        var envName = (data.runtimeEnv && data.runtimeEnv.env === 'VPS') ? 'VPS Cloud' : 'ROG 24/7';
+        var envName = (data.runtimeEnv && data.runtimeEnv.env === 'VPS') ? 'Máy chủ đám mây' : 'Trạm thường trực';
         if (selEnv && data.runtimeEnv && data.runtimeEnv.env) selEnv.value = data.runtimeEnv.env;
-        if (sumEl) sumEl.textContent = envName + ' • 4 phân làn / 8 làn con';
+        if (sumEl) sumEl.textContent = envName + ' • 4 nhóm tác vụ';
 
         var order = ['LLM_POOL', 'MEDIA_RENDER', 'BROWSER_AIR', 'DATA_SYNC'];
         var html = '';
@@ -14585,9 +14572,9 @@
             })
             .saveAiRuntimeEnvironment({ env: nextEnv, silentMonitorEnabled: true }, AppStore.state.currentUser);
         } else {
-          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'ENV_SWITCH', 'Chuyển môi trường AI sang ' + nextEnv);
+          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'ENV_SWITCH', 'Chuyển kênh xử lý sang ' + (nextEnv === 'VPS' ? 'Máy chủ đám mây' : 'Trạm thường trực'));
           renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
-          showPublishToast('Đã chuyển môi trường AI sang ' + (nextEnv === 'VPS' ? 'VPS Cloud' : 'Máy trực ROG 24/7'), 'success');
+          showPublishToast('Đã chuyển kênh xử lý sang ' + (nextEnv === 'VPS' ? 'Máy chủ đám mây' : 'Trạm thường trực'), 'success');
         }
       };
 
@@ -14598,7 +14585,7 @@
         var leads = sd.Leads || [];
         var lowInv = inv.filter(function (x) { return (Number(x.stockTanPhu || 0) + Number(x.stockQ7 || 0)) <= 3; }).length;
         var activeRos = orders.filter(function (o) { return String(o.status || '').indexOf('Đang') !== -1; }).length;
-        window.recordClientSilentObservation('Javis Giám Sát 4B', 'SYSTEM', lowInv > 0 ? 'ALERT' : 'WATCH', 'Quét toàn hệ thống: ' + activeRos + ' xe trong xưởng, ' + leads.length + ' lead, ' + lowInv + ' vật tư cần bổ sung.');
+        window.recordClientSilentObservation('Javis Giám Sát', 'SYSTEM', lowInv > 0 ? 'ALERT' : 'WATCH', 'Quét toàn hệ thống: ' + activeRos + ' xe trong xưởng, ' + leads.length + ' lead, ' + lowInv + ' vật tư cần bổ sung.');
         if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
           google.script.run
             .withSuccessHandler(function (res) {
@@ -14611,7 +14598,7 @@
         } else {
           renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
         }
-        showPublishToast('Đã chạy quét giám sát ngầm qua Phân làn 4 (4B).', 'success');
+        showPublishToast('Đã hoàn tất quét giám sát vận hành.', 'success');
       };
 
       window.killAiLaneJob = function (laneKey, jobId) {
@@ -14626,7 +14613,7 @@
           var lane = CLIENT_FOUR_LANE_STATE.lanes[laneKey];
           if (lane) lane.activeTasks = (lane.activeTasks || []).filter(function (j) { return j.id !== jobId; });
           renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
-          showPublishToast('Đã dừng tác vụ trên phân làn.', 'success');
+          showPublishToast('Đã dừng tác vụ.', 'success');
         }
       };
 
@@ -14654,8 +14641,8 @@
         if (selEnv && c.runtimeEnv) selEnv.value = c.runtimeEnv;
         if (inpUrl && c.javisUrl) inpUrl.value = c.javisUrl;
 
-        var envLabel = (c.runtimeEnv === 'VPS') ? 'VPS Cloud' : ((c.runtimeEnv === 'LOCAL') ? 'Máy cục bộ' : 'ROG 24/7');
-        if (c.connected) {
+        var envLabel = (c.runtimeEnv === 'VPS') ? 'Máy chủ đám mây' : ((c.runtimeEnv === 'LOCAL') ? 'Thiết bị cá nhân' : 'Trạm thường trực');
+        if (c.connected === true) {
           if (pill) {
             pill.textContent = 'Đã kết nối Javis · ' + (c.javisAccount || 'Cá nhân') + ' (' + envLabel + ')';
             pill.className = 'ap-status-chip done';
@@ -14666,7 +14653,7 @@
           if (btnLogin) btnLogin.textContent = 'Cập nhật kết nối';
         } else {
           if (pill) {
-            pill.textContent = 'Chưa đăng nhập Javis cá nhân';
+            pill.textContent = 'Chưa kết nối Javis cá nhân';
             pill.className = 'ap-status-chip';
           }
           if (badge) badge.textContent = 'Mỗi nhân sự tự kết nối tài khoản Javis riêng';
@@ -14736,6 +14723,8 @@
         if (errEl) { errEl.textContent = ''; errEl.classList.remove('active'); }
 
         var acc = (inpAcc ? inpAcc.value : '').trim();
+        var urlVal = (inpUrl ? inpUrl.value : '').trim();
+        var tokVal = (inpTok ? inpTok.value : '').trim();
         if (!acc) {
           if (errEl) {
             errEl.textContent = 'Vui lòng nhập tên tài khoản Javis của bạn trước khi đăng nhập.';
@@ -14743,35 +14732,53 @@
           }
           return;
         }
+        if (!urlVal || !tokVal) {
+          applyJavisConfigToUi({ connected: false, javisAccount: acc, runtimeEnv: selEnv ? selEnv.value : 'ROG', javisUrl: urlVal });
+          if (errEl) {
+            errEl.textContent = 'Chưa thể kích hoạt kết nối ngoài: Vui lòng nhập đầy đủ địa chỉ dịch vụ và mã khóa cá nhân để xác thực.';
+            errEl.classList.add('active');
+          }
+          return;
+        }
         var cfg = {
           enabled: true,
-          connected: true,
+          connected: false,
           username: AppStore.state.currentUser.username,
           javisAccount: acc,
           runtimeEnv: selEnv ? selEnv.value : 'ROG',
-          javisUrl: inpUrl ? inpUrl.value.trim() : '',
-          apiToken: inpTok ? inpTok.value.trim() : ''
+          javisUrl: urlVal,
+          apiToken: tokVal
         };
         if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
           google.script.run
             .withSuccessHandler(function (res) {
-              if (res && res.ok) {
-                applyJavisConfigToUi(res.config || cfg);
-                try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify(res.config || cfg)); } catch (e) {}
-                showPublishToast(res.message || 'Đã đăng nhập Javis cá nhân thành công.', 'success');
+              if (res && res.ok && res.config && res.config.connected === true) {
+                applyJavisConfigToUi(res.config);
+                try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify(res.config)); } catch (e) {}
+                showPublishToast(res.message || 'Đã kết nối Javis cá nhân thành công.', 'success');
               } else {
+                var safeCfg = (res && res.config) ? Object.assign({}, res.config, { connected: false }) : cfg;
+                applyJavisConfigToUi(safeCfg);
                 if (errEl) {
-                  errEl.textContent = (res && res.message) ? res.message : 'Chưa thể kết nối Javis lúc này.';
+                  errEl.textContent = (res && res.message) ? res.message : 'Chưa xác thực được máy chủ Javis. Hệ thống vẫn giữ trợ lý nội bộ.';
                   errEl.classList.add('active');
                 }
+              }
+            })
+            .withFailureHandler(function () {
+              applyJavisConfigToUi(cfg);
+              if (errEl) {
+                errEl.textContent = 'Không thể liên lạc máy chủ kiểm tra Javis lúc này. Vui lòng thử lại sau.';
+                errEl.classList.add('active');
               }
             })
             .saveJavisUserBridgeConfig(cfg, AppStore.state.currentUser);
         } else {
           applyJavisConfigToUi(cfg);
-          try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify({ connected: true, javisAccount: cfg.javisAccount, runtimeEnv: cfg.runtimeEnv, javisUrl: cfg.javisUrl })); } catch (e) {}
-          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'JAVIS_LOGIN', 'Đăng nhập Javis cá nhân (' + cfg.javisAccount + ')');
-          showPublishToast('Đã đăng nhập Javis cá nhân cho ' + cfg.javisAccount + '.', 'success');
+          if (errEl) {
+            errEl.textContent = 'Bản xem thử tĩnh không thể xác thực kết nối máy chủ ngoài trực tiếp. Vui lòng đăng nhập trên hệ thống chính thức để xác thực khóa cá nhân.';
+            errEl.classList.add('active');
+          }
         }
       };
 
@@ -14789,14 +14796,28 @@
         var inpTok = document.getElementById('inpJavisPersonalToken');
         var urlVal = inpUrl ? inpUrl.value.trim() : '';
         var tokVal = inpTok ? inpTok.value.trim() : '';
+        var errEl = document.getElementById('javisLoginFeedback');
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('active'); }
         if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
           google.script.run
             .withSuccessHandler(function (res) {
-              showPublishToast((res && res.message) || 'Cổng Javis sẵn sàng hoạt động.', (res && res.ok) ? 'success' : 'warning');
+              var okConn = Boolean(res && res.ok);
+              if (!okConn && errEl) {
+                errEl.textContent = (res && res.message) || 'Chưa kết nối được dịch vụ Javis ngoài.';
+                errEl.classList.add('active');
+              }
+              showPublishToast((res && res.message) || (okConn ? 'Kết nối Javis hoạt động bình thường.' : 'Chưa kết nối được Javis ngoài.'), okConn ? 'success' : 'warning');
             })
             .testJavisBridgeConnection(urlVal, tokVal, AppStore.state.currentUser);
         } else {
-          showPublishToast('Cổng kết nối Javis sẵn sàng đồng bộ báo cáo trực tiếp.', 'success');
+          var msg = (!urlVal || !tokVal)
+            ? 'Chưa nhập địa chỉ dịch vụ hoặc mã khóa cá nhân để kiểm tra kết nối.'
+            : 'Bản xem thử tĩnh chưa kiểm tra trực tiếp máy chủ ngoài; vui lòng kiểm tra trên hệ thống chính thức.';
+          if (errEl) {
+            errEl.textContent = msg;
+            errEl.classList.add('active');
+          }
+          showPublishToast(msg, 'warning');
         }
       };
 
@@ -14917,7 +14938,7 @@
           { num: '05', title: 'Xưởng Dịch Vụ 6 Khoang', metric: orders.length + ' Tổng lệnh RO', note: 'Tự ánh xạ định mức công việc', dept: 'DEPT_TECH' },
           { num: '06', title: 'Tự động Trừ Kho', metric: lowInv + ' Mã cần nhập bù', note: 'Giám sát chênh lệch tồn vật tư', dept: 'DEPT_INV' },
           { num: '07-08', title: 'Đối soát & Bảo hành', metric: fin.length + ' Giao dịch sổ quỹ', note: 'Kích hoạt bảo hành lên Cổng Khách', dept: 'DEPT_FIN' },
-          { num: '09-10', title: 'Javis & Cải tiến A → Z', metric: cust.length + ' Hồ sơ 360°', note: 'Giám sát ngầm 4 phân làn AI', dept: 'DEPT_JAVIS' }
+          { num: '09-10', title: 'Javis & Cải tiến A → Z', metric: cust.length + ' Hồ sơ 360°', note: 'Trợ lý tổng hợp & cải tiến liên tục', dept: 'DEPT_JAVIS' }
         ];
         var html = '';
         for (var i = 0; i < steps.length; i++) {
@@ -15071,15 +15092,20 @@
 
         var warHtml = wars.length
           ? wars.map(function (w) {
-              return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(w.service || 'Bảo hành Ceramic / PPF') + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Hạn đến: ' + escapeHtml(w.expiryDate || '12/2027') + '</div></div><span class="ap-status-chip done">' + escapeHtml(w.status || 'Còn hiệu lực') + '</span></div>';
+              return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(w.service || 'Bảo hành Ceramic / PPF') + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Hạn đến: ' + escapeHtml(w.expiryDate || 'Đang cập nhật') + '</div></div><span class="ap-status-chip done">' + escapeHtml(w.status || 'Đang theo dõi') + '</span></div>';
             }).join('')
-          : '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">Thẻ Bảo Hành Điện Tử AP</div><div style="font-size:11px;color:var(--ap-text-muted);">Biển số ' + escapeHtml(p.licensePlate || 'Đang cập nhật') + ' &bull; Hạn: 12/2027</div></div><span class="ap-status-chip done">Đang kích hoạt</span></div>';
+          : '<div style="font-size:12px;color:var(--ap-text-muted);">Chưa ghi nhận thẻ bảo hành điện tử phát sinh trên hệ thống.</div>';
 
         var voucherHtml = vouchers.map(function (v) {
           return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(v.title) + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Mã: ' + escapeHtml(v.code) + ' &bull; HSD: ' + escapeHtml(v.validUntil) + '</div></div><button type="button" class="ap-page-btn" onclick="window.switchCustomerPortalTab(\'booking\')">Dùng ngay</button></div>';
         }).join('');
 
+        var demoNoticeHtml = CP_ACTIVE_CUSTOMER.isDemoSimulation
+          ? '<div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(245,158,11,0.4);background:rgba(245,158,11,0.1);color:#F59E0B;font-size:12px;font-weight:600;">Đang xem dữ liệu mô phỏng mẫu — chưa kết nối hồ sơ thực tế.</div>'
+          : '';
+
         dashEl.innerHTML =
+          demoNoticeHtml +
           '<div class="ap-kpi-grid" style="margin-bottom:16px;">' +
             '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">CHỦ XE</div><div style="font-size:17px;font-weight:700;color:var(--ap-text-heading);margin-top:4px;">' + escapeHtml(p.name) + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">' + escapeHtml(p.phone || '') + '</div></div>' +
             '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">PHƯƠNG TIỆN CHÍNH</div><div style="font-size:17px;font-weight:700;color:var(--ap-text-heading);margin-top:4px;">' + escapeHtml(p.licensePlate || 'Đang cập nhật') + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">' + escapeHtml(p.vehicle || '') + '</div></div>' +
@@ -15125,51 +15151,49 @@
             })
             .checkCustomerPortalLogin(idVal, otpVal);
         } else {
-          if (otpVal !== '1234' && otpVal !== '0000') {
-            if (err) {
-              err.textContent = 'Mã OTP chưa đúng. Vui lòng thử lại (OTP mẫu: 1234).';
-              err.classList.add('active');
-            }
-            return;
+          if (err) {
+            err.textContent = 'Xác thực OTP qua SĐT hiện chưa bật trên bản xem thử tĩnh. Quý khách vui lòng chọn "Xem mẫu Garage VIP" để xem giao diện mô phỏng.';
+            err.classList.add('active');
           }
-          var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
-          var custs = sd.Customers || [];
-          var qNorm = normalizeVnSearch(idVal);
-          var match = custs.find(function (c) {
-            return String(c.id || '').toUpperCase() === idVal.toUpperCase() || matchesCompactQuery((c.phone || '') + ' ' + (c.licensePlate || ''), qNorm);
-          }) || { id: 'KH-TEST-0001', name: 'Nguyễn Văn Hùng (VIP)', phone: '0901234567', licensePlate: '51K-888.99', carBrand: 'Mercedes', carModel: 'GLC 300', branch: 'AP - Tân Phú', tier: 'Platinum VIP', loyaltyPoints: 3200 };
-          CP_ACTIVE_CUSTOMER = {
-            ok: true,
-            customerToken: 'CUST_DEMO_' + Date.now(),
-            profile: {
-              id: match.id,
-              name: match.name || 'Khách hàng VIP',
-              phone: match.phone || '',
-              licensePlate: match.licensePlate || '51K-888.99',
-              vehicle: [match.carBrand || '', match.carModel || ''].join(' ').trim() || 'Ô tô cá nhân',
-              branch: match.branch || 'AP - Tân Phú',
-              tier: match.tier || 'Platinum VIP',
-              loyaltyPoints: match.loyaltyPoints || 2450
-            },
-            orders: (sd.Orders || []).slice(0, 3),
-            warranties: (sd.Warranty_Care || []).slice(0, 2),
-            vouchers: [
-              { code: 'AP-DETAIL-15', title: 'Giảm 15% Detailing Khoang Máy & Nội Thất', validUntil: '31/12/2026' }
-            ]
-          };
-          try { localStorage.setItem('apCustomerPortalSession', JSON.stringify(CP_ACTIVE_CUSTOMER)); } catch (e) {}
-          window.closeCustomerLoginModal();
-          window.switchCustomerPortalTab('garage');
-          showPublishToast('Chào mừng ' + CP_ACTIVE_CUSTOMER.profile.name + '!', 'success');
         }
       };
 
       window.loginCustomerDemoVip = function () {
-        var inpId = document.getElementById('inpCpLoginIdentifier');
-        var inpOtp = document.getElementById('inpCpLoginOtp');
-        if (inpId) inpId.value = 'KH-TEST-0001';
-        if (inpOtp) inpOtp.value = '1234';
-        window.submitCustomerPortalLogin();
+        var isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+        if (isGasEnv) {
+          var err = document.getElementById('cpLoginModalError');
+          if (err) {
+            err.textContent = 'Chế độ xem mẫu chỉ áp dụng trên trang giới thiệu tĩnh. Trên hệ thống chính thức, Quý khách vui lòng đăng nhập bằng mã OTP.';
+            err.classList.add('active');
+          }
+          showPublishToast('Trên hệ thống chính thức vui lòng đăng nhập bằng mã OTP.', 'warning');
+          return;
+        }
+        var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+        CP_ACTIVE_CUSTOMER = {
+          ok: true,
+          isDemoSimulation: true,
+          customerToken: 'CUST_DEMO_' + Date.now(),
+          profile: {
+            id: 'KH-DEMO-VIP',
+            name: 'Nguyễn Văn Hùng (Mô phỏng)',
+            phone: '0901 *** 567',
+            licensePlate: '51K-888.99',
+            vehicle: 'Mercedes GLC 300',
+            branch: 'AP - Tân Phú',
+            tier: 'Platinum VIP',
+            loyaltyPoints: 3200
+          },
+          orders: (sd.Orders || []).slice(0, 3),
+          warranties: (sd.Warranty_Care || []).slice(0, 2),
+          vouchers: [
+            { code: 'AP-DETAIL-15', title: 'Giảm 15% Detailing Khoang Máy & Nội Thất (Mẫu)', validUntil: '31/12/2026' }
+          ]
+        };
+        try { localStorage.setItem('apCustomerPortalSession', JSON.stringify(CP_ACTIVE_CUSTOMER)); } catch (e) {}
+        window.closeCustomerLoginModal();
+        window.switchCustomerPortalTab('garage');
+        showPublishToast('Đang hiển thị dữ liệu Garage mô phỏng mẫu.', 'info');
       };
 
       window.logoutCustomerPortal = function () {
@@ -15292,19 +15316,26 @@
           var orders = sd.Orders || [];
           var qNorm = normalizeVnSearch(q);
           var hits = [];
+          var wars = sd.Warranty_Care || [];
           for (var i = 0; i < custs.length; i++) {
             var c = custs[i];
             if (matchesCompactQuery((c.licensePlate || '') + ' ' + (c.phone || ''), qNorm)) {
               var nm = String(c.name || 'Khách hàng').trim().split(/\s+/);
               var masked = nm.length > 1 ? (nm.slice(0, -1).join(' ') + ' ' + nm[nm.length - 1].charAt(0) + '***') : (nm[0].charAt(0) + '***');
+              var matchedOrder = orders.find(function (ord) {
+                return matchesCompactQuery((ord.licensePlate || '') + ' ' + (ord.phone || ''), normalizeVnSearch(c.licensePlate || c.phone || ''));
+              });
+              var matchedWar = wars.find(function (war) {
+                return matchesCompactQuery((war.licensePlate || '') + ' ' + (war.phone || ''), normalizeVnSearch(c.licensePlate || c.phone || ''));
+              });
               hits.push({
                 maskedOwner: masked,
                 licensePlate: c.licensePlate || q.toUpperCase(),
                 vehicle: [c.carBrand || '', c.carModel || ''].join(' ').trim() || 'Xe ô tô',
                 branch: c.branch || 'AP - Tân Phú',
-                roStatus: 'Hoàn tất nghiệm thu',
-                warrantyStatus: 'Còn hiệu lực',
-                warrantyExpiry: '12/2027'
+                roStatus: matchedOrder ? (matchedOrder.status || 'Đang theo dõi') : 'Chưa có lệnh xưởng đang mở',
+                warrantyStatus: matchedWar ? (matchedWar.status || 'Đang hiệu lực') : 'Chưa có phiếu bảo hành',
+                warrantyExpiry: matchedWar ? (matchedWar.expiryDate || '—') : '—'
               });
               if (hits.length >= 5) break;
             }
@@ -15321,8 +15352,8 @@
                   vehicle: o.carModel || 'Xe ô tô',
                   branch: o.branch || 'AP - Tân Phú',
                   roStatus: o.status || 'Đang thi công',
-                  warrantyStatus: 'Đang theo dõi xưởng',
-                  warrantyExpiry: '12/2027'
+                  warrantyStatus: 'Chưa có phiếu bảo hành',
+                  warrantyExpiry: '—'
                 });
                 if (hits.length >= 5) break;
               }
@@ -15338,8 +15369,8 @@
                   vehicle: bay.car || 'Xe ô tô',
                   branch: bay.name || 'AP - Tân Phú',
                   roStatus: bay.status || 'Đang thi công tại khoang',
-                  warrantyStatus: 'Đang theo dõi xưởng',
-                  warrantyExpiry: '12/2027'
+                  warrantyStatus: 'Đang kiểm tra tại xưởng',
+                  warrantyExpiry: '—'
                 });
                 if (hits.length >= 5) break;
               }
@@ -15351,10 +15382,20 @@
 
       window.initCustomerPortalView = function () {
         if (typeof ensureSeedCustomersReady === 'function') ensureSeedCustomersReady();
+        var isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+        var btnDemo1 = document.getElementById('btnCpDemoVip');
+        var btnDemo2 = document.getElementById('btnCpModalDemoVip');
+        if (btnDemo1) btnDemo1.style.display = isGasEnv ? 'none' : '';
+        if (btnDemo2) btnDemo2.style.display = isGasEnv ? 'none' : '';
         if (!CP_ACTIVE_CUSTOMER) {
           try {
             var savedCp = localStorage.getItem('apCustomerPortalSession');
-            if (savedCp) CP_ACTIVE_CUSTOMER = JSON.parse(savedCp);
+            if (savedCp) {
+              var parsedCp = JSON.parse(savedCp);
+              if (!isGasEnv || !(parsedCp && parsedCp.isDemoSimulation)) {
+                CP_ACTIVE_CUSTOMER = parsedCp;
+              }
+            }
           } catch (e) {}
         }
         renderCustomerPortalCatalog(CP_PUBLIC_CATALOG);
@@ -15579,7 +15620,7 @@
           <div style="font-size:13px;color:var(--ap-text-muted);max-width:480px;margin:0 auto 18px;line-height:1.6;">Đăng nhập bằng số điện thoại hoặc biển số xe để theo dõi tiến độ làm xe trực tiếp, lịch sử chăm sóc, thẻ bảo hành và ưu đãi dành riêng cho Quý khách.</div>
           <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button type="button" class="btn-primary-glow" onclick="window.openCustomerLoginModal()">Đăng nhập Garage của tôi</button>
-            <button type="button" class="btn-dark-glass" id="btnCpDemoVip" onclick="window.loginCustomerDemoVip()">Dùng thử Khách VIP Demo</button>
+            <button type="button" class="btn-dark-glass" id="btnCpDemoVip" onclick="window.loginCustomerDemoVip()">Xem mẫu Garage VIP (Mô phỏng)</button>
           </div>
         </div>
         <div id="cpGarageDashboard" style="display:none;"></div>
@@ -15599,12 +15640,12 @@
         </div>
         <div style="margin-bottom:10px;">
           <label class="ap-field-label" for="inpCpLoginOtp">Mã xác thực OTP</label>
-          <input type="password" id="inpCpLoginOtp" class="ap-slot-input" placeholder="Nhập mã xác thực (Mẫu: 1234)" />
+          <input type="password" id="inpCpLoginOtp" class="ap-slot-input" placeholder="Nhập mã xác thực OTP đã gửi về SĐT" />
         </div>
         <div id="cpLoginModalError" class="ap-inline-error" style="margin-bottom:10px;"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-primary-glow" id="btnCpLoginSubmit" onclick="window.submitCustomerPortalLogin()" style="flex:1;justify-content:center;">Vào Garage 360°</button>
-          <button type="button" class="btn-dark-glass" onclick="window.loginCustomerDemoVip()" style="flex:1;justify-content:center;">Khách VIP Demo</button>
+          <button type="button" class="btn-dark-glass" id="btnCpModalDemoVip" onclick="window.loginCustomerDemoVip()" style="flex:1;justify-content:center;">Xem mẫu Garage VIP</button>
         </div>
       </div>
     </div>
