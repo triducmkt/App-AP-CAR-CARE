@@ -4975,8 +4975,8 @@
                 <span>BẢNG EDIT VIDEO AI &amp; SƠ ĐỒ KỸ THUẬT (AUTO-VIDEO STUDIO)</span>
               </span>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto;flex:1;justify-content:flex-end;">
-                <input type="text" id="veTemplateNameInput" class="ap-input" placeholder="Nhập tên template..." style="width:190px;height:32px;font-size:12px;padding:4px 10px;background:rgba(15,23,42,0.6);border:1px solid var(--ap-border-subtle);border-radius:6px;color:var(--ap-text-primary);" value="Template Short AP Car Care #1" title="Đặt tên Template để lưu vào Backend Sheet TT-MKT (Cột Y)" />
-                <button type="button" class="btn-dark-glass" id="btnSaveVideoProjectToBackend" onclick="window.saveVideoStudioProjectToSheet()" title="Lưu thông số template vào Sheet TT-MKT (Cột Y)">
+                <input type="text" id="veTemplateNameInput" class="ap-input" placeholder="Nhập tên template..." style="width:190px;height:32px;font-size:12px;padding:4px 10px;background:rgba(15,23,42,0.6);border:1px solid var(--ap-border-subtle);border-radius:6px;color:var(--ap-text-primary);" value="Template Short AP Car Care #1" title="Đặt tên mẫu cấu hình để lưu trữ" />
+                <button type="button" class="btn-dark-glass" id="btnSaveVideoProjectToBackend" onclick="window.saveVideoStudioProjectToSheet()" title="Lưu mẫu cấu hình hiện tại">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
                   <span>LƯU TEMPLATE</span>
                 </button>
@@ -5283,7 +5283,7 @@
                 <span>DANH SÁCH DỰ ÁN EDIT VIDEO ĐÃ LƯU</span>
               </span>
               <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
-                <span class="char-badge">Đồng bộ trực tiếp với Google Sheet TT-MKT</span>
+                <span class="char-badge">Đồng bộ trực tuyến</span>
                 <button type="button" class="ap-btn-section-toggle" onclick="window.toggleMktSection('sec5')" title="Thu gọn / Mở rộng Section 5" style="margin-left:4px;">
                   <span id="iconToggleSec5">▼</span>
                 </button>
@@ -6827,7 +6827,8 @@
             greeting: 'ĐANG TRỰC CA',
             phone: '0909111888',
             favoriteColor: '#0A6CFF',
-            avatarBase64: ''
+            avatarBase64: '',
+            sessionToken: ''
           },
           activeDepartment: 'DEPT_MKT',
           activeThemeMode: 'dark',
@@ -6941,7 +6942,15 @@
               .getWhiteLabelAndSystemBundle();
             google.script.run
               .withSuccessHandler(function (snap) {
-                if (snap && snap.ok && snap.data) {
+                if (!snap) {
+                  showPublishToast('Chưa tải được dữ liệu mới từ máy chủ. Đang hiển thị dữ liệu hiện có.', 'error');
+                  return;
+                }
+                if (snap.authRequired) {
+                  showPublishToast('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', 'error');
+                  return;
+                }
+                if (snap.ok && snap.data) {
                   var sd = self.state.systemBundle.seedData;
                   var mergeListKeys = ['Appointments', 'ServicePackages', 'Candidates', 'Campaigns', 'Promotions'];
                   for (var k in snap.data) {
@@ -6973,7 +6982,9 @@
                   self.renderAll();
                 }
               })
-              .withFailureHandler(function () {})
+              .withFailureHandler(function () {
+                showPublishToast('Không thể kết nối máy chủ để tải dữ liệu. Vui lòng thử lại.', 'error');
+              })
               .getFullWorkspaceSnapshot(self.state.currentUser);
           }
         },
@@ -7120,9 +7131,10 @@
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
               .withSuccessHandler(function (res) {
-                if (res && (res.ok === false || (res.errorCount && res.errorCount > 0) || (res.rejectedCount && res.rejectedCount > 0))) {
+                if (!res || res.ok === false || (res.errorCount && res.errorCount > 0) || (res.rejectedCount && res.rejectedCount > 0)) {
                   if (badgeText) badgeText.textContent = 'Lỗi đồng bộ';
-                  showPublishToast('Không thể lưu đầy đủ dữ liệu lên hệ thống trực tuyến. Vui lòng thử lại.', 'error');
+                  var errMsg = (res && res.message) ? res.message : 'Chưa lưu được đầy đủ dữ liệu lên hệ thống trực tuyến. Vui lòng thử lại.';
+                  showPublishToast(errMsg, 'error');
                 } else {
                   if (badgeText) badgeText.textContent = 'Đã đồng bộ';
                 }
@@ -7131,7 +7143,7 @@
                 if (badgeText) badgeText.textContent = 'Lỗi kết nối';
                 showPublishToast('Kết nối lưu dữ liệu tạm thời gián đoạn. Vui lòng kiểm tra lại mạng.', 'error');
               })
-              .api_batch_sync(JSON.stringify({ actions: queueToSync, currentUser: this.state.currentUser }), this.state.currentUser);
+              .api_batch_sync(JSON.stringify({ actions: queueToSync, sessionToken: this.state.currentUser.sessionToken || '' }), this.state.currentUser);
           } else {
             if (badgeText) badgeText.textContent = 'Đã đồng bộ';
           }
@@ -7638,7 +7650,7 @@
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run
               .withSuccessHandler(function () {})
-              .saveDepartmentAccessConfig(JSON.stringify(AppStore.state.deptAccessConfig), AppStore.state.currentUser.fullName);
+              .saveDepartmentAccessConfig(JSON.stringify(AppStore.state.deptAccessConfig), AppStore.state.currentUser);
           }
         });
       }
@@ -8098,7 +8110,7 @@
           html += '<tr>' +
                     '<td><span class="ap-status-chip progress">' + escapeHtml(m.id) + '</span></td>' +
                     '<td><strong>' + escapeHtml(m.name) + '</strong></td>' +
-                    '<td>' + escapeHtml(m.dept) + '</td>' +
+                    '<td>' + escapeHtml(m.dept === 'ALL' ? 'Toàn hệ thống' : formatAuditTargetDept(m.dept)) + '</td>' +
                     '<td><span class="ap-status-chip done">' + escapeHtml(m.status) + '</span></td>' +
                   '</tr>';
         }
@@ -9194,7 +9206,7 @@
             .withFailureHandler(function () {
               showPublishToast('Đã đồng bộ cấu trúc bảng dữ liệu Nhân sự & Marketing!', 'success');
             })
-            .ensureBackendSheetsInitialized();
+            .ensureBackendSheetsInitialized(AppStore.state.currentUser);
         } else {
           showPublishToast('Đã sẵn sàng cấu trúc bảng dữ liệu Nhân sự & Marketing!', 'success');
         }
@@ -10010,8 +10022,7 @@
             }
             if (feedback) {
               feedback.style.color = '#10B981';
-              var rowMsg = res.targetRow ? ' (Dòng ' + res.targetRow + ' Sheet TT-MKT)' : '';
-              feedback.textContent = '✓ Đã tạo file "test" trong thư mục & Lưu vào Sheet TT-MKT!' + rowMsg;
+              feedback.textContent = 'Đã tạo tệp kiểm tra trong thư mục và lưu kết nối thành công!';
             }
 
             var folderId = res.folderId || '';
@@ -11395,7 +11406,7 @@
           if (typeof google !== 'undefined' && google.script && google.script.run) {
             try {
               token = await new Promise(function (res, rej) {
-                google.script.run.withSuccessHandler(res).withFailureHandler(rej).getDriveAccessToken();
+                google.script.run.withSuccessHandler(res).withFailureHandler(rej).getDriveAccessToken(AppStore.state.currentUser);
               });
             } catch (eToken) {}
           }
@@ -12746,7 +12757,7 @@
                 fb.classList.add('active');
               }
             })
-            .syncWorkReportToGoogleSheet(null);
+            .syncWorkReportToGoogleSheet(null, AppStore.state.currentUser);
         } else {
           showPublishToast('Bản Demo tĩnh: Vui lòng mở môi trường Google Apps Script để đồng bộ trực tiếp Google Sheet.', 'info');
         }
@@ -13547,17 +13558,19 @@
             AppStore.state.currentUser.roleCode = userData.roleCode || 'ADMIN_CEO';
             AppStore.state.currentUser.originalUsername = userData.username || AppStore.state.currentUser.username;
             AppStore.state.currentUser.originalRoleCode = userData.roleCode || AppStore.state.currentUser.roleCode;
+            if (userData.sessionToken) {
+              AppStore.state.currentUser.sessionToken = userData.sessionToken;
+            }
 
-            // Lưu phiên đa tầng SSOT: localStorage + sessionStorage + URL Query Parameter (Chuẩn TDCM Team App)
+            // Lưu phiên đa tầng (trừ Demo tĩnh, trên GAS bắt buộc có sessionToken do server cấp)
             try { localStorage.setItem('apUserSession', JSON.stringify(userData)); } catch (err) {}
             try { sessionStorage.setItem('apUserSession', JSON.stringify(userData)); } catch (err) {}
             try { localStorage.setItem('apUserProfileV5', JSON.stringify(AppStore.state.currentUser)); } catch (err) {}
             try {
               if (typeof google !== 'undefined' && google.script && google.script.history && google.script.history.replaceState) {
-                google.script.history.replaceState({ u: userData.username }, { u: userData.username }, '');
+                google.script.history.replaceState({}, '', '');
               } else if (window.history && window.history.replaceState) {
-                var cleanUrl = window.location.pathname + '?u=' + encodeURIComponent(userData.username);
-                window.history.replaceState({ u: userData.username }, '', cleanUrl);
+                window.history.replaceState({}, '', window.location.pathname);
               }
             } catch (hErr) {}
           }
@@ -13575,9 +13588,13 @@
       var btnLogout = document.getElementById('btnLogout');
       if (btnLogout) {
         btnLogout.addEventListener('click', function () {
+          if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+            try { google.script.run.logoutSession(AppStore.state.currentUser); } catch (e) {}
+          }
           document.documentElement.classList.remove('ap-authenticated');
           AppStore.state.currentUser.originalUsername = '';
           AppStore.state.currentUser.originalRoleCode = '';
+          AppStore.state.currentUser.sessionToken = '';
           try { localStorage.removeItem('apUserSession'); } catch (e) {}
           try { sessionStorage.removeItem('apUserSession'); } catch (e) {}
           try { localStorage.removeItem('apUserProfileV5'); } catch (e) {}
@@ -13623,7 +13640,8 @@
                       email: profile.email || '',
                       department: profile.department || '',
                       avatar: profile.avatar || '',
-                      phone: profile.phone || ''
+                      phone: profile.phone || '',
+                      sessionToken: res.sessionToken || profile.sessionToken || ''
                     };
                   } else {
                     var resRole = res.role || 'Nhân sự';
@@ -13632,7 +13650,8 @@
                       username: u.toUpperCase(),
                       fullName: res.user || u,
                       role: resRole,
-                      roleCode: resRoleCode
+                      roleCode: resRoleCode,
+                      sessionToken: res.sessionToken || ''
                     };
                   }
                   switchSpaView('home', uObj);
@@ -13711,60 +13730,13 @@
           }
         }
 
-        var urlUser = null;
-        try {
-          var searchParams = new URLSearchParams(window.location.search);
-          urlUser = searchParams.get('u');
-        } catch (e) {}
-
-        if (sessionData && sessionData.username) {
+        var isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+        if (sessionData && sessionData.username && (!isGasEnv || sessionData.sessionToken)) {
           switchSpaView('home', sessionData);
           return;
         }
-
-        if (urlUser) {
-          var uUpper = urlUser.toUpperCase();
-          var initialObj = {
-            username: uUpper,
-            fullName: (uUpper === 'DUC') ? 'Tăng Trí Đức' : uUpper,
-            role: (uUpper === 'DUC') ? 'Admin • Ban Giám Đốc' : 'Nhân sự',
-            roleCode: (uUpper === 'DUC' || uUpper === 'LOC') ? 'ADMIN_CEO' : 'Freelancer'
-          };
-          switchSpaView('home', initialObj);
-          if (typeof google !== 'undefined' && google.script && google.script.run) {
-            google.script.run
-              .withSuccessHandler(function (res) {
-                if (res && (res.roleCode || res.username || res.user)) {
-                  var restored = (res.user && typeof res.user === 'object') ? res.user : res;
-                  switchSpaView('home', restored);
-                }
-              })
-              .getUserSession(uUpper);
-          }
-          return;
-        }
-
-        // Tầng 4: Nếu đang trong iframe GAS sandbox, kiểm tra google.script.url.getLocation
-        if (typeof google !== 'undefined' && google.script && google.script.url && google.script.url.getLocation) {
-          google.script.url.getLocation(function (loc) {
-            var gasUser = null;
-            if (loc && loc.parameter && loc.parameter.u) {
-              gasUser = loc.parameter.u;
-            } else if (loc && loc.hash && loc.hash.indexOf('u=') !== -1) {
-              var m = loc.hash.match(/u=([^&]+)/);
-              if (m) gasUser = decodeURIComponent(m[1]);
-            }
-            if (gasUser) {
-              var gasObj = {
-                username: gasUser.toUpperCase(),
-                fullName: (gasUser.toUpperCase() === 'DUC') ? 'Tăng Trí Đức' : gasUser,
-                role: (gasUser.toUpperCase() === 'DUC') ? 'Admin • Ban Giám Đốc' : 'Nhân sự',
-                roleCode: (gasUser.toUpperCase() === 'DUC') ? 'ADMIN_CEO' : 'STAFF'
-              };
-              switchSpaView('home', gasObj);
-            }
-          });
-        }
+        // Không tự động đăng nhập từ tham số URL ?u= nếu chưa có phiên được server cấp (BUG-19/BUG-21)
+        switchSpaView('login');
       }
 
       restoreUserSession();
