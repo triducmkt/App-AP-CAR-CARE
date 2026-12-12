@@ -3959,9 +3959,452 @@
       }
     }
 
+    /* =====================================================================
+       PHASE B STYLES: DEPT_JAVIS + 4 PHÂN LÀN 8 LANE + A->Z + EASY/ADV + CUSTOMER PORTAL
+       ===================================================================== */
+    .ap-collapsible-card {
+      border: 1px solid var(--ap-card-border);
+      background: var(--ap-card-bg);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .ap-collapsible-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      border: none;
+      width: 100%;
+      text-align: left;
+      color: var(--ap-text-heading);
+    }
+    .ap-collapsible-head:hover {
+      background: var(--ap-card-alt-bg);
+    }
+    .ap-collapsible-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .ap-collapsible-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ap-text-heading);
+    }
+    .ap-collapsible-summary {
+      font-size: 11.5px;
+      color: var(--ap-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ap-collapsible-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--ap-border-subtle);
+      color: var(--ap-text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .ap-collapsible-card.is-collapsed .ap-collapsible-chevron {
+      transform: rotate(-90deg);
+    }
+    .ap-collapsible-body {
+      padding: 0 18px 18px 18px;
+    }
+    .ap-collapsible-card.is-collapsed .ap-collapsible-body {
+      display: none;
+    }
+
+    .ap-ui-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-alt-bg);
+      color: var(--ap-text-heading);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    body[data-ui-mode="easy"] .ap-ui-mode-btn {
+      border-color: rgba(0, 102, 255, 0.55);
+      background: rgba(0, 102, 255, 0.14);
+      color: var(--ap-accent-text, #60A5FA);
+    }
+    [data-ap-theme="light"] body[data-ui-mode="easy"] .ap-ui-mode-btn,
+    [data-ap-theme="light"] .ap-ui-mode-btn {
+      color: #0052CC;
+    }
+
+    /* Javis Workspace & 4 Phân làn / 8 Làn con */
+    .ap-javis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .ap-javis-login-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .ap-javis-chat-thread {
+      height: 290px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-alt-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ap-javis-msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-line;
+      max-width: 92%;
+    }
+    .ap-javis-msg.bot {
+      align-self: flex-start;
+      background: var(--ap-card-bg);
+      border: 1px solid var(--ap-border-subtle);
+      color: var(--ap-text-primary);
+    }
+    .ap-javis-msg.user {
+      align-self: flex-end;
+      background: rgba(0, 102, 255, 0.16);
+      border: 1px solid rgba(0, 102, 255, 0.35);
+      color: var(--ap-text-heading);
+    }
+    [data-ap-theme="light"] .ap-javis-msg.user {
+      background: #EBF3FF;
+      color: #0A0E17;
+      border-color: #93C5FD;
+    }
+    .ap-four-lane-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ap-lane-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-alt-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ap-lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ap-lane-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ap-text-heading);
+      min-width: 0;
+    }
+    .ap-lane-info-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid var(--ap-border-subtle);
+      font-size: 10px;
+      color: var(--ap-text-muted);
+      cursor: help;
+      flex-shrink: 0;
+    }
+    .ap-sublane-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ap-sublane-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-bg);
+      color: var(--ap-text-muted);
+    }
+    .ap-sublane-pill.busy {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      color: #10B981;
+    }
+    [data-ap-theme="light"] .ap-sublane-pill.busy {
+      color: #047857;
+      background: #ECFDF5;
+    }
+    .ap-silent-feed {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ap-silent-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-alt-bg);
+      font-size: 11.5px;
+    }
+    .ap-journey-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ap-journey-step {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--ap-border-subtle);
+      background: var(--ap-card-alt-bg);
+      cursor: pointer;
+    }
+    .ap-journey-step:hover {
+      border-color: rgba(0, 102, 255, 0.5);
+    }
+
+    /* Cổng Khách Hàng Công Khai (#viewCustomerPortal) */
+    .spa-view-customer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--ap-bg-canvas, #050811);
+      color: var(--ap-text-primary, #E2E8F0);
+      font-family: var(--font-sans, 'Be Vietnam Pro', sans-serif);
+      z-index: 40;
+    }
+    .spa-view-customer.active {
+      display: block;
+    }
+    .spa-view-customer[data-ap-theme="light"] {
+      --ap-bg-canvas: #F3F6FB;
+      --ap-card-bg: #FFFFFF;
+      --ap-card-alt-bg: #F8FAFC;
+      --ap-card-border: #E2E8F0;
+      --ap-border-subtle: #CBD5E1;
+      --ap-text-heading: #0A0E17;
+      --ap-text-primary: #1E293B;
+      --ap-text-muted: #475569;
+      background: #F3F6FB;
+      color: #1E293B;
+    }
+    .spa-view-customer[data-ap-theme="dark"] {
+      --ap-bg-canvas: #050811;
+      --ap-card-bg: rgba(15, 23, 42, 0.9);
+      --ap-card-alt-bg: rgba(30, 41, 59, 0.55);
+      --ap-card-border: rgba(148, 163, 184, 0.16);
+      --ap-border-subtle: rgba(148, 163, 184, 0.22);
+      --ap-text-heading: #F8FAFC;
+      --ap-text-primary: #E2E8F0;
+      --ap-text-muted: #94A3B8;
+    }
+    .ap-cp-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 17, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ap-border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .spa-view-customer[data-ap-theme="light"] .ap-cp-header {
+      background: rgba(255, 255, 255, 0.96);
+    }
+    .ap-cp-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ap-cp-tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ap-text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ap-cp-tab-btn.active {
+      background: rgba(0, 102, 255, 0.16);
+      border-color: rgba(0, 102, 255, 0.45);
+      color: #60A5FA;
+    }
+    .spa-view-customer[data-ap-theme="light"] .ap-cp-tab-btn.active {
+      background: #EBF3FF;
+      color: #0052CC;
+    }
+    .ap-cp-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .ap-cp-pane {
+      display: none;
+    }
+    .ap-cp-pane.active {
+      display: block;
+    }
+    .ap-cp-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ap-cp-service-card {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--ap-card-border);
+      background: var(--ap-card-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ap-cp-branch-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Strict Mobile Rescale (<= 768px & <= 480px) */
+    @media (max-width: 1024px) {
+      .ap-javis-grid,
+      .ap-cp-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .ap-javis-login-grid,
+      .ap-cp-branch-strip,
+      .ap-journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 768px) {
+      .ap-topbar {
+        flex-shrink: 0 !important;
+      }
+      .ap-topbar-right {
+        gap: 6px !important;
+      }
+      .ap-ui-mode-btn,
+      .ap-theme-Quick-btn,
+      .ap-topbar-right .btn-dark-glass,
+      .ap-branch-switcher-box {
+        height: 32px !important;
+        padding: 0 8px !important;
+        font-size: 11px !important;
+        border-radius: 8px !important;
+      }
+      .btn-primary-glow,
+      .btn-dark-glass,
+      .ap-page-btn {
+        min-height: 32px;
+        padding: 6px 10px !important;
+        font-size: 11.5px !important;
+        gap: 5px !important;
+      }
+      .btn-primary-glow svg,
+      .btn-dark-glass svg,
+      .ap-sidebar-btn svg,
+      .ap-topbar svg,
+      .ap-ui-mode-btn svg,
+      .ap-collapsible-head svg {
+        width: 13px !important;
+        height: 13px !important;
+      }
+      .ap-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      .ap-kpi-value {
+        font-size: 20px !important;
+      }
+      .home-panel,
+      .ap-card,
+      .ap-collapsible-card {
+        padding: 12px !important;
+        border-radius: 12px !important;
+      }
+      .ap-collapsible-head {
+        padding: 10px 4px !important;
+      }
+      .ap-collapsible-body {
+        padding: 6px 0 4px 0 !important;
+      }
+      .ap-javis-login-grid,
+      .ap-four-lane-grid,
+      .ap-journey-grid,
+      .ap-cp-branch-strip,
+      .ap-cp-cards-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .ap-cp-header {
+        padding: 10px 14px;
+      }
+      .ap-cp-container {
+        padding: 14px 12px 48px;
+      }
+      .ap-cp-tab-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+    }
+
   </style>
 </head>
-<body>
+<body data-portal="<?!= (typeof initialPortalMode !== 'undefined' ? initialPortalMode : 'staff') ?>">
+  <div id="portalModeData" style="display:none;" data-portal="<?!= (typeof initialPortalMode !== 'undefined' ? initialPortalMode : 'staff') ?>"></div>
   <!-- TRẠM TRUYỀN DỮ LIỆU PHIÊN SERVER SANG CLIENT (CHUẨN TDCM TEAM APP) -->
   <div id="serverSessionData" style="display:none;" data-session="<?!= serverSessionBase64 ?>"></div>
   <script>
@@ -4187,8 +4630,12 @@
           <button class="btn-capsule" id="btnLogin" type="submit">ĐĂNG NHẬP</button>
         </div>
         <div class="sync-obj sync-4">
-          <div class="forgot-link-wrap">
+          <div class="forgot-link-wrap" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <a class="forgot-link" id="linkForgot" href="javascript:void(0)">Quên mật khẩu?</a>
+            <a class="forgot-link" id="linkOpenCustomerPortal" href="javascript:void(0)" onclick="window.openCustomerPortal()" style="color:#8AB4F8;font-weight:600;">Cổng Khách Hàng (apcarcare.vn) &rarr;</a>
+          </div>
+          <div id="demoQuickLoginWrap" style="display:none;margin-top:10px;text-align:center;">
+            <button type="button" id="btnDemoQuickLogin" onclick="window.loginDemoStaticAccount()" style="width:100%;height:34px;border-radius:999px;border:1px solid rgba(138,180,248,0.4);background:rgba(10,108,255,0.16);color:#E2E8F0;font-size:12px;font-weight:600;cursor:pointer;">Vào nhanh Bản Demo (Dữ liệu mẫu)</button>
           </div>
           <!-- Dòng thông báo trạng thái/lỗi màu đỏ mềm mại theo hình mẫu của anh Đức -->
           <div class="form-feedback" id="formFeedback"></div>
@@ -4370,6 +4817,11 @@
               <option value="AP Education">AP Education</option>
             </select>
           </div>
+          <!-- NÚT CHUYỂN ĐỔI NHANH CHẾ ĐỘ TỐI GIẢN / NÂNG CAO -->
+          <button type="button" class="ap-ui-mode-btn" id="btnUiModeToggle" onclick="window.toggleUiDensityMode()" title="Chuyển chế độ Tối giản (Easy) hoặc Nâng cao (Advanced)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            <span id="labelUiModeToggle">Nâng cao</span>
+          </button>
           <!-- NÚT CHUYỂN ĐỔI NHANH 2 THEME (CARBON NIGHT ⇄ SHOWROOM TRẮNG) -->
           <button type="button" class="ap-theme-Quick-btn" id="btnQuickThemeToggle" title="Đổi giao diện Carbon Night (Dark Blue) / Showroom Trắng">
             <span id="iconQuickTheme">
@@ -4543,6 +4995,20 @@
             <div class="ap-table-wrap" id="tableContainerCeoSummary"></div>
           </div>
 
+          <div class="ap-collapsible-card" id="apCeoJourneyCard" data-easy-collapse="true">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apCeoJourneyCard')">
+              <div class="ap-collapsible-head-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                <span class="ap-collapsible-title">GIÁM SÁT HÀNH TRÌNH KHÁCH HÀNG A &rarr; Z &amp; NGOẠI LỆ</span>
+                <span class="ap-collapsible-summary" id="ceoJourneySummaryBadge">10 chặng khép kín &bull; Tự động hóa cao</span>
+              </div>
+              <span class="ap-collapsible-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+            </button>
+            <div class="ap-collapsible-body">
+              <div class="ap-journey-grid" id="ceoJourneyAzGrid"></div>
+            </div>
+          </div>
+
           <div class="home-panel">
             <div class="panel-section-title">
               <span class="panel-label">
@@ -4552,6 +5018,138 @@
               <span class="char-badge">Xoay vòng 3.000 dòng</span>
             </div>
             <div class="ap-table-wrap" id="tableContainerAuditLogs"></div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             1B. TRỢ LÝ CÁ NHÂN JAVIS AI & GIÁM SÁT NGẦM 4 PHÂN LÀN (DEPT_JAVIS)
+             ===================================================================== -->
+        <section class="ap-dept-pane" id="pane_DEPT_JAVIS">
+          <div class="ap-dept-hero">
+            <div>
+              <div class="home-tag-pill">
+                <span class="home-tag-dot"></span>
+                <span>THƯ KÝ CÁ NHÂN &bull; KẾT NỐI ĐA CỔNG &amp; 4 PHÂN LÀN AI</span>
+              </div>
+              <h1 class="home-title">TRỢ LÝ CÁ NHÂN JAVIS AI</h1>
+            </div>
+            <div class="ap-hero-actions">
+              <span class="ap-status-chip" id="javisUserConnPill">Chưa kết nối Javis cá nhân</span>
+              <button type="button" class="btn-dark-glass" onclick="window.runJavisQuickPrompt('Tóm tắt bản tin điều hành hôm nay')">Bản tin hôm nay</button>
+              <button type="button" class="btn-primary-glow" onclick="window.refreshAiFourLaneSnapshot()">Làm mới giám sát</button>
+            </div>
+          </div>
+
+          <!-- ĐĂNG NHẬP JAVIS CÁ NHÂN NGAY TRONG APP -->
+          <div class="home-panel" id="javisUserLoginCard" style="margin-bottom:18px;">
+            <div class="panel-section-title" style="margin-bottom:12px;">
+              <span class="panel-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                <span>PHIÊN ĐĂNG NHẬP JAVIS CÁ NHÂN</span>
+              </span>
+              <span class="char-badge" id="javisConnectedAccountBadge">Mỗi nhân sự tự kết nối tài khoản Javis riêng</span>
+            </div>
+            <div id="javisLoginFormArea" class="ap-javis-login-grid">
+              <div>
+                <label class="ap-field-label" for="inpJavisAccount">Tài khoản Javis</label>
+                <input type="text" id="inpJavisAccount" class="ap-slot-input" placeholder="Ví dụ: DUC hoặc email công việc" />
+              </div>
+              <div>
+                <label class="ap-field-label" for="selJavisRuntimeEnv">Môi trường xử lý AI</label>
+                <select id="selJavisRuntimeEnv" class="ap-slot-input">
+                  <option value="ROG">Máy trực ROG 24/7</option>
+                  <option value="VPS">Máy chủ VPS Cloud</option>
+                  <option value="LOCAL">Máy cục bộ (Localhost)</option>
+                </select>
+              </div>
+              <div>
+                <label class="ap-field-label" for="inpJavisCustomUrl">Địa chỉ máy chủ (tùy chọn)</label>
+                <input type="text" id="inpJavisCustomUrl" class="ap-slot-input" placeholder="https://javis.yourdomain.vn" />
+              </div>
+              <div>
+                <label class="ap-field-label" for="inpJavisPersonalToken">Mã khóa cá nhân (tùy chọn)</label>
+                <input type="password" id="inpJavisPersonalToken" class="ap-slot-input" placeholder="Nhập mã kết nối Javis" />
+              </div>
+            </div>
+            <div id="javisLoginFeedback" class="ap-inline-error" style="margin-top:8px;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+              <button type="button" class="btn-primary-glow" id="btnJavisUserLogin" onclick="window.connectPersonalJavisAccount()">Đăng nhập Javis</button>
+              <button type="button" class="btn-dark-glass" id="btnJavisTestConn" onclick="window.testPersonalJavisConnection()">Kiểm tra cổng kết nối</button>
+              <button type="button" class="btn-dark-glass" id="btnJavisLogout" style="display:none;" onclick="window.disconnectPersonalJavisAccount()">Ngắt kết nối Javis</button>
+            </div>
+          </div>
+
+          <div class="ap-javis-grid">
+            <!-- CỘT TRÁI: THƯ KÝ CÁ NHÂN & ĐẨY BÁO CÁO ĐỒNG BỘ -->
+            <div class="home-panel">
+              <div class="panel-section-title" style="margin-bottom:10px;">
+                <span class="panel-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  <span>HỘI THOẠI THƯ KÝ &amp; BÁO CÁO TỔNG HỢP</span>
+                </span>
+                <span class="char-badge" id="javisChatSourceBadge">Dữ liệu sống hệ thống</span>
+              </div>
+
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <button type="button" class="ap-page-btn" onclick="window.runJavisQuickPrompt('Tóm tắt tình hình kinh doanh và xưởng hôm nay')">Tóm tắt hôm nay</button>
+                <button type="button" class="ap-page-btn" onclick="window.runJavisQuickPrompt('Liệt kê các ngoại lệ bất thường cần xử lý ngay')">Ngoại lệ cần xử lý</button>
+                <button type="button" class="ap-page-btn" onclick="window.runJavisQuickPrompt('Kiểm tra tồn kho vật tư sắp hết')">Kiểm tra kho</button>
+                <button type="button" class="ap-page-btn" onclick="window.runJavisQuickPrompt('Đánh giá hành trình khách hàng từ A đến Z')">Phễu A &rarr; Z</button>
+              </div>
+
+              <div class="ap-javis-chat-thread" id="javisChatThread"></div>
+
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+                <input type="text" id="inpJavisChatPrompt" class="ap-slot-input" style="flex:1;" placeholder="Hỏi Javis về doanh thu, kho, lịch hẹn khách hoặc ngoại lệ phòng ban..." onkeydown="if(event.key==='Enter')window.sendJavisChatPrompt()" />
+                <button type="button" class="btn-primary-glow" id="btnSendJavisChat" onclick="window.sendJavisChatPrompt()">Gửi lệnh</button>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--ap-border-subtle);">
+                <select id="selJavisSyncDept" class="ap-toolbar-select" style="flex:1;min-width:170px;">
+                  <option value="DEPT_CEO">Đồng bộ về: Ban Giám Đốc</option>
+                  <option value="DEPT_MKT">Đồng bộ về: Phòng TT - MKT</option>
+                  <option value="DEPT_SALE">Đồng bộ về: Kinh Doanh &amp; CSKH</option>
+                  <option value="DEPT_TECH">Đồng bộ về: Kỹ Thuật &amp; Xưởng</option>
+                  <option value="DEPT_INV">Đồng bộ về: Kho &amp; Mua Hàng</option>
+                  <option value="DEPT_FIN">Đồng bộ về: Kế Toán &amp; Tài Chính</option>
+                  <option value="DEPT_OPS">Đồng bộ về: Bảo Vệ &amp; Ca Trực</option>
+                </select>
+                <button type="button" class="btn-dark-glass" id="btnJavisPushReport" onclick="window.pushJavisReportToDept()">Đẩy báo cáo về phòng ban</button>
+              </div>
+              <div id="javisSyncFeedback" class="ap-inline-success" style="margin-top:8px;"></div>
+            </div>
+
+            <!-- CỘT PHẢI: 4 PHÂN LÀN AI (8 LÀN CON) & GIÁM SÁT NGẦM -->
+            <div class="ap-collapsible-card" id="apFourLaneMonitorCard" data-easy-collapse="true">
+              <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apFourLaneMonitorCard')">
+                <div class="ap-collapsible-head-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                  <span class="ap-collapsible-title">4 PHÂN LÀN AI (8 LÀN CON) &amp; GIÁM SÁT NGẦM</span>
+                  <span class="ap-collapsible-summary" id="apFourLaneSummaryText">ROG 24/7 &bull; 4 phân làn / 8 làn con</span>
+                </div>
+                <span class="ap-collapsible-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              </button>
+              <div class="ap-collapsible-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <select id="selAdminAiRuntimeEnv" class="ap-toolbar-select">
+                      <option value="ROG">Môi trường: Máy trực ROG 24/7</option>
+                      <option value="VPS">Môi trường: Máy chủ VPS Cloud</option>
+                    </select>
+                    <button type="button" class="btn-dark-glass" id="btnSaveAiRuntimeEnv" onclick="window.saveAdminAiRuntimeEnv()">Lưu môi trường</button>
+                  </div>
+                  <button type="button" class="btn-dark-glass" onclick="window.runSilentSystemAuditScan()">Chạy quét giám sát</button>
+                </div>
+
+                <div class="ap-four-lane-grid" id="apFourLaneGrid"></div>
+
+                <div style="font-size:12px;font-weight:700;color:var(--ap-text-heading);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+                  <span>LUỒNG GIÁM SÁT NGẦM THAO TÁC &amp; BẤT THƯỜNG</span>
+                  <span class="char-badge" id="apSilentAlertCountBadge">0 ngoại lệ</span>
+                </div>
+                <div class="ap-silent-feed" id="apSilentAuditFeed"></div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -6485,7 +7083,11 @@
         settings: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>',
         sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
         moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
-        chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>'
+        chevronDown: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+        sparkles: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path></svg>',
+        activity: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>',
+        film: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>',
+        globe: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
       };
 
       function getApSvgIcon(iconKey) {
@@ -6525,6 +7127,7 @@
 
       var DEFAULT_DEPT_ACCESS_MATRIX = [
         { deptId: 'DEPT_CEO',  code: 'CEO',   name: 'Ban Giám Đốc',        subLabel: 'Điều hành & Phê duyệt AI',     icon: 'crown',     enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] },
+        { deptId: 'DEPT_JAVIS',code: 'JAVIS', name: 'Trợ Lý Javis AI',     subLabel: 'Thư ký cá nhân & Giám sát AI', icon: 'sparkles',  enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Sale', 'Kĩ thuật viên', 'Kế toán', 'Freelancer', 'ADMIN_CEO'] },
         { deptId: 'DEPT_MKT',  code: 'TT-MKT',name: 'Phòng TT - MKT',      subLabel: 'Edit Video AI, ROAS & Đa kênh',icon: 'megaphone', enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Freelancer', 'Sale', 'ADMIN_CEO'] },
         { deptId: 'DEPT_SALE', code: 'SALE',  name: 'Kinh Doanh & CSKH',   subLabel: 'Phễu Khách 360° & Đặt lịch',   icon: 'handshake', enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Sale', 'ADMIN_CEO'] },
         { deptId: 'DEPT_TECH', code: 'TECH',  name: 'Kỹ Thuật & Xưởng',    subLabel: 'Khoang xe & Lệnh RO',          icon: 'wrench',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kĩ thuật viên', 'Sale', 'ADMIN_CEO'] },
@@ -6595,6 +7198,7 @@
 
       var DEPT_TITLES_MAP = {
         'DEPT_CEO':  'BAN GIÁM ĐỐC & ĐIỀU HÀNH',
+        'DEPT_JAVIS':'TRỢ LÝ JAVIS AI & GIÁM SÁT',
         'DEPT_MKT':  'PHÒNG TT - MKT & ĐA KÊNH',
         'DEPT_SALE': 'KINH DOANH & CSKH 360°',
         'DEPT_TECH': 'KỸ THUẬT & LỆNH XƯỞNG RO',
@@ -7105,6 +7709,12 @@
             }
           }
 
+          if (deptId === 'DEPT_JAVIS' && typeof window.initJavisWorkspaceView === 'function') {
+            window.initJavisWorkspaceView();
+          }
+          if (deptId === 'DEPT_CEO' && typeof window.renderCeoJourneyAzGrid === 'function') {
+            window.renderCeoJourneyAzGrid();
+          }
           closeMobileSidebar();
         },
 
@@ -7113,6 +7723,14 @@
           if (badgeText) badgeText.textContent = 'Đang đồng bộ...';
 
           this.state.pendingQueue.push(actionPayload);
+          if (typeof window.recordClientSilentObservation === 'function' && actionPayload) {
+            window.recordClientSilentObservation(
+              (this.state.currentUser && (this.state.currentUser.fullName || this.state.currentUser.username)) || 'Nhân sự',
+              actionPayload.tableName || actionPayload.type || 'SYSTEM',
+              actionPayload.actionType || actionPayload.type || 'MUTATION',
+              'Cập nhật dữ liệu ' + (actionPayload.tableName || actionPayload.type || 'hệ thống')
+            );
+          }
           this.renderAll();
 
           var self = this;
@@ -7172,6 +7790,12 @@
           renderModules14Table();
           if (typeof window.renderAllExtendedModules === 'function') {
             window.renderAllExtendedModules();
+          }
+          if (typeof window.renderCeoJourneyAzGrid === 'function') {
+            window.renderCeoJourneyAzGrid();
+          }
+          if (typeof window.renderJavisWorkspaceSummary === 'function') {
+            window.renderJavisWorkspaceSummary();
           }
           if (typeof updateRolePreviewVisibility === 'function') {
             updateRolePreviewVisibility();
@@ -8257,7 +8881,7 @@
             .withFailureHandler(function () {
               if (box) box.textContent = '[' + connectorType + '] Đã xác thực cấu hình thành công (Chế độ Xem Trước).';
             })
-            .testMcpConnector(JSON.stringify({ connectorType: connectorType }));
+            .testMcpConnector(JSON.stringify({ connectorType: connectorType }), AppStore.state.currentUser);
         } else {
           setTimeout(function () {
             if (box) box.textContent = '[' + connectorType + '] Kết nối thành công! Đã chuẩn hóa và nạp dữ liệu mẫu về 10 Bảng Cốt lõi.';
@@ -8671,7 +9295,7 @@
                   .withFailureHandler(function(err) {
                     showPublishToast('Lỗi upload: ' + err.toString(), 'error');
                   })
-                  .uploadVideoToApDrive(f.name, b64, '1C8HcDHdZ_N8QABe2BP7bXRjFhZrd0qcT');
+                  .uploadVideoToApDrive(f.name, b64, '1C8HcDHdZ_N8QABe2BP7bXRjFhZrd0qcT', AppStore.state.currentUser);
               };
               reader.readAsDataURL(f);
             }
@@ -10089,7 +10713,7 @@
             .withFailureHandler(function (err) {
               handleError(err && err.message ? err.message : String(err));
             })
-            .testAndSaveDriveUploadFolder(driveUrl);
+            .testAndSaveDriveUploadFolder(driveUrl, AppStore.state.currentUser);
         } else {
           // Fallback giả lập client-side khi chạy ngoài môi trường Apps Script
           setTimeout(function () {
@@ -10205,7 +10829,7 @@
               else onTransferFallback();
             })
             .withFailureHandler(onTransferFallback)
-            .transferDriveLinkToTargetFolder(url, targetFolderId);
+            .transferDriveLinkToTargetFolder(url, targetFolderId, AppStore.state.currentUser);
         } else {
           onTransferFallback();
         }
@@ -10263,7 +10887,7 @@
             .withFailureHandler(function () {
               fetchFoldersFromGatewayFallback();
             })
-            .getMediaFolderTree(activeId);
+            .getMediaFolderTree(activeId, AppStore.state.currentUser);
         } else {
           renderDefaultMediaFolderTree();
         }
@@ -10326,7 +10950,7 @@
             .withFailureHandler(function () {
               fetchFilesFromGatewayOrFallback(targetId);
             })
-            .getMediaFolderFiles(targetId);
+            .getMediaFolderFiles(targetId, AppStore.state.currentUser);
         } else {
           renderEmptyFolderContainer();
         }
@@ -10886,9 +11510,9 @@
 
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           if (cb.action === 'copy') {
-            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).copyMediaDriveItem(cb.fileId, targetFolderId, cb.isFolder);
+            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).copyMediaDriveItem(cb.fileId, targetFolderId, cb.isFolder, AppStore.state.currentUser);
           } else {
-            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).moveMediaDriveItem(cb.fileId, targetFolderId, cb.sourceFolderId, cb.isFolder);
+            google.script.run.withSuccessHandler(onPasteSuccess).withFailureHandler(onPasteFailure).moveMediaDriveItem(cb.fileId, targetFolderId, cb.sourceFolderId, cb.isFolder, AppStore.state.currentUser);
           }
         } else {
           showPublishToast('Môi trường cục bộ: Đã giả lập dán tệp thành công!', 'success');
@@ -10992,7 +11616,7 @@
               window.closeRenameMediaModal();
               showPublishToast('Lỗi kết nối khi đổi tên: ' + (err ? err.toString() : 'Thất bại'), 'error');
             })
-            .renameMediaDriveItem(item.fileId, newName, item.isFolder);
+            .renameMediaDriveItem(item.fileId, newName, item.isFolder, AppStore.state.currentUser);
         } else {
           onRenameDone({ success: true });
         }
@@ -11074,7 +11698,7 @@
               window.closeConfirmDeleteMediaModal();
               showPublishToast('Lỗi xóa: ' + (err ? err.toString() : 'Thất bại'), 'error');
             })
-            .deleteMediaDriveItem(item.fileId, item.isFolder, curFolderId, userRole);
+            .deleteMediaDriveItem(item.fileId, item.isFolder, curFolderId, AppStore.state.currentUser);
         } else {
           onDeleteDone({ success: true });
         }
@@ -11600,8 +12224,9 @@
                     folderId: folderId,
                     fileName: fileData.name,
                     mimeType: fileData.mimeType,
-                    base64: base64Data
-                  });
+                    base64: base64Data,
+                    currentUser: AppStore.state.currentUser
+                  }, AppStore.state.currentUser);
               });
 
               if (t1Res && t1Res.success) {
@@ -11659,7 +12284,7 @@
                     fileData.lh3Url = 'https://lh3.googleusercontent.com/d/' + driveId;
                     fileData.viewUrl = 'https://drive.google.com/file/d/' + driveId + '/view';
                     if (typeof google !== 'undefined' && google.script && google.script.run && driveId) {
-                      google.script.run.finalizeDriveFilePermissions(driveId);
+                      google.script.run.finalizeDriveFilePermissions(driveId, AppStore.state.currentUser);
                     }
                     finalizeFileUploadSuccess(fileData);
                     return;
@@ -13547,6 +14172,18 @@
       function switchSpaView(targetView, userData) {
         var vLogin = document.getElementById('viewLogin');
         var vHome = document.getElementById('viewHome');
+        var vCust = document.getElementById('viewCustomerPortal');
+        if (targetView === 'customer') {
+          document.documentElement.classList.remove('ap-authenticated');
+          if (vLogin) vLogin.classList.remove('active');
+          if (vHome) vHome.classList.remove('active');
+          if (vCust) vCust.classList.add('active');
+          if (typeof window.initCustomerPortalView === 'function') {
+            window.initCustomerPortalView();
+          }
+          return;
+        }
+        if (vCust) vCust.classList.remove('active');
         if (targetView === 'home') {
           document.documentElement.classList.add('ap-authenticated');
           if (vLogin) vLogin.classList.remove('active');
@@ -13578,12 +14215,19 @@
           if (typeof updateRolePreviewVisibility === 'function') {
             updateRolePreviewVisibility();
           }
+          if (typeof window.initUiDensityMode === 'function') {
+            window.initUiDensityMode();
+          }
+          if (typeof window.renderCeoJourneyAzGrid === 'function') {
+            window.renderCeoJourneyAzGrid();
+          }
         } else {
           document.documentElement.classList.remove('ap-authenticated');
           if (vHome) vHome.classList.remove('active');
           if (vLogin) vLogin.classList.add('active');
         }
       }
+      window.switchSpaView = switchSpaView;
 
       var btnLogout = document.getElementById('btnLogout');
       if (btnLogout) {
@@ -13665,9 +14309,10 @@
               })
               .checkLogin(u, p);
           } else {
-            // Môi trường Demo tĩnh (GitHub Pages) không có GAS runtime: đối soát với mật khẩu 7668 chính thức
+            // Môi trường Demo tĩnh (GitHub Pages): chỉ dùng cho trải nghiệm dữ liệu mẫu (không dùng mật khẩu quản trị thật)
             var uUp = u.toUpperCase();
-            if (p === '7668') {
+            var pLow = p.toLowerCase();
+            if (pLow === 'demo' || pLow === 'apdemo') {
               var demoRole = 'ADMIN_CEO';
               var demoRoleLabel = 'Admin • Ban Giám Đốc';
               var demoName = 'Tăng Trí Đức';
@@ -13694,20 +14339,1057 @@
                 demoName = 'Nguyễn Thanh Lộc';
               }
 
-              setFeedback('Đăng nhập thành công (' + demoRole + ')! Đang vào hệ thống...', 'success');
+              setFeedback('Đang mở không gian trải nghiệm dữ liệu mẫu...', 'success');
               var sessionObj = { username: uUp, fullName: demoName, role: demoRoleLabel, roleCode: demoRole };
               switchSpaView('home', sessionObj);
             } else {
-              setFeedback('Tên đăng nhập hoặc mật khẩu không đúng! (Mật khẩu chính thức: 7668)', 'error');
+              setFeedback('Tên đăng nhập hoặc mật khẩu chưa chính xác. Vui lòng thử lại hoặc dùng nút Bản Demo bên dưới.', 'error');
             }
           }
         });
       }
 
+      /* =========================================================================
+         13. EASY / ADVANCED MODE + COLLAPSIBLE CARDS + JAVIS WORKSPACE + 4 PHÂN LÀN + CỔNG KHÁCH HÀNG
+         ========================================================================= */
+      window.loginDemoStaticAccount = function () {
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          showPublishToast('Trên hệ thống trực tuyến vui lòng đăng nhập bằng tài khoản nhân sự được cấp.', 'warning');
+          return;
+        }
+        switchSpaView('home', {
+          username: 'DUC',
+          fullName: 'Tăng Trí Đức (Demo)',
+          role: 'Admin • Ban Giám Đốc',
+          roleCode: 'ADMIN_CEO'
+        });
+      };
+
+      window.toggleCollapsibleCard = function (cardId, forceState) {
+        var el = document.getElementById(cardId);
+        if (!el) return;
+        var nextCollapsed = (typeof forceState === 'boolean') ? forceState : !el.classList.contains('is-collapsed');
+        el.classList.toggle('is-collapsed', nextCollapsed);
+      };
+
+      window.setUiDensityMode = function (mode, persist) {
+        var nextMode = (mode === 'easy') ? 'easy' : 'advanced';
+        document.body.setAttribute('data-ui-mode', nextMode);
+        var lbl = document.getElementById('labelUiModeToggle');
+        if (lbl) lbl.textContent = (nextMode === 'easy') ? 'Tối giản' : 'Nâng cao';
+        var cards = document.querySelectorAll('.ap-collapsible-card[data-easy-collapse="true"]');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle('is-collapsed', nextMode === 'easy');
+        }
+        if (window.apMktSectionsCollapseState) {
+          window.apMktSectionsCollapseState.sec4 = (nextMode === 'easy');
+          if (typeof window.applyMktSectionsCollapseFromState === 'function') {
+            window.applyMktSectionsCollapseFromState();
+          }
+        }
+        if (persist !== false) {
+          try { localStorage.setItem('apUiDensityMode', nextMode); } catch (e) {}
+        }
+      };
+
+      window.toggleUiDensityMode = function () {
+        var cur = document.body.getAttribute('data-ui-mode') || 'advanced';
+        window.setUiDensityMode(cur === 'easy' ? 'advanced' : 'easy', true);
+      };
+
+      window.initUiDensityMode = function () {
+        var saved = '';
+        try { saved = localStorage.getItem('apUiDensityMode') || ''; } catch (e) {}
+        var initialMode = saved || ((window.innerWidth <= 768) ? 'easy' : 'advanced');
+        window.setUiDensityMode(initialMode, false);
+      };
+
+      // Giám sát ngầm & 4 Phân làn / 8 Làn con (Demo + Live Backend Sync)
+      var CLIENT_SILENT_EVENTS = [];
+      var CLIENT_FOUR_LANE_STATE = {
+        runtimeEnv: { env: 'ROG', status: 'STANDBY', silentMonitorEnabled: true },
+        lanes: {
+          LLM_POOL: {
+            key: 'LLM_POOL',
+            title: 'Phân làn 1 · Trí Tuệ AI & Javis',
+            icon: 'sparkles',
+            subtitle: '1A: Trợ lý Javis cá nhân | 1B: Tổng hợp báo cáo & phân tích ngoại lệ',
+            subLanes: ['1A', '1B'],
+            activeTasks: [],
+            queuedTasks: []
+          },
+          MEDIA_RENDER: {
+            key: 'MEDIA_RENDER',
+            title: 'Phân làn 2 · Dựng Media & Nội Dung',
+            icon: 'film',
+            subtitle: '2A: Kịch bản & AI Cloud | 2B: Render Video ROG/VPS cục bộ',
+            subLanes: ['2A', '2B'],
+            activeTasks: [],
+            queuedTasks: []
+          },
+          BROWSER_AIR: {
+            key: 'BROWSER_AIR',
+            title: 'Phân làn 3 · Tự Động Hóa Kênh & CSKH',
+            icon: 'globe',
+            subtitle: '3A: Thu Lead Cổng Khách & Đa kênh | 3B: Nhắc lịch & CSKH tự động',
+            subLanes: ['3A', '3B'],
+            activeTasks: [],
+            queuedTasks: []
+          },
+          DATA_SYNC: {
+            key: 'DATA_SYNC',
+            title: 'Phân làn 4 · Giám Sát Ngầm & Đồng Bộ',
+            icon: 'activity',
+            subtitle: '4A: Đồng bộ Kho/CRM/Drive | 4B: Giám sát ngầm & soi bất thường',
+            subLanes: ['4A', '4B'],
+            activeTasks: [],
+            queuedTasks: []
+          }
+        }
+      };
+
+      window.recordClientSilentObservation = function (actor, dept, actionType, summary) {
+        var actStr = String(actionType || 'EVENT').toUpperCase();
+        var sumStr = String(summary || '').trim();
+        var severity = 'INFO';
+        if (actStr.indexOf('DELETE') !== -1 || actStr.indexOf('CANCEL') !== -1 || actStr.indexOf('ALERT') !== -1) {
+          severity = 'ALERT';
+        } else if (actStr.indexOf('BOOKING') !== -1 || actStr.indexOf('CREATE') !== -1 || actStr.indexOf('JAVIS') !== -1 || actStr.indexOf('SYNC') !== -1) {
+          severity = 'WATCH';
+        }
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, '0');
+        var mm = String(now.getMinutes()).padStart(2, '0');
+        var ss = String(now.getSeconds()).padStart(2, '0');
+        CLIENT_SILENT_EVENTS.unshift({
+          id: 'SIL-' + Date.now(),
+          at: hh + ':' + mm + ':' + ss,
+          actor: actor || 'Nhân sự',
+          dept: dept || 'SYSTEM',
+          severity: severity,
+          lane: severity === 'INFO' ? '4A' : '4B',
+          summary: sumStr || ('Ghi nhận thao tác ' + actStr)
+        });
+        if (CLIENT_SILENT_EVENTS.length > 30) CLIENT_SILENT_EVENTS = CLIENT_SILENT_EVENTS.slice(0, 30);
+        if (document.getElementById('pane_DEPT_JAVIS') && document.getElementById('pane_DEPT_JAVIS').classList.contains('active')) {
+          renderSilentAuditFeedList(CLIENT_SILENT_EVENTS);
+        }
+      };
+
+      function renderFourLaneMonitorGrid(snapObj) {
+        var grid = document.getElementById('apFourLaneGrid');
+        var sumEl = document.getElementById('apFourLaneSummaryText');
+        var selEnv = document.getElementById('selAdminAiRuntimeEnv');
+        if (!grid) return;
+
+        var data = (snapObj && snapObj.lanes) ? snapObj : CLIENT_FOUR_LANE_STATE;
+        var envName = (data.runtimeEnv && data.runtimeEnv.env === 'VPS') ? 'VPS Cloud' : 'ROG 24/7';
+        if (selEnv && data.runtimeEnv && data.runtimeEnv.env) selEnv.value = data.runtimeEnv.env;
+        if (sumEl) sumEl.textContent = envName + ' • 4 phân làn / 8 làn con';
+
+        var order = ['LLM_POOL', 'MEDIA_RENDER', 'BROWSER_AIR', 'DATA_SYNC'];
+        var html = '';
+        for (var i = 0; i < order.length; i++) {
+          var k = order[i];
+          var lane = data.lanes[k] || CLIENT_FOUR_LANE_STATE.lanes[k];
+          var activeList = Array.isArray(lane.activeTasks) ? lane.activeTasks : [];
+          var queuedList = Array.isArray(lane.queuedTasks) ? lane.queuedTasks : [];
+          var subHtml = '';
+          for (var s = 0; s < (lane.subLanes || []).length; s++) {
+            var sl = lane.subLanes[s];
+            var isBusy = activeList.some(function (t) { return t.subLane === sl; });
+            subHtml += '<span class="ap-sublane-pill ' + (isBusy ? 'busy' : '') + '">' + escapeHtml(sl) + (isBusy ? ' Đang chạy' : ' Sẵn sàng') + '</span>';
+          }
+          var jobsHtml = '';
+          if (activeList.length > 0) {
+            for (var j = 0; j < activeList.length; j++) {
+              var job = activeList[j];
+              jobsHtml += '<div style="font-size:11px;color:var(--ap-text-primary);display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">[' + escapeHtml(job.subLane || '') + '] ' + escapeHtml(job.title || 'Tác vụ AI') + '</span>' +
+                '<button type="button" class="ap-page-btn" style="padding:2px 6px;min-height:22px;font-size:10px;" onclick="window.killAiLaneJob(\'' + escapeHtml(k) + '\',\'' + escapeHtml(job.id) + '\')">Dừng</button>' +
+                '</div>';
+            }
+          } else {
+            jobsHtml = '<div style="font-size:11px;color:var(--ap-text-muted);">Chờ điều phối tác vụ</div>';
+          }
+
+          html += '<div class="ap-lane-card">' +
+            '<div class="ap-lane-head">' +
+              '<div class="ap-lane-title-wrap">' + getApSvgIcon(lane.icon || 'activity') + '<span>' + escapeHtml(lane.title) + '</span></div>' +
+              '<span class="ap-lane-info-dot" title="' + escapeHtml(lane.subtitle || '') + '">i</span>' +
+            '</div>' +
+            '<div class="ap-sublane-row">' + subHtml + '</div>' +
+            jobsHtml +
+            (queuedList.length > 0 ? '<div style="font-size:10.5px;color:#F59E0B;">Đang chờ: ' + queuedList.length + ' tác vụ</div>' : '') +
+          '</div>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderSilentAuditFeedList(feedList) {
+        var box = document.getElementById('apSilentAuditFeed');
+        var badge = document.getElementById('apSilentAlertCountBadge');
+        if (!box) return;
+        var list = Array.isArray(feedList) && feedList.length ? feedList : CLIENT_SILENT_EVENTS;
+        var alerts = list.filter(function (x) { return x.severity === 'ALERT'; }).length;
+        if (badge) badge.textContent = alerts + ' ngoại lệ';
+        if (!list.length) {
+          box.innerHTML = '<div style="padding:14px;text-align:center;color:var(--ap-text-muted);font-size:12px;">Hệ thống giám sát ngầm đang hoạt động. Chưa có bất thường.</div>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < Math.min(20, list.length); i++) {
+          var item = list[i];
+          var chipCls = item.severity === 'ALERT' ? 'warn' : 'done';
+          html += '<div class="ap-silent-item">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-weight:600;color:var(--ap-text-heading);">' + escapeHtml(item.summary || '') + '</div>' +
+              '<div style="font-size:10.5px;color:var(--ap-text-muted);margin-top:2px;">' + escapeHtml(item.actor || '') + ' &bull; Làn ' + escapeHtml(item.lane || '4B') + ' &bull; ' + escapeHtml(item.at || '') + '</div>' +
+            '</div>' +
+            '<span class="ap-status-chip ' + chipCls + '" style="flex-shrink:0;">' + (item.severity === 'ALERT' ? 'Cần xem' : (item.severity === 'WATCH' ? 'Theo dõi' : 'Bình thường')) + '</span>' +
+          '</div>';
+        }
+        box.innerHTML = html;
+      }
+
+      window.refreshAiFourLaneSnapshot = function () {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                CLIENT_FOUR_LANE_STATE = res;
+                renderFourLaneMonitorGrid(res);
+                renderSilentAuditFeedList(res.silentFeed || CLIENT_SILENT_EVENTS);
+              }
+            })
+            .getAiFourLaneSnapshot(AppStore.state.currentUser);
+        } else {
+          renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
+          renderSilentAuditFeedList(CLIENT_SILENT_EVENTS);
+        }
+      };
+
+      window.saveAdminAiRuntimeEnv = function () {
+        var sel = document.getElementById('selAdminAiRuntimeEnv');
+        var nextEnv = sel ? sel.value : 'ROG';
+        CLIENT_FOUR_LANE_STATE.runtimeEnv.env = nextEnv;
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                showPublishToast(res.message, 'success');
+                window.refreshAiFourLaneSnapshot();
+              } else {
+                showPublishToast((res && res.message) ? res.message : 'Chỉ Quản trị viên mới được đổi môi trường.', 'error');
+              }
+            })
+            .saveAiRuntimeEnvironment({ env: nextEnv, silentMonitorEnabled: true }, AppStore.state.currentUser);
+        } else {
+          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'ENV_SWITCH', 'Chuyển môi trường AI sang ' + nextEnv);
+          renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
+          showPublishToast('Đã chuyển môi trường AI sang ' + (nextEnv === 'VPS' ? 'VPS Cloud' : 'Máy trực ROG 24/7'), 'success');
+        }
+      };
+
+      window.runSilentSystemAuditScan = function () {
+        var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+        var inv = sd.Inventory_SKU || [];
+        var orders = sd.Orders || [];
+        var leads = sd.Leads || [];
+        var lowInv = inv.filter(function (x) { return (Number(x.stockTanPhu || 0) + Number(x.stockQ7 || 0)) <= 3; }).length;
+        var activeRos = orders.filter(function (o) { return String(o.status || '').indexOf('Đang') !== -1; }).length;
+        window.recordClientSilentObservation('Javis Giám Sát 4B', 'SYSTEM', lowInv > 0 ? 'ALERT' : 'WATCH', 'Quét toàn hệ thống: ' + activeRos + ' xe trong xưởng, ' + leads.length + ' lead, ' + lowInv + ' vật tư cần bổ sung.');
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.snapshot) {
+                renderFourLaneMonitorGrid(res.snapshot);
+                renderSilentAuditFeedList(res.snapshot.silentFeed || CLIENT_SILENT_EVENTS);
+              }
+            })
+            .enqueueAiLaneJob('DATA_SYNC', { subLane: '4B', taskType: 'silent_audit', title: 'Quét giám sát toàn hệ thống', dept: 'DEPT_JAVIS' }, AppStore.state.currentUser);
+        } else {
+          renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
+        }
+        showPublishToast('Đã chạy quét giám sát ngầm qua Phân làn 4 (4B).', 'success');
+      };
+
+      window.killAiLaneJob = function (laneKey, jobId) {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.snapshot) renderFourLaneMonitorGrid(res.snapshot);
+              showPublishToast((res && res.message) || 'Đã dừng tác vụ.', res && res.ok ? 'success' : 'error');
+            })
+            .api_ai_kill_lane_job(laneKey, jobId, AppStore.state.currentUser);
+        } else {
+          var lane = CLIENT_FOUR_LANE_STATE.lanes[laneKey];
+          if (lane) lane.activeTasks = (lane.activeTasks || []).filter(function (j) { return j.id !== jobId; });
+          renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
+          showPublishToast('Đã dừng tác vụ trên phân làn.', 'success');
+        }
+      };
+
+      // Javis Personal Workspace Functions
+      var JAVIS_CHAT_HISTORY = [];
+      var LAST_JAVIS_REPLY = '';
+
+      function getJavisLocalStorageKey() {
+        var uname = (AppStore.state.currentUser && AppStore.state.currentUser.username) ? AppStore.state.currentUser.username : 'GUEST';
+        return 'apJavisUserCfg_' + String(uname).toUpperCase();
+      }
+
+      function applyJavisConfigToUi(cfg) {
+        var c = cfg || {};
+        var pill = document.getElementById('javisUserConnPill');
+        var badge = document.getElementById('javisConnectedAccountBadge');
+        var formArea = document.getElementById('javisLoginFormArea');
+        var btnLogout = document.getElementById('btnJavisLogout');
+        var btnLogin = document.getElementById('btnJavisUserLogin');
+        var inpAcc = document.getElementById('inpJavisAccount');
+        var selEnv = document.getElementById('selJavisRuntimeEnv');
+        var inpUrl = document.getElementById('inpJavisCustomUrl');
+
+        if (inpAcc && !inpAcc.value) inpAcc.value = c.javisAccount || (AppStore.state.currentUser && AppStore.state.currentUser.username) || '';
+        if (selEnv && c.runtimeEnv) selEnv.value = c.runtimeEnv;
+        if (inpUrl && c.javisUrl) inpUrl.value = c.javisUrl;
+
+        var envLabel = (c.runtimeEnv === 'VPS') ? 'VPS Cloud' : ((c.runtimeEnv === 'LOCAL') ? 'Máy cục bộ' : 'ROG 24/7');
+        if (c.connected) {
+          if (pill) {
+            pill.textContent = 'Đã kết nối Javis · ' + (c.javisAccount || 'Cá nhân') + ' (' + envLabel + ')';
+            pill.className = 'ap-status-chip done';
+          }
+          if (badge) badge.textContent = 'Phiên Javis đang hoạt động · ' + envLabel;
+          if (formArea) formArea.style.display = 'none';
+          if (btnLogout) btnLogout.style.display = '';
+          if (btnLogin) btnLogin.textContent = 'Cập nhật kết nối';
+        } else {
+          if (pill) {
+            pill.textContent = 'Chưa đăng nhập Javis cá nhân';
+            pill.className = 'ap-status-chip';
+          }
+          if (badge) badge.textContent = 'Mỗi nhân sự tự kết nối tài khoản Javis riêng';
+          if (formArea) formArea.style.display = '';
+          if (btnLogout) btnLogout.style.display = 'none';
+          if (btnLogin) btnLogin.textContent = 'Đăng nhập Javis';
+        }
+      }
+
+      function renderJavisChatThread() {
+        var box = document.getElementById('javisChatThread');
+        if (!box) return;
+        if (!JAVIS_CHAT_HISTORY.length) {
+          var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+          var custLen = (sd.Customers || []).length;
+          var ordersLen = (sd.Orders || []).length;
+          var leadsLen = (sd.Leads || []).length;
+          JAVIS_CHAT_HISTORY.push({
+            sender: 'bot',
+            text: 'Xin chào ' + ((AppStore.state.currentUser && AppStore.state.currentUser.fullName) || 'Anh/Chị') + '. Javis đã đồng bộ số liệu sống: ' + custLen + ' hồ sơ khách, ' + leadsLen + ' lead và ' + ordersLen + ' lệnh xưởng. Anh/Chị muốn tổng hợp báo cáo nào hôm nay?'
+          });
+        }
+        var html = '';
+        for (var i = 0; i < JAVIS_CHAT_HISTORY.length; i++) {
+          var m = JAVIS_CHAT_HISTORY[i];
+          html += '<div class="ap-javis-msg ' + (m.sender === 'user' ? 'user' : 'bot') + '">' + escapeHtml(m.text) + '</div>';
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      }
+
+      window.renderJavisWorkspaceSummary = function () {
+        renderJavisChatThread();
+        renderFourLaneMonitorGrid(CLIENT_FOUR_LANE_STATE);
+        renderSilentAuditFeedList(CLIENT_SILENT_EVENTS);
+      };
+
+      window.initJavisWorkspaceView = function () {
+        var savedLocal = null;
+        try {
+          var r = localStorage.getItem(getJavisLocalStorageKey());
+          if (r) savedLocal = JSON.parse(r);
+        } catch (e) {}
+        if (savedLocal) applyJavisConfigToUi(savedLocal);
+        else applyJavisConfigToUi({ connected: false, javisAccount: (AppStore.state.currentUser && AppStore.state.currentUser.username) || '' });
+
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok && res.config) {
+                applyJavisConfigToUi(res.config);
+                try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify(res.config)); } catch (e) {}
+              }
+            })
+            .getJavisUserBridgeConfig(AppStore.state.currentUser.username, AppStore.state.currentUser);
+        }
+        window.refreshAiFourLaneSnapshot();
+        renderJavisChatThread();
+      };
+
+      window.connectPersonalJavisAccount = function () {
+        var inpAcc = document.getElementById('inpJavisAccount');
+        var selEnv = document.getElementById('selJavisRuntimeEnv');
+        var inpUrl = document.getElementById('inpJavisCustomUrl');
+        var inpTok = document.getElementById('inpJavisPersonalToken');
+        var errEl = document.getElementById('javisLoginFeedback');
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('active'); }
+
+        var acc = (inpAcc ? inpAcc.value : '').trim();
+        if (!acc) {
+          if (errEl) {
+            errEl.textContent = 'Vui lòng nhập tên tài khoản Javis của bạn trước khi đăng nhập.';
+            errEl.classList.add('active');
+          }
+          return;
+        }
+        var cfg = {
+          enabled: true,
+          connected: true,
+          username: AppStore.state.currentUser.username,
+          javisAccount: acc,
+          runtimeEnv: selEnv ? selEnv.value : 'ROG',
+          javisUrl: inpUrl ? inpUrl.value.trim() : '',
+          apiToken: inpTok ? inpTok.value.trim() : ''
+        };
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                applyJavisConfigToUi(res.config || cfg);
+                try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify(res.config || cfg)); } catch (e) {}
+                showPublishToast(res.message || 'Đã đăng nhập Javis cá nhân thành công.', 'success');
+              } else {
+                if (errEl) {
+                  errEl.textContent = (res && res.message) ? res.message : 'Chưa thể kết nối Javis lúc này.';
+                  errEl.classList.add('active');
+                }
+              }
+            })
+            .saveJavisUserBridgeConfig(cfg, AppStore.state.currentUser);
+        } else {
+          applyJavisConfigToUi(cfg);
+          try { localStorage.setItem(getJavisLocalStorageKey(), JSON.stringify({ connected: true, javisAccount: cfg.javisAccount, runtimeEnv: cfg.runtimeEnv, javisUrl: cfg.javisUrl })); } catch (e) {}
+          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'JAVIS_LOGIN', 'Đăng nhập Javis cá nhân (' + cfg.javisAccount + ')');
+          showPublishToast('Đã đăng nhập Javis cá nhân cho ' + cfg.javisAccount + '.', 'success');
+        }
+      };
+
+      window.disconnectPersonalJavisAccount = function () {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run.logoutJavisUserBridge(AppStore.state.currentUser);
+        }
+        try { localStorage.removeItem(getJavisLocalStorageKey()); } catch (e) {}
+        applyJavisConfigToUi({ connected: false, javisAccount: AppStore.state.currentUser.username });
+        showPublishToast('Đã ngắt kết nối Javis cá nhân.', 'info');
+      };
+
+      window.testPersonalJavisConnection = function () {
+        var inpUrl = document.getElementById('inpJavisCustomUrl');
+        var inpTok = document.getElementById('inpJavisPersonalToken');
+        var urlVal = inpUrl ? inpUrl.value.trim() : '';
+        var tokVal = inpTok ? inpTok.value.trim() : '';
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              showPublishToast((res && res.message) || 'Cổng Javis sẵn sàng hoạt động.', (res && res.ok) ? 'success' : 'warning');
+            })
+            .testJavisBridgeConnection(urlVal, tokVal, AppStore.state.currentUser);
+        } else {
+          showPublishToast('Cổng kết nối Javis sẵn sàng đồng bộ báo cáo trực tiếp.', 'success');
+        }
+      };
+
+      window.runJavisQuickPrompt = function (txt) {
+        var inp = document.getElementById('inpJavisChatPrompt');
+        if (inp) inp.value = txt;
+        window.sendJavisChatPrompt();
+      };
+
+      function buildLocalLiveJavisReply(promptText) {
+        var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+        var customers = sd.Customers || [];
+        var leads = sd.Leads || [];
+        var orders = sd.Orders || [];
+        var inv = sd.Inventory_SKU || [];
+        var appts = sd.Appointments || [];
+        var lowInv = inv.filter(function (x) { return (Number(x.stockTanPhu || 0) + Number(x.stockQ7 || 0)) <= 3; });
+        var activeRos = orders.filter(function (o) {
+          var s = String(o.status || '').toLowerCase();
+          return s.indexOf('hoàn') === -1 && s.indexOf('giao') === -1 && s.indexOf('hủy') === -1;
+        });
+        var q = String(promptText || '').toLowerCase();
+        if (q.indexOf('kho') !== -1 || q.indexOf('vật tư') !== -1) {
+          return 'Báo cáo Tồn Kho & Vật Tư:\n• Đang theo dõi ' + inv.length + ' mã sản phẩm.\n• Số mã dưới ngưỡng an toàn: ' + lowInv.length + ' mã' + (lowInv.length ? ' (' + lowInv.slice(0, 3).map(function (i) { return i.name || i.sku; }).join(', ') + ')' : '') + '.';
+        }
+        if (q.indexOf('ngoại lệ') !== -1 || q.indexOf('bất thường') !== -1) {
+          return 'Các điểm ngoại lệ cần lưu ý:\n• Lead mới chưa xử lý: ' + leads.filter(function (l) { return String(l.status || '').indexOf('Mới') !== -1; }).length + ' hồ sơ.\n• Xe đang thi công tại xưởng: ' + activeRos.length + ' lệnh.\n• Cảnh báo tồn kho thấp: ' + lowInv.length + ' mã.\n• Sự kiện giám sát ngầm gần nhất: ' + CLIENT_SILENT_EVENTS.length + ' bản ghi.';
+        }
+        if (q.indexOf('a đến z') !== -1 || q.indexOf('a -> z') !== -1 || q.indexOf('phễu') !== -1) {
+          return 'Giám sát Hành Trình Khách Hàng A → Z:\n• Bước 1-2 (MKT & Đặt lịch): ' + leads.length + ' lead, ' + appts.length + ' lịch hẹn.\n• Bước 4-5 (Cổng xe & Xưởng 6 khoang): ' + activeRos.length + ' xe đang thi công / ' + orders.length + ' tổng lệnh.\n• Bước 8-10 (Bảo hành & Khách 360°): ' + customers.length + ' hồ sơ đã số hóa đồng bộ.';
+        }
+        return 'Bản tin Điều hành nhanh:\n• Khách hàng 360°: ' + customers.length + ' hồ sơ.\n• Phễu Sale & Lịch hẹn: ' + leads.length + ' lead / ' + appts.length + ' lịch hẹn.\n• Xưởng dịch vụ: ' + activeRos.length + ' xe đang làm việc.\n• Tồn kho cần chú ý: ' + lowInv.length + ' mã.';
+      }
+
+      window.sendJavisChatPrompt = function () {
+        var inp = document.getElementById('inpJavisChatPrompt');
+        var promptText = (inp ? inp.value : '').trim();
+        if (!promptText) {
+          showPublishToast('Vui lòng nhập yêu cầu gửi cho Javis.', 'warning');
+          return;
+        }
+        if (inp) inp.value = '';
+        JAVIS_CHAT_HISTORY.push({ sender: 'user', text: promptText });
+        renderJavisChatThread();
+
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              var reply = (res && res.reply) ? res.reply : buildLocalLiveJavisReply(promptText);
+              LAST_JAVIS_REPLY = reply;
+              JAVIS_CHAT_HISTORY.push({ sender: 'bot', text: reply });
+              renderJavisChatThread();
+              window.refreshAiFourLaneSnapshot();
+            })
+            .withFailureHandler(function () {
+              var reply = buildLocalLiveJavisReply(promptText);
+              LAST_JAVIS_REPLY = reply;
+              JAVIS_CHAT_HISTORY.push({ sender: 'bot', text: reply });
+              renderJavisChatThread();
+            })
+            .dispatchJavisAssistantCommand({ prompt: promptText, mode: 'chat' }, AppStore.state.currentUser);
+        } else {
+          var reply = buildLocalLiveJavisReply(promptText);
+          LAST_JAVIS_REPLY = reply;
+          JAVIS_CHAT_HISTORY.push({ sender: 'bot', text: reply });
+          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, 'DEPT_JAVIS', 'JAVIS_CHAT', 'Javis trả lời: ' + promptText.slice(0, 45));
+          renderJavisChatThread();
+        }
+      };
+
+      window.pushJavisReportToDept = function () {
+        var sel = document.getElementById('selJavisSyncDept');
+        var targetDept = sel ? sel.value : 'DEPT_CEO';
+        var fb = document.getElementById('javisSyncFeedback');
+        var content = LAST_JAVIS_REPLY || buildLocalLiveJavisReply('Tóm tắt hôm nay');
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (fb) {
+                fb.textContent = (res && res.message) || 'Đã đồng bộ báo cáo sang phòng ban.';
+                fb.classList.add('active');
+              }
+              showPublishToast((res && res.message) || 'Đã đẩy báo cáo sang phòng ban!', 'success');
+              window.refreshAiFourLaneSnapshot();
+            })
+            .syncJavisPayloadToDepartment(AppStore.state.currentUser.username, targetDept, { content: content, engine: 'Javis AI' }, AppStore.state.currentUser);
+        } else {
+          window.recordClientSilentObservation(AppStore.state.currentUser.fullName, targetDept, 'JAVIS_SYNC_REPORT', 'Đẩy báo cáo Javis về ' + targetDept);
+          if (fb) {
+            fb.textContent = 'Đã đẩy bản tin Javis sang phòng ban và ghi nhận đồng bộ.';
+            fb.classList.add('active');
+          }
+          showPublishToast('Đã đẩy báo cáo Javis về phòng ban!', 'success');
+        }
+      };
+
+      window.renderCeoJourneyAzGrid = function () {
+        var grid = document.getElementById('ceoJourneyAzGrid');
+        var badge = document.getElementById('ceoJourneySummaryBadge');
+        if (!grid) return;
+        var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+        var leads = sd.Leads || [];
+        var appts = sd.Appointments || [];
+        var orders = sd.Orders || [];
+        var inv = sd.Inventory_SKU || [];
+        var fin = sd.Finance_Transactions || [];
+        var cust = sd.Customers || [];
+        var activeRos = orders.filter(function (o) {
+          var s = String(o.status || '').toLowerCase();
+          return s.indexOf('hoàn') === -1 && s.indexOf('giao') === -1 && s.indexOf('hủy') === -1;
+        }).length;
+        var lowInv = inv.filter(function (x) { return (Number(x.stockTanPhu || 0) + Number(x.stockQ7 || 0)) <= 3; }).length;
+        if (badge) badge.textContent = orders.length + ' lệnh xưởng • ' + lowInv + ' cảnh báo kho';
+
+        var steps = [
+          { num: '01-02', title: 'Thu hút & Cổng Khách', metric: leads.length + ' Lead • ' + appts.length + ' Lịch', note: 'Tự động chuẩn hóa SĐT & gán lịch', dept: 'DEPT_SALE' },
+          { num: '03-04', title: 'Tư vấn & Cổng Xe 10s', metric: activeRos + ' Xe đang tại xưởng', note: 'Khớp biển số & kiểm soát trùng xe', dept: 'DEPT_OPS' },
+          { num: '05', title: 'Xưởng Dịch Vụ 6 Khoang', metric: orders.length + ' Tổng lệnh RO', note: 'Tự ánh xạ định mức công việc', dept: 'DEPT_TECH' },
+          { num: '06', title: 'Tự động Trừ Kho', metric: lowInv + ' Mã cần nhập bù', note: 'Giám sát chênh lệch tồn vật tư', dept: 'DEPT_INV' },
+          { num: '07-08', title: 'Đối soát & Bảo hành', metric: fin.length + ' Giao dịch sổ quỹ', note: 'Kích hoạt bảo hành lên Cổng Khách', dept: 'DEPT_FIN' },
+          { num: '09-10', title: 'Javis & Cải tiến A → Z', metric: cust.length + ' Hồ sơ 360°', note: 'Giám sát ngầm 4 phân làn AI', dept: 'DEPT_JAVIS' }
+        ];
+        var html = '';
+        for (var i = 0; i < steps.length; i++) {
+          var st = steps[i];
+          html += '<div class="ap-journey-step" onclick="AppStore.switchDepartment(\'' + st.dept + '\')">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">' +
+              '<span style="font-family:var(--font-mono);font-size:10.5px;color:var(--ap-accent-text,#60A5FA);font-weight:700;">CHẶNG ' + st.num + '</span>' +
+              '<span style="font-size:10.5px;color:var(--ap-text-muted);">Mở tab &rarr;</span>' +
+            '</div>' +
+            '<div style="font-size:13px;font-weight:700;color:var(--ap-text-heading);margin-bottom:3px;">' + escapeHtml(st.title) + '</div>' +
+            '<div style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--ap-text-primary);">' + escapeHtml(st.metric) + '</div>' +
+            '<div style="font-size:11px;color:var(--ap-text-muted);margin-top:3px;">' + escapeHtml(st.note) + '</div>' +
+          '</div>';
+        }
+        grid.innerHTML = html;
+      };
+
+      // =========================================================================
+      // CỔNG KHÁCH HÀNG ĐỘC LẬP (#viewCustomerPortal)
+      // =========================================================================
+      var CP_ACTIVE_CUSTOMER = null;
+      var CP_PUBLIC_CATALOG = null;
+
+      window.openCustomerPortal = function () {
+        switchSpaView('customer');
+      };
+
+      window.switchCustomerPortalTab = function (tabId) {
+        var btns = document.querySelectorAll('.ap-cp-tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-cp-tab') === tabId);
+        }
+        var panes = document.querySelectorAll('.ap-cp-pane');
+        for (var j = 0; j < panes.length; j++) {
+          panes[j].classList.toggle('active', panes[j].id === 'cpTab_' + tabId);
+        }
+        if (tabId === 'garage') renderCustomerGarageDashboard();
+      };
+
+      window.toggleCustomerPortalTheme = function () {
+        var v = document.getElementById('viewCustomerPortal');
+        var lbl = document.getElementById('labelCpTheme');
+        if (!v) return;
+        var next = (v.getAttribute('data-ap-theme') === 'light') ? 'dark' : 'light';
+        v.setAttribute('data-ap-theme', next);
+        if (lbl) lbl.textContent = (next === 'light') ? 'Nền tối' : 'Nền sáng';
+      };
+
+      window.openCustomerLoginModal = function () {
+        var m = document.getElementById('cpLoginModal');
+        var err = document.getElementById('cpLoginModalError');
+        if (err) { err.textContent = ''; err.classList.remove('active'); }
+        if (m) { m.style.display = 'flex'; m.classList.add('active'); m.setAttribute('aria-hidden', 'false'); }
+      };
+
+      window.closeCustomerLoginModal = function () {
+        var m = document.getElementById('cpLoginModal');
+        if (m) { m.classList.remove('active'); m.style.display = 'none'; m.setAttribute('aria-hidden', 'true'); }
+      };
+
+      function renderCustomerPortalCatalog(catalogData) {
+        var branchEl = document.getElementById('cpBranchLiveStrip');
+        var gridEl = document.getElementById('cpServiceCatalogGrid');
+        var fallbackBranches = [
+          { name: 'AP - Tân Phú', address: '391 Tân Sơn Nhì, Q. Tân Phú', busyBays: 4, totalBays: 6 },
+          { name: 'AP - Quận 7', address: 'Phú Mỹ Hưng, Quận 7', busyBays: 3, totalBays: 6 },
+          { name: 'AP - Thủ Đức', address: 'Võ Văn Ngân, TP. Thủ Đức', busyBays: 2, totalBays: 4 },
+          { name: 'AP - Quận 9', address: 'Đỗ Xuân Hợp, TP. Thủ Đức', busyBays: 2, totalBays: 4 }
+        ];
+        var fallbackServices = [
+          { code: 'SVC-DETAIL', name: 'Detailing Khoang Máy & Nội Thất', duration: '180 phút', priceDisplay: '2.450.000 đ', warranty: '6 tháng' },
+          { code: 'SVC-CERAMIC', name: 'Phủ Ceramic 9H Pro', duration: '360 phút', priceDisplay: '14.500.000 đ', warranty: '36 tháng' },
+          { code: 'SVC-PPF', name: 'Dán Phim Bảo Vệ Sơn PPF TPU', duration: '1 ngày', priceDisplay: '45.000.000 đ', warranty: '60 tháng' },
+          { code: 'SVC-FOCAL', name: 'Nâng Cấp Âm Thanh Focal Pháp', duration: '240 phút', priceDisplay: '18.900.000 đ', warranty: '24 tháng' },
+          { code: 'SVC-TINT', name: 'Phim Cách Nhiệt Cao Cấp', duration: '120 phút', priceDisplay: '9.800.000 đ', warranty: '120 tháng' },
+          { code: 'SVC-UNDER', name: 'Phủ Gầm Chống Rỉ & Cách Âm', duration: '240 phút', priceDisplay: '6.500.000 đ', warranty: '60 tháng' }
+        ];
+        var branches = (catalogData && Array.isArray(catalogData.branches) && catalogData.branches.length) ? catalogData.branches : fallbackBranches;
+        var services = (catalogData && Array.isArray(catalogData.services) && catalogData.services.length) ? catalogData.services : fallbackServices;
+
+        if (branchEl) {
+          var bHtml = '';
+          for (var i = 0; i < branches.length; i++) {
+            var b = branches[i];
+            var freeBays = Math.max(0, Number(b.totalBays || 6) - Number(b.busyBays || 0));
+            bHtml += '<div class="home-panel" style="padding:12px;">' +
+              '<div style="font-size:13px;font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(b.name) + '</div>' +
+              '<div style="font-size:11px;color:var(--ap-text-muted);margin:3px 0 6px;">' + escapeHtml(b.address || 'TP. Hồ Chí Minh') + '</div>' +
+              '<span class="ap-status-chip done">Còn ' + freeBays + '/' + (b.totalBays || 6) + ' khoang trống</span>' +
+            '</div>';
+          }
+          branchEl.innerHTML = bHtml;
+        }
+        if (gridEl) {
+          var sHtml = '';
+          for (var j = 0; j < services.length; j++) {
+            var sv = services[j];
+            var priceText = sv.priceDisplay || (sv.price ? (Number(sv.price).toLocaleString('vi-VN') + ' đ') : 'Liên hệ');
+            sHtml += '<div class="ap-cp-service-card">' +
+              '<div>' +
+                '<div style="font-size:11px;font-family:var(--font-mono);color:var(--ap-text-muted);margin-bottom:4px;">Bảo hành ' + escapeHtml(sv.warranty || '12 tháng') + ' &bull; ' + escapeHtml(sv.duration || '120 phút') + '</div>' +
+                '<div style="font-size:15px;font-weight:700;color:var(--ap-text-heading);margin-bottom:6px;">' + escapeHtml(sv.name) + '</div>' +
+                '<div style="font-family:var(--font-display);font-size:21px;font-weight:700;color:#38BDF8;">' + escapeHtml(priceText) + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn-dark-glass" onclick="window.selectCustomerServiceAndBook(\'' + escapeHtml(sv.name) + '\')">Đặt lịch gói này</button>' +
+            '</div>';
+          }
+          gridEl.innerHTML = sHtml;
+        }
+      }
+
+      window.selectCustomerServiceAndBook = function (serviceName) {
+        var sel = document.getElementById('cpBookService');
+        if (sel) {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === serviceName) { sel.selectedIndex = i; break; }
+          }
+        }
+        window.switchCustomerPortalTab('booking');
+      };
+
+      function renderCustomerGarageDashboard() {
+        var promptEl = document.getElementById('cpGarageGuestPrompt');
+        var dashEl = document.getElementById('cpGarageDashboard');
+        var btnOpen = document.getElementById('btnCpOpenLogin');
+        var btnOut = document.getElementById('btnCpLogout');
+
+        if (!CP_ACTIVE_CUSTOMER) {
+          if (promptEl) promptEl.style.display = '';
+          if (dashEl) dashEl.style.display = 'none';
+          if (btnOpen) { btnOpen.style.display = ''; btnOpen.textContent = 'Đăng nhập Khách hàng'; }
+          if (btnOut) btnOut.style.display = 'none';
+          return;
+        }
+
+        if (promptEl) promptEl.style.display = 'none';
+        if (dashEl) dashEl.style.display = 'block';
+        if (btnOpen) { btnOpen.style.display = ''; btnOpen.textContent = CP_ACTIVE_CUSTOMER.profile.name; }
+        if (btnOut) btnOut.style.display = '';
+
+        var p = CP_ACTIVE_CUSTOMER.profile;
+        var orders = CP_ACTIVE_CUSTOMER.orders || [];
+        var wars = CP_ACTIVE_CUSTOMER.warranties || [];
+        var vouchers = CP_ACTIVE_CUSTOMER.vouchers || [];
+
+        var ordersHtml = orders.length
+          ? orders.map(function (o) {
+              return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(o.service || 'Dịch vụ chăm sóc xe') + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Mã lệnh: ' + escapeHtml(o.id || '') + ' &bull; ' + escapeHtml(o.branch || p.branch || '') + '</div></div><span class="ap-status-chip done">' + escapeHtml(o.status || 'Đang theo dõi') + '</span></div>';
+            }).join('')
+          : '<div style="font-size:12px;color:var(--ap-text-muted);">Chưa có lệnh xưởng phát sinh gần đây.</div>';
+
+        var warHtml = wars.length
+          ? wars.map(function (w) {
+              return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(w.service || 'Bảo hành Ceramic / PPF') + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Hạn đến: ' + escapeHtml(w.expiryDate || '12/2027') + '</div></div><span class="ap-status-chip done">' + escapeHtml(w.status || 'Còn hiệu lực') + '</span></div>';
+            }).join('')
+          : '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">Thẻ Bảo Hành Điện Tử AP</div><div style="font-size:11px;color:var(--ap-text-muted);">Biển số ' + escapeHtml(p.licensePlate || 'Đang cập nhật') + ' &bull; Hạn: 12/2027</div></div><span class="ap-status-chip done">Đang kích hoạt</span></div>';
+
+        var voucherHtml = vouchers.map(function (v) {
+          return '<div class="ap-silent-item"><div><div style="font-weight:700;color:var(--ap-text-heading);">' + escapeHtml(v.title) + '</div><div style="font-size:11px;color:var(--ap-text-muted);">Mã: ' + escapeHtml(v.code) + ' &bull; HSD: ' + escapeHtml(v.validUntil) + '</div></div><button type="button" class="ap-page-btn" onclick="window.switchCustomerPortalTab(\'booking\')">Dùng ngay</button></div>';
+        }).join('');
+
+        dashEl.innerHTML =
+          '<div class="ap-kpi-grid" style="margin-bottom:16px;">' +
+            '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">CHỦ XE</div><div style="font-size:17px;font-weight:700;color:var(--ap-text-heading);margin-top:4px;">' + escapeHtml(p.name) + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">' + escapeHtml(p.phone || '') + '</div></div>' +
+            '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">PHƯƠNG TIỆN CHÍNH</div><div style="font-size:17px;font-weight:700;color:var(--ap-text-heading);margin-top:4px;">' + escapeHtml(p.licensePlate || 'Đang cập nhật') + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">' + escapeHtml(p.vehicle || '') + '</div></div>' +
+            '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">HẠNG THÀNH VIÊN</div><div style="font-size:17px;font-weight:700;color:#38BDF8;margin-top:4px;">' + escapeHtml(p.tier || 'Platinum VIP') + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">' + Number(p.loyaltyPoints || 0).toLocaleString('vi-VN') + ' điểm tích lũy</div></div>' +
+            '<div class="home-panel"><div style="font-size:11px;color:var(--ap-text-muted);">CHI NHÁNH PHỤC VỤ</div><div style="font-size:17px;font-weight:700;color:var(--ap-text-heading);margin-top:4px;">' + escapeHtml(p.branch || 'AP - Tân Phú') + '</div><div style="font-size:11.5px;color:var(--ap-text-muted);margin-top:2px;">Hotline 1900.25.25.26</div></div>' +
+          '</div>' +
+          '<div class="ap-javis-grid">' +
+            '<div class="home-panel"><div class="panel-section-title" style="margin-bottom:10px;"><span class="panel-label">LỊCH SỬ &amp; TIẾN ĐỘ LÀM XE</span></div><div style="display:flex;flex-direction:column;gap:8px;">' + ordersHtml + '</div></div>' +
+            '<div class="home-panel"><div class="panel-section-title" style="margin-bottom:10px;"><span class="panel-label">BẢO HÀNH ĐIỆN TỬ &amp; VOUCHER</span></div><div style="display:flex;flex-direction:column;gap:8px;">' + warHtml + voucherHtml + '</div></div>' +
+          '</div>';
+      }
+
+      window.submitCustomerPortalLogin = function () {
+        var inpId = document.getElementById('inpCpLoginIdentifier');
+        var inpOtp = document.getElementById('inpCpLoginOtp');
+        var err = document.getElementById('cpLoginModalError');
+        if (err) { err.textContent = ''; err.classList.remove('active'); }
+
+        var idVal = (inpId ? inpId.value : '').trim();
+        var otpVal = (inpOtp ? inpOtp.value : '').trim();
+        if (!idVal || !otpVal) {
+          if (err) {
+            err.textContent = 'Vui lòng nhập SĐT/biển số/mã khách và mã OTP.';
+            err.classList.add('active');
+          }
+          return;
+        }
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                CP_ACTIVE_CUSTOMER = res;
+                try { localStorage.setItem('apCustomerPortalSession', JSON.stringify(res)); } catch (e) {}
+                window.closeCustomerLoginModal();
+                window.switchCustomerPortalTab('garage');
+                showPublishToast('Chào mừng ' + res.profile.name + ' đến với Garage 360°.', 'success');
+              } else {
+                if (err) {
+                  err.textContent = (res && res.message) ? res.message : 'Thông tin đăng nhập chưa chính xác.';
+                  err.classList.add('active');
+                }
+              }
+            })
+            .checkCustomerPortalLogin(idVal, otpVal);
+        } else {
+          if (otpVal !== '1234' && otpVal !== '0000') {
+            if (err) {
+              err.textContent = 'Mã OTP chưa đúng. Vui lòng thử lại (OTP mẫu: 1234).';
+              err.classList.add('active');
+            }
+            return;
+          }
+          var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+          var custs = sd.Customers || [];
+          var qNorm = normalizeVnSearch(idVal);
+          var match = custs.find(function (c) {
+            return String(c.id || '').toUpperCase() === idVal.toUpperCase() || matchesCompactQuery((c.phone || '') + ' ' + (c.licensePlate || ''), qNorm);
+          }) || { id: 'KH-TEST-0001', name: 'Nguyễn Văn Hùng (VIP)', phone: '0901234567', licensePlate: '51K-888.99', carBrand: 'Mercedes', carModel: 'GLC 300', branch: 'AP - Tân Phú', tier: 'Platinum VIP', loyaltyPoints: 3200 };
+          CP_ACTIVE_CUSTOMER = {
+            ok: true,
+            customerToken: 'CUST_DEMO_' + Date.now(),
+            profile: {
+              id: match.id,
+              name: match.name || 'Khách hàng VIP',
+              phone: match.phone || '',
+              licensePlate: match.licensePlate || '51K-888.99',
+              vehicle: [match.carBrand || '', match.carModel || ''].join(' ').trim() || 'Ô tô cá nhân',
+              branch: match.branch || 'AP - Tân Phú',
+              tier: match.tier || 'Platinum VIP',
+              loyaltyPoints: match.loyaltyPoints || 2450
+            },
+            orders: (sd.Orders || []).slice(0, 3),
+            warranties: (sd.Warranty_Care || []).slice(0, 2),
+            vouchers: [
+              { code: 'AP-DETAIL-15', title: 'Giảm 15% Detailing Khoang Máy & Nội Thất', validUntil: '31/12/2026' }
+            ]
+          };
+          try { localStorage.setItem('apCustomerPortalSession', JSON.stringify(CP_ACTIVE_CUSTOMER)); } catch (e) {}
+          window.closeCustomerLoginModal();
+          window.switchCustomerPortalTab('garage');
+          showPublishToast('Chào mừng ' + CP_ACTIVE_CUSTOMER.profile.name + '!', 'success');
+        }
+      };
+
+      window.loginCustomerDemoVip = function () {
+        var inpId = document.getElementById('inpCpLoginIdentifier');
+        var inpOtp = document.getElementById('inpCpLoginOtp');
+        if (inpId) inpId.value = 'KH-TEST-0001';
+        if (inpOtp) inpOtp.value = '1234';
+        window.submitCustomerPortalLogin();
+      };
+
+      window.logoutCustomerPortal = function () {
+        CP_ACTIVE_CUSTOMER = null;
+        try { localStorage.removeItem('apCustomerPortalSession'); } catch (e) {}
+        renderCustomerGarageDashboard();
+        window.switchCustomerPortalTab('home');
+      };
+
+      window.submitCustomerPortalBooking = function () {
+        var name = (document.getElementById('cpBookName') ? document.getElementById('cpBookName').value : '').trim();
+        var phone = (document.getElementById('cpBookPhone') ? document.getElementById('cpBookPhone').value : '').trim();
+        var plate = (document.getElementById('cpBookPlate') ? document.getElementById('cpBookPlate').value : '').trim().toUpperCase();
+        var carModel = (document.getElementById('cpBookCarModel') ? document.getElementById('cpBookCarModel').value : '').trim();
+        var branch = document.getElementById('cpBookBranch') ? document.getElementById('cpBookBranch').value : 'AP - Tân Phú';
+        var service = document.getElementById('cpBookService') ? document.getElementById('cpBookService').value : 'Detailing Khoang Máy & Nội Thất';
+        var date = document.getElementById('cpBookDate') ? document.getElementById('cpBookDate').value : '';
+        var time = document.getElementById('cpBookTime') ? document.getElementById('cpBookTime').value : '09:30';
+        var notes = (document.getElementById('cpBookNotes') ? document.getElementById('cpBookNotes').value : '').trim();
+
+        var errEl = document.getElementById('cpBookingError');
+        var okEl = document.getElementById('cpBookingSuccess');
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('active'); }
+        if (okEl) { okEl.textContent = ''; okEl.classList.remove('active'); }
+
+        if (name.length < 2) {
+          if (errEl) { errEl.textContent = 'Vui lòng nhập họ và tên của Quý khách.'; errEl.classList.add('active'); }
+          return;
+        }
+        if (!isValidVnPhone(phone)) {
+          if (errEl) { errEl.textContent = 'Số điện thoại chưa đúng định dạng 10 số Việt Nam (ví dụ: 0901234567).'; errEl.classList.add('active'); }
+          return;
+        }
+        if (plate && !isValidVnLicensePlate(plate)) {
+          if (errEl) { errEl.textContent = 'Biển số xe chưa đúng định dạng (ví dụ: 51K-888.99).'; errEl.classList.add('active'); }
+          return;
+        }
+
+        var payload = {
+          customerName: name,
+          phone: phone,
+          licensePlate: plate,
+          carModel: carModel,
+          branch: branch,
+          service: service,
+          appointmentDate: date,
+          appointmentTime: time,
+          notes: notes
+        };
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                if (okEl) { okEl.textContent = res.message; okEl.classList.add('active'); }
+                showPublishToast(res.message, 'success');
+              } else {
+                if (errEl) { errEl.textContent = (res && res.message) ? res.message : 'Chưa gửi được lịch hẹn lúc này.'; errEl.classList.add('active'); }
+              }
+            })
+            .submitPublicCustomerBooking(payload);
+        } else {
+          var code = 'APPT-WEB-' + String(Date.now()).slice(-6);
+          if (AppStore && AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) {
+            var sd = AppStore.state.systemBundle.seedData;
+            if (Array.isArray(sd.Appointments)) {
+              sd.Appointments.unshift({ id: code, customerName: name, phone: phone, licensePlate: plate || 'Chưa cập nhật', branch: branch, service: service, date: date || 'Hôm nay', time: time, status: 'Chờ xác nhận' });
+            }
+            if (Array.isArray(sd.Leads)) {
+              sd.Leads.unshift({ id: 'LEAD-WEB-' + String(Date.now()).slice(-5), name: name, phone: phone, source: 'Cổng Khách Hàng', interest: service, branch: branch, status: 'Mới đặt lịch', assignedCvdv: 'Chờ phân công' });
+            }
+          }
+          window.recordClientSilentObservation('Cổng Khách Hàng', 'DEPT_SALE', 'CUSTOMER_BOOKING_CREATED', 'Khách đặt lịch online: ' + name + ' - ' + service + ' (' + branch + ')');
+          if (okEl) { okEl.textContent = 'Đặt lịch thành công! Mã lịch hẹn của Quý khách là ' + code + '.'; okEl.classList.add('active'); }
+          showPublishToast('Đặt lịch hẹn thành công: ' + code, 'success');
+        }
+      };
+
+      window.runCustomerWarrantyLookup = function () {
+        var inp = document.getElementById('inpCpWarrantyQuery');
+        var q = (inp ? inp.value : '').trim();
+        var errEl = document.getElementById('cpWarrantyFeedback');
+        var resEl = document.getElementById('cpWarrantyResults');
+        if (errEl) { errEl.textContent = ''; errEl.classList.remove('active'); }
+        if (resEl) resEl.innerHTML = '';
+
+        if (!q || q.length < 7) {
+          if (errEl) { errEl.textContent = 'Vui lòng nhập đầy đủ biển số xe hoặc số điện thoại 10 số để tra cứu.'; errEl.classList.add('active'); }
+          return;
+        }
+        function renderMatches(matches) {
+          if (!resEl) return;
+          if (!matches || !matches.length) {
+            if (errEl) { errEl.textContent = 'Không tìm thấy hồ sơ xe khớp với thông tin đã nhập.'; errEl.classList.add('active'); }
+            return;
+          }
+          resEl.innerHTML = matches.map(function (m) {
+            return '<div class="ap-cp-service-card" style="margin-bottom:10px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<strong style="font-size:15px;color:var(--ap-text-heading);">' + escapeHtml(m.licensePlate) + ' &bull; ' + escapeHtml(m.vehicle) + '</strong>' +
+                '<span class="ap-status-chip done">' + escapeHtml(m.warrantyStatus || 'Đang bảo hành') + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--ap-text-primary);">Chủ xe: <strong>' + escapeHtml(m.maskedOwner) + '</strong> &bull; Chi nhánh: ' + escapeHtml(m.branch) + '</div>' +
+              '<div style="font-size:12px;color:var(--ap-text-muted);">Tiến độ xưởng: ' + escapeHtml(m.roStatus) + ' &bull; Hạn bảo hành điện tử: ' + escapeHtml(m.warrantyExpiry) + '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) renderMatches(res.matches || []);
+              else if (errEl) { errEl.textContent = (res && res.message) || 'Không tìm thấy hồ sơ xe.'; errEl.classList.add('active'); }
+            })
+            .lookupPublicWarranty(q);
+        } else {
+          if (typeof ensureSeedCustomersReady === 'function') ensureSeedCustomersReady();
+          var sd = (AppStore.state && AppStore.state.systemBundle && AppStore.state.systemBundle.seedData) || {};
+          var custs = sd.Customers || [];
+          var orders = sd.Orders || [];
+          var qNorm = normalizeVnSearch(q);
+          var hits = [];
+          for (var i = 0; i < custs.length; i++) {
+            var c = custs[i];
+            if (matchesCompactQuery((c.licensePlate || '') + ' ' + (c.phone || ''), qNorm)) {
+              var nm = String(c.name || 'Khách hàng').trim().split(/\s+/);
+              var masked = nm.length > 1 ? (nm.slice(0, -1).join(' ') + ' ' + nm[nm.length - 1].charAt(0) + '***') : (nm[0].charAt(0) + '***');
+              hits.push({
+                maskedOwner: masked,
+                licensePlate: c.licensePlate || q.toUpperCase(),
+                vehicle: [c.carBrand || '', c.carModel || ''].join(' ').trim() || 'Xe ô tô',
+                branch: c.branch || 'AP - Tân Phú',
+                roStatus: 'Hoàn tất nghiệm thu',
+                warrantyStatus: 'Còn hiệu lực',
+                warrantyExpiry: '12/2027'
+              });
+              if (hits.length >= 5) break;
+            }
+          }
+          if (hits.length === 0) {
+            for (var k = 0; k < orders.length; k++) {
+              var o = orders[k];
+              if (matchesCompactQuery((o.licensePlate || '') + ' ' + (o.phone || ''), qNorm)) {
+                var oNm = String(o.customerName || 'Khách hàng').trim().split(/\s+/);
+                var oMasked = oNm.length > 1 ? (oNm.slice(0, -1).join(' ') + ' ' + oNm[oNm.length - 1].charAt(0) + '***') : (oNm[0].charAt(0) + '***');
+                hits.push({
+                  maskedOwner: oMasked,
+                  licensePlate: o.licensePlate || q.toUpperCase(),
+                  vehicle: o.carModel || 'Xe ô tô',
+                  branch: o.branch || 'AP - Tân Phú',
+                  roStatus: o.status || 'Đang thi công',
+                  warrantyStatus: 'Đang theo dõi xưởng',
+                  warrantyExpiry: '12/2027'
+                });
+                if (hits.length >= 5) break;
+              }
+            }
+          }
+          if (hits.length === 0 && Array.isArray(sd.workshopBays)) {
+            for (var b = 0; b < sd.workshopBays.length; b++) {
+              var bay = sd.workshopBays[b];
+              if (matchesCompactQuery(bay.plate || '', qNorm)) {
+                hits.push({
+                  maskedOwner: 'Khách ***',
+                  licensePlate: bay.plate || q.toUpperCase(),
+                  vehicle: bay.car || 'Xe ô tô',
+                  branch: bay.name || 'AP - Tân Phú',
+                  roStatus: bay.status || 'Đang thi công tại khoang',
+                  warrantyStatus: 'Đang theo dõi xưởng',
+                  warrantyExpiry: '12/2027'
+                });
+                if (hits.length >= 5) break;
+              }
+            }
+          }
+          renderMatches(hits);
+        }
+      };
+
+      window.initCustomerPortalView = function () {
+        if (typeof ensureSeedCustomersReady === 'function') ensureSeedCustomersReady();
+        if (!CP_ACTIVE_CUSTOMER) {
+          try {
+            var savedCp = localStorage.getItem('apCustomerPortalSession');
+            if (savedCp) CP_ACTIVE_CUSTOMER = JSON.parse(savedCp);
+          } catch (e) {}
+        }
+        renderCustomerPortalCatalog(CP_PUBLIC_CATALOG);
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                CP_PUBLIC_CATALOG = res;
+                renderCustomerPortalCatalog(res);
+              }
+            })
+            .getPublicCustomerPortalCatalog();
+        }
+        renderCustomerGarageDashboard();
+      };
+
       if (typeof applyAllLogoSlotsToDOM === "function") applyAllLogoSlotsToDOM(AppStore.state.systemBundle.logoSlots);
 
-      // KHÔI PHỤC TỰ ĐỘNG PHIÊN ĐĂNG NHẬP (CHỐNG MẤT SESSION KHI RELOAD F5 - ZERO-LOGOUT ARCHITECTURE)
+      // KHÔI PHỤC TỰ ĐỘNG PHIÊN ĐĂNG NHẬP & ĐỊNH TUYẾN CỔNG KHÁCH HÀNG / NHÂN VIÊN
       function restoreUserSession() {
+        var isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+        var demoQuick = document.getElementById('demoQuickLoginWrap');
+        if (demoQuick) demoQuick.style.display = isGasEnv ? 'none' : 'block';
+
+        var portalParam = '';
+        try {
+          var usp = new URLSearchParams(window.location.search || '');
+          portalParam = String(usp.get('portal') || '').toLowerCase();
+        } catch (e) {}
+        var bodyPortal = String((document.body && document.body.getAttribute('data-portal')) || '').toLowerCase();
+        if (window.__AP_PORTAL_MODE === 'customer' || portalParam === 'customer' || String(window.location.hash || '').toLowerCase() === '#customer' || bodyPortal === 'customer') {
+          switchSpaView('customer');
+          return;
+        }
+
         var sessionData = null;
         try {
           var s = sessionStorage.getItem('apUserSession');
@@ -13730,7 +15412,6 @@
           }
         }
 
-        var isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
         if (sessionData && sessionData.username && (!isGasEnv || sessionData.sessionToken)) {
           switchSpaView('home', sessionData);
           return;
@@ -13739,9 +15420,194 @@
         switchSpaView('login');
       }
 
-      restoreUserSession();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', restoreUserSession);
+      } else {
+        restoreUserSession();
+      }
     })();
   </script>
+  </div>
+
+  <!-- =========================================================================
+       VIEW 3: CỔNG KHÁCH HÀNG ĐỘC LẬP (GIẢ LẬP APCARCARE.VN / GUEST + VIP)
+       ========================================================================= -->
+  <div class="spa-view spa-view-customer" id="viewCustomerPortal" data-ap-theme="dark">
+    <header class="ap-cp-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#0066FF,#003E9C);display:flex;align-items:center;justify-content:center;color:#FFF;font-family:var(--font-display);font-weight:700;font-size:17px;">AP</div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:0.05em;color:var(--ap-text-heading);">AP CAR CARE</div>
+          <div style="font-size:11px;color:var(--ap-text-muted);">Chăm sóc xe &amp; Âm thanh Hi-End</div>
+        </div>
+      </div>
+
+      <nav class="ap-cp-nav" aria-label="Điều hướng Khách hàng">
+        <button type="button" class="ap-cp-tab-btn active" data-cp-tab="home" onclick="window.switchCustomerPortalTab('home')">Trang chủ &amp; Dịch vụ</button>
+        <button type="button" class="ap-cp-tab-btn" data-cp-tab="booking" onclick="window.switchCustomerPortalTab('booking')">Đặt lịch hẹn</button>
+        <button type="button" class="ap-cp-tab-btn" data-cp-tab="warranty" onclick="window.switchCustomerPortalTab('warranty')">Tra cứu xe &amp; Bảo hành</button>
+        <button type="button" class="ap-cp-tab-btn" data-cp-tab="garage" onclick="window.switchCustomerPortalTab('garage')">Garage của tôi</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="ap-theme-Quick-btn" id="btnCpThemeToggle" onclick="window.toggleCustomerPortalTheme()">
+          <span id="labelCpTheme">Nền sáng</span>
+        </button>
+        <button type="button" class="btn-primary-glow" id="btnCpOpenLogin" onclick="window.openCustomerLoginModal()">Đăng nhập Khách hàng</button>
+        <button type="button" class="btn-dark-glass" id="btnCpLogout" style="display:none;" onclick="window.logoutCustomerPortal()">Đăng xuất</button>
+        <button type="button" class="ap-page-btn" onclick="window.switchSpaView('login')">Cổng Nhân Viên</button>
+      </div>
+    </header>
+
+    <main class="ap-cp-container">
+      <!-- TAB 1: TRANG CHỦ & DỊCH VỤ (GUEST) -->
+      <section class="ap-cp-pane active" id="cpTab_home">
+        <div class="ap-dept-hero" style="margin-bottom:18px;">
+          <div>
+            <div class="home-tag-pill">
+              <span class="home-tag-dot"></span>
+              <span>TRẢI NGHIỆM CHĂM SÓC XE CHUẨN SHOWROOM</span>
+            </div>
+            <h1 class="home-title">BẢO DƯỠNG, CERAMIC, PPF &amp; ÂM THANH FOCAL</h1>
+          </div>
+          <div class="ap-hero-actions">
+            <button type="button" class="btn-primary-glow" onclick="window.switchCustomerPortalTab('booking')">Đặt lịch ngay</button>
+            <button type="button" class="btn-dark-glass" onclick="window.switchCustomerPortalTab('warranty')">Tra cứu bảo hành</button>
+          </div>
+        </div>
+
+        <div class="ap-cp-branch-strip" id="cpBranchLiveStrip"></div>
+        <div class="ap-cp-cards-grid" id="cpServiceCatalogGrid"></div>
+      </section>
+
+      <!-- TAB 2: ĐẶT LỊCH HẸN TRỰC TUYẾN -->
+      <section class="ap-cp-pane" id="cpTab_booking">
+        <div class="home-panel">
+          <div class="panel-section-title" style="margin-bottom:14px;">
+            <span class="panel-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span>ĐẶT LỊCH CHĂM SÓC &amp; NÂNG CẤP XE</span>
+            </span>
+            <span class="char-badge">Xác nhận lịch ngay lập tức</span>
+          </div>
+          <div class="ap-modal-grid2" style="gap:12px;">
+            <div>
+              <label class="ap-field-label" for="cpBookName">Họ và tên Quý khách *</label>
+              <input type="text" id="cpBookName" class="ap-slot-input" placeholder="Ví dụ: Nguyễn Minh Tuấn" />
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookPhone">Số điện thoại (10 số) *</label>
+              <input type="text" id="cpBookPhone" class="ap-slot-input" placeholder="Ví dụ: 0901234567" />
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookPlate">Biển số xe</label>
+              <input type="text" id="cpBookPlate" class="ap-slot-input" placeholder="Ví dụ: 51K-888.99" />
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookCarModel">Dòng xe</label>
+              <input type="text" id="cpBookCarModel" class="ap-slot-input" placeholder="Ví dụ: Mercedes GLC 300" />
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookBranch">Chi nhánh tiếp nhận *</label>
+              <select id="cpBookBranch" class="ap-slot-input">
+                <option value="AP - Tân Phú">AP - Tân Phú (391 Tân Sơn Nhì)</option>
+                <option value="AP - Quận 7">AP - Quận 7 (Phú Mỹ Hưng)</option>
+                <option value="AP - Thủ Đức">AP - Thủ Đức (Võ Văn Ngân)</option>
+                <option value="AP - Quận 9">AP - Quận 9 (Đỗ Xuân Hợp)</option>
+              </select>
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookService">Gói dịch vụ quan tâm *</label>
+              <select id="cpBookService" class="ap-slot-input">
+                <option value="Detailing Khoang Máy & Nội Thất">Detailing Khoang Máy &amp; Nội Thất</option>
+                <option value="Phủ Ceramic 9H Pro">Phủ Ceramic 9H Pro</option>
+                <option value="Dán Phim Bảo Vệ Sơn PPF TPU">Dán Phim Bảo Vệ Sơn PPF TPU</option>
+                <option value="Nâng Cấp Âm Thanh Focal Pháp">Nâng Cấp Âm Thanh Focal Pháp</option>
+                <option value="Phim Cách Nhiệt Cao Cấp">Phim Cách Nhiệt Cao Cấp</option>
+                <option value="Phủ Gầm Chống Rỉ & Cách Âm">Phủ Gầm Chống Rỉ &amp; Cách Âm</option>
+              </select>
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookDate">Ngày hẹn dự kiến</label>
+              <input type="date" id="cpBookDate" class="ap-slot-input" />
+            </div>
+            <div>
+              <label class="ap-field-label" for="cpBookTime">Khung giờ</label>
+              <select id="cpBookTime" class="ap-slot-input">
+                <option value="08:30">08:30 Sáng</option>
+                <option value="10:00">10:00 Sáng</option>
+                <option value="14:00">14:00 Chiều</option>
+                <option value="16:00">16:00 Chiều</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="ap-field-label" for="cpBookNotes">Ghi chú thêm cho Cố vấn Dịch vụ</label>
+            <input type="text" id="cpBookNotes" class="ap-slot-input" placeholder="Ví dụ: Kiểm tra thêm trầy xước cản trước..." />
+          </div>
+          <div id="cpBookingError" class="ap-inline-error" style="margin-top:10px;"></div>
+          <div id="cpBookingSuccess" class="ap-inline-success" style="margin-top:10px;"></div>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary-glow" id="btnCpSubmitBooking" onclick="window.submitCustomerPortalBooking()">Xác nhận đặt lịch hẹn</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRA CỨU TIẾN ĐỘ XE & BẢO HÀNH ĐIỆN TỬ -->
+      <section class="ap-cp-pane" id="cpTab_warranty">
+        <div class="home-panel">
+          <div class="panel-section-title" style="margin-bottom:12px;">
+            <span class="panel-label">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <span>TRA CỨU TIẾN ĐỘ XƯỞNG &amp; BẢO HÀNH ĐIỆN TỬ</span>
+            </span>
+            <span class="char-badge">Bảo vệ thông tin riêng tư</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <input type="text" id="inpCpWarrantyQuery" class="ap-slot-input" style="flex:1;min-width:220px;" placeholder="Nhập biển số xe hoặc số điện thoại 10 số..." onkeydown="if(event.key==='Enter')window.runCustomerWarrantyLookup()" />
+            <button type="button" class="btn-primary-glow" id="btnCpLookupWarranty" onclick="window.runCustomerWarrantyLookup()">Tra cứu ngay</button>
+          </div>
+          <div id="cpWarrantyFeedback" class="ap-inline-error" style="margin-bottom:10px;"></div>
+          <div id="cpWarrantyResults"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GARAGE 360° CỦA KHÁCH HÀNG ĐÃ ĐĂNG NHẬP -->
+      <section class="ap-cp-pane" id="cpTab_garage">
+        <div id="cpGarageGuestPrompt" class="home-panel" style="text-align:center;padding:34px 18px;">
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--ap-text-heading);margin-bottom:8px;">GARAGE 360° &amp; THẺ THÀNH VIÊN ĐIỆN TỬ</div>
+          <div style="font-size:13px;color:var(--ap-text-muted);max-width:480px;margin:0 auto 18px;line-height:1.6;">Đăng nhập bằng số điện thoại hoặc biển số xe để theo dõi tiến độ làm xe trực tiếp, lịch sử chăm sóc, thẻ bảo hành và ưu đãi dành riêng cho Quý khách.</div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn-primary-glow" onclick="window.openCustomerLoginModal()">Đăng nhập Garage của tôi</button>
+            <button type="button" class="btn-dark-glass" id="btnCpDemoVip" onclick="window.loginCustomerDemoVip()">Dùng thử Khách VIP Demo</button>
+          </div>
+        </div>
+        <div id="cpGarageDashboard" style="display:none;"></div>
+      </section>
+    </main>
+
+    <!-- MODAL ĐĂNG NHẬP KHÁCH HÀNG -->
+    <div class="modal-overlay" id="cpLoginModal" role="dialog" aria-modal="true" aria-hidden="true" style="z-index:10020;display:none;align-items:center;justify-content:center;">
+      <div class="modal-card" style="max-width:400px;width:92vw;padding:22px;border-radius:16px;background:var(--ap-card-bg);border:1px solid var(--ap-card-border);text-align:left;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <strong style="font-family:var(--font-display);font-size:18px;color:var(--ap-text-heading);">ĐĂNG NHẬP KHÁCH HÀNG</strong>
+          <button type="button" class="btn-dark-glass" onclick="window.closeCustomerLoginModal()" style="width:30px;height:30px;padding:0;justify-content:center;">×</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="ap-field-label" for="inpCpLoginIdentifier">SĐT, Biển số xe hoặc Mã khách hàng</label>
+          <input type="text" id="inpCpLoginIdentifier" class="ap-slot-input" placeholder="Ví dụ: KH-TEST-0001 hoặc SĐT 10 số" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="ap-field-label" for="inpCpLoginOtp">Mã xác thực OTP</label>
+          <input type="password" id="inpCpLoginOtp" class="ap-slot-input" placeholder="Nhập mã xác thực (Mẫu: 1234)" />
+        </div>
+        <div id="cpLoginModalError" class="ap-inline-error" style="margin-bottom:10px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary-glow" id="btnCpLoginSubmit" onclick="window.submitCustomerPortalLogin()" style="flex:1;justify-content:center;">Vào Garage 360°</button>
+          <button type="button" class="btn-dark-glass" onclick="window.loginCustomerDemoVip()" style="flex:1;justify-content:center;">Khách VIP Demo</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- THEATER FULLSCREEN 9:16 MEDIA PLAYER MODAL (YÊU CẦU 8) -->
