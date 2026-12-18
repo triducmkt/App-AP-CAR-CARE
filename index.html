@@ -4946,8 +4946,8 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
           </span>
           <span class="ap-dept-text-wrap">
-            <span class="ap-dept-name">Cài Đặt Hệ Thống</span>
-            <span class="ap-dept-sub">Phân quyền &amp; Giao diện</span>
+            <span class="ap-dept-name">Kỹ Thuật &amp; Cấu Hình</span>
+            <span class="ap-dept-sub">Đa ngành, Máy trạm &amp; Cron</span>
           </span>
         </button>
 
@@ -5023,6 +5023,11 @@
           </div>
 
           <div id="optiSyncStatusBadge" style="display:none !important;"><span id="optiSyncStatusText" style="display:none !important;"></span></div>
+
+          <button type="button" class="btn-dark-glass" id="btnRestoreMascotTopbar" style="display:none;" onclick="window.toggleStaffMascotVisibility(true)" title="Hiện lại Trợ Lý Mascot">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="1"></circle><circle cx="15" cy="10" r="1"></circle><path d="M9 15c1 1 2 1.5 3 1.5s2-.5 3-1.5"></path></svg>
+            <span class="ap-hide-sm">Hiện Mascot</span>
+          </button>
 
           <button type="button" class="btn-dark-glass" id="btnTopbarOpenSettings" title="Mở Cài đặt Admin">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -5231,6 +5236,42 @@
                 <div id="ceoAutomationCronList"></div>
               </div>
             </div>
+          </div>
+
+          <!-- PHA 3: BỘ MÔ PHỎNG ĐẦU TƯ VỐN BGĐ + CHAT LLM -->
+          <div class="ap-collapsible-card" id="apCeoCapitalSimCard" data-easy-collapse="true" style="margin-bottom:16px;">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apCeoCapitalSimCard')">
+              <div class="ap-collapsible-head-left">
+                <span class="ap-collapsible-title">MÔ PHỎNG ĐẦU TƯ VỐN BGĐ (MỞ CHI NHÁNH &bull; PHÒNG &bull; NHẬP HÀNG/THIẾT BỊ)</span>
+                <span class="ap-collapsible-summary" id="ceoCapSimSummary">Chuẩn thác hạn mức 93/7 &bull; Điểm hòa vốn &amp; Chat LLM</span>
+              </div>
+              <span class="ap-collapsible-chevron">v</span>
+            </button>
+            <div class="ap-collapsible-body" id="apCeoCapitalSimMount"></div>
+          </div>
+
+          <!-- PHA 3: MA TRẬN KPI WATERFALL 4 TẦNG & TƯƠNG TRỢ LIÊN PHÒNG BAN -->
+          <div class="ap-collapsible-card" id="apWaterfallKpiCard" data-easy-collapse="true" style="margin-bottom:16px;">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apWaterfallKpiCard')">
+              <div class="ap-collapsible-head-left">
+                <span class="ap-collapsible-title">MA TRẬN KPI WATERFALL 4 TẦNG (CÔNG THỨC &bull; BẬT/TẮT PHÒNG &amp; USER)</span>
+                <span class="ap-collapsible-summary" id="ceoWaterfallKpiSummary">12 tỷ/năm (93/7) &bull; MKT 5 mảng &bull; Tự bỏ qua phòng Bypass</span>
+              </div>
+              <span class="ap-collapsible-chevron">v</span>
+            </button>
+            <div class="ap-collapsible-body" id="apWaterfallKpiMount"></div>
+          </div>
+
+          <!-- PHA 4: THƯ KÝ BGĐ — TỔNG HỢP HỘP THƯ GÓP Ý & BACKLOG TUẦN (SOP-DH-002) -->
+          <div class="ap-collapsible-card" id="apCeoFeedbackDigestCard" data-easy-collapse="true" style="margin-bottom:16px;">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apCeoFeedbackDigestCard')">
+              <div class="ap-collapsible-head-left">
+                <span class="ap-collapsible-title">THƯ KÝ BGĐ: TỔNG HỢP HỘP THƯ GÓP Ý &amp; BACKLOG TUẦN (SOP-DH-002)</span>
+                <span class="ap-collapsible-summary" id="ceoFeedbackDigestSummary">LLM gom cụm &bull; Khử trùng L1-17 &bull; Chia đúng phòng phụ trách</span>
+              </div>
+              <span class="ap-collapsible-chevron">v</span>
+            </button>
+            <div class="ap-collapsible-body" id="apCeoFeedbackDigestMount"></div>
           </div>
 
           <div class="home-panel">
@@ -6164,6 +6205,17 @@
               <div class="ap-table-wrap" id="tableContainerMktLoyalty"></div>
             </div>
           </div>
+          <!-- PHA 3: CHIẾN DỊCH REMARKETING SMS & ZNS AUTOMATION (ZERO BLIND SENDING + LLM TỰ HỌC) -->
+          <div class="ap-collapsible-card" id="apMktRemarketingHubCard" data-easy-collapse="true" style="margin-top:16px;">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apMktRemarketingHubCard')">
+              <div class="ap-collapsible-head-left">
+                <span class="ap-collapsible-title">REMARKETING AUTOMATION SMS &amp; ZNS (DỰ TOÁN TIỀN &bull; ROI ĐẦU–CUỐI &bull; LLM TỰ HỌC)</span>
+                <span class="ap-collapsible-summary" id="mktRemktSummaryBadge">Chống gửi mù &bull; UID 290đ / SĐT 350đ / SMS 680đ</span>
+              </div>
+              <span class="ap-collapsible-chevron">v</span>
+            </button>
+            <div class="ap-collapsible-body" id="apMktRemarketingHubMount"></div>
+          </div>
           <div class="ap-dept-ops-review-mount" data-dept-review="DEPT_MKT"></div>
         </section>
 
@@ -6564,6 +6616,17 @@
               <div class="ap-table-wrap" id="tableContainerHrCandidates"></div>
             </div>
           </div>
+          <!-- PHA 4: 7 TRỤ CỘT PHẦN HỒN ERP & ĐO LƯỜNG HẠNH PHÚC / QOL INDEX -->
+          <div class="ap-collapsible-card" id="apHrQolDashboardCard" data-easy-collapse="true" style="margin-top:16px;">
+            <button type="button" class="ap-collapsible-head" onclick="window.toggleCollapsibleCard('apHrQolDashboardCard')">
+              <div class="ap-collapsible-head-left">
+                <span class="ap-collapsible-title">PHẦN HỒN DOANH NGHIỆP: NHỊP CA LÀM VIỆC, KUDOS &amp; CHỈ SỐ HẠNH PHÚC QOL</span>
+                <span class="ap-collapsible-summary" id="hrQolSummaryBadge">Chào/Đóng ca 15s &bull; Chống quá tải &bull; Khảo sát ẩn danh nhóm &ge; 3</span>
+              </div>
+              <span class="ap-collapsible-chevron">v</span>
+            </button>
+            <div class="ap-collapsible-body" id="apHrQolDashboardMount"></div>
+          </div>
           <div class="ap-dept-ops-review-mount" data-dept-review="DEPT_HR"></div>
         </section>
 
@@ -6893,9 +6956,9 @@
             <div>
               <div class="home-tag-pill">
                 <span class="home-tag-dot"></span>
-                QUẢN TRỊ VIÊN CẤP CAO (ADMIN ONLY) • PHÂN QUYỀN PHÒNG BAN &amp; THƯƠNG HIỆU
+                PHÒNG KỸ THUẬT HỆ THỐNG &amp; CẤU HÌNH (ADMIN / IT) &bull; CONFIGURABLE CORE ĐA NGÀNH
               </div>
-              <h1 class="home-title">CÀI ĐẶT HỆ THỐNG: PHÂN QUYỀN, KHÓA API &amp; KẾT NỐI</h1>
+              <h1 class="home-title">PHÒNG KỸ THUẬT HỆ THỐNG: ĐA NGÀNH, MÁY TRẠM &amp; KẾT NỐI</h1>
             </div>
             <button type="button" class="btn-dark-glass" id="btnSaveDeptAccessMatrix">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
@@ -6925,6 +6988,10 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
               <span>5. Trợ Lý AI &amp; Định Mức</span>
             </button>
+            <button type="button" class="ap-settings-subtab-btn" id="btnSubtab_InfraAuto" onclick="window.switchSettingsSubtab('InfraAuto')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line></svg>
+              <span>6. Máy Trạm &amp; Automation 6 Chu Kỳ</span>
+            </button>
           </div>
 
           <!-- BẢNG 0: ĐƯỜNG LINK BẢNG DỮ LIỆU QUẢN TRỊ -->
@@ -6951,6 +7018,21 @@
                 <span class="char-badge">Tắt Toggle sẽ ẩn ngay nút Shortcut ở Sidebar Trang Home</span>
               </div>
               <div id="settingsDeptAccessContainer"></div>
+            </div>
+
+            <!-- LÕI ĐA NGÀNH CONFIGURABLE CORE & ORCHESTRATOR 3 TRẠNG THÁI (PHA 2) -->
+            <div class="home-panel" style="margin-top:16px;" id="settingsConfigurableCorePanel">
+              <div class="panel-section-title">
+                <span class="panel-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                  <span>CẤU HÌNH LÕI ĐA NGÀNH (APP SME OS) &amp; ĐỘNG CƠ 3 TRẠNG THÁI (BẬT / BỎ QUA / API NGOÀI)</span>
+                </span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-dark-glass" onclick="window.exportModuleHandoffUi('CORE_SYSTEM')">Xuất Handoff Lõi</button>
+                  <button type="button" class="btn-primary-glow" id="btnSaveConfigurableCore" onclick="window.saveConfigurableCoreUi()">Lưu Cấu Hình Đa Ngành</button>
+                </div>
+              </div>
+              <div id="settingsConfigurableCoreMount"></div>
             </div>
           </div>
 
@@ -7108,6 +7190,19 @@
                 </div>
               </div>
               <div id="javisLiveResultBox" style="display:none;margin-top:10px;padding:11px 14px;border-radius:10px;background:var(--ap-card-alt-bg);border:1px solid var(--ap-accent);font-size:12.5px;color:var(--ap-text-heading);"></div>
+
+              <!-- PHA 5: MA TRẬN KẾT NỐI API/MCP 3 ĐỈNH 5 CẤP (APP SME OS <-> JAVIS OS <-> TDCM) -->
+              <div class="ap-ops-box" style="margin-top:16px;" id="settingsMcp3WayPanel">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                  <strong style="font-size:13px;color:var(--ap-text-heading);">4. Kết Nối API/MCP 3 Đỉnh 5 Cấp (App SME OS &harr; Javis OS &harr; App TDCM)</strong>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn-dark-glass" onclick="window.testMcp3WayBridgeUi()">Test Kết Nối 3 Đỉnh</button>
+                    <button type="button" class="btn-primary-glow" onclick="window.saveMcp3WayMatrixUi()">Lưu Ma Trận 5 Cấp</button>
+                  </div>
+                </div>
+                <div id="settingsMcp3WayMatrixMount"></div>
+              </div>
+
               <div style="margin-top:16px;">
                 <div style="font-size:12px;font-weight:700;color:var(--ap-text-heading);margin-bottom:10px;text-transform:uppercase;">Kênh Kết Nối Mở Rộng (Chờ Quản Trị Viên Cấp Khóa API / OAuth)</div>
                 <div class="ap-conn-status-grid" id="settingsExternalConnectorsGrid"></div>
@@ -7177,6 +7272,43 @@
               <div class="ap-table-wrap" id="settingsChatbotQuotaMatrixWrap"></div>
               <div id="settingsChatbotSaveFeedback" class="ap-inline-success" style="margin-top:8px;"></div>
             </div>
+
+            <div class="home-panel" id="apCskhLaneEOpsCard" style="margin-top:16px;">
+              <div class="panel-section-title" style="margin-bottom:10px;">
+                <span class="panel-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 6v4l3 2"></path></svg>
+                  <span>VẬN HÀNH TRỢ LÝ CSKH ĐA KÊNH (NHỊP TRỰC 8 GIÂY &bull; TỰ HỌC &amp; ĐỀ XUẤT KỸ THUẬT)</span>
+                </span>
+                <button type="button" class="btn-dark-glass" onclick="window.triggerSelfAuditUi()">Kiểm Điểm &amp; Đề Xuất Kỹ Thuật</button>
+              </div>
+              <div style="font-size:12px;color:var(--ap-text-muted);margin-bottom:10px;">Theo dõi nhịp trực 8 giây trên Facebook, Zalo OA, Website &amp; App Khách; dự phòng 4 tầng xử lý và chuyển người thật dưới 60 giây khi gặp khiếu nại.</div>
+              <div id="cskhLaneEOpsMount"></div>
+            </div>
+          </div>
+
+          <!-- SUBPANE 6: CHUYỂN ĐỔI MÁY TRẠM (VPS / LAPTOP / PHONE) & MA TRẬN 32+ AUTOMATION 6 CHU KỲ -->
+          <div class="ap-settings-subpane" id="settingsSubpane_InfraAuto">
+            <div class="home-panel" style="margin-bottom:16px;">
+              <div class="panel-section-title">
+                <span class="panel-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                  <span>CHUYỂN ĐỔI MÁY TRẠM THỰC THI (VPS &harr; LAPTOP ROG &harr; PHONE)</span>
+                </span>
+                <button type="button" class="btn-primary-glow" onclick="window.saveComputeNodeConfigUi()">Lưu Cấu Hình Máy Trạm</button>
+              </div>
+              <div id="settingsComputeNodeMount"></div>
+            </div>
+
+            <div class="home-panel">
+              <div class="panel-section-title">
+                <span class="panel-label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <span>MA TRẬN TOÀN BỘ LUỒNG AUTOMATION ĐỊNH KỲ (6 CHU KỲ: GIỜ &bull; BUỔI &bull; NGÀY &bull; TUẦN &bull; THÁNG &bull; QUÝ/NĂM)</span>
+                </span>
+                <span class="char-badge" id="infraCronCountBadge">32 luồng theo SOP</span>
+              </div>
+              <div id="settingsAutomationMatrixMount"></div>
+            </div>
           </div>
         </section>
 
@@ -7206,30 +7338,52 @@
     <!-- TOAST PHẢN HỒI TOÀN CỤC (HIỂN THỊ MỌI PHÒNG BAN) -->
     <div class="publish-toast-msg" id="publishToast" role="status" aria-live="polite"></div>
 
-    <!-- CHATBOT AI NỘI BỘ DÀNH RIÊNG CHO NHÂN VIÊN (#viewHome — DÙNG NGỮ CẢNH CHUNG + NỘI BỘ) -->
+    <!-- CHATBOT MASCOT CÔNG TY HỢP NHẤT (JAVIS OS <-> LLM NGỮ CẢNH + EQ 360° + HỘP THƯ GÓP Ý SOP-DH-002) -->
     <div class="ap-chat-widget-wrap" id="apStaffChatWidget">
       <div class="ap-chat-drawer" id="apStaffChatDrawer">
         <div class="ap-chat-drawer-head">
           <div>
-            <div style="font-size:13px;font-weight:700;color:var(--ap-text-heading);">Trợ Lý AI Nội Bộ</div>
+            <div style="font-size:13px;font-weight:700;color:var(--ap-text-heading);display:flex;align-items:center;gap:6px;">
+              <span>Mascot Trợ Lý</span>
+              <span class="ap-status-chip done" id="staffMascotRouteBadge" style="font-size:10px;padding:1px 6px;">LLM Công Ty &bull; EQ</span>
+            </div>
             <div style="font-size:10.5px;color:var(--ap-text-muted);" id="staffChatQuotaBadge">Ngữ cảnh chung + nội bộ &bull; Bậc 5-6</div>
           </div>
-          <button type="button" class="ap-page-btn" onclick="window.toggleStaffChatbotDrawer(false)">Đóng</button>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="ap-page-btn" id="btnHideStaffMascot" onclick="window.toggleStaffMascotVisibility(false)">Ẩn</button>
+            <button type="button" class="ap-page-btn" onclick="window.toggleStaffChatbotDrawer(false)">Đóng</button>
+          </div>
         </div>
-        <div style="padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Review KPI Input/Output phòng đang mở')">Review KPI phòng</button>
-          <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Đề xuất cải tiến hiệu suất hôm nay')">Đề xuất cải tiến</button>
-          <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Tóm tắt quy định SOP nội bộ')">SOP nội bộ</button>
+        <div style="padding:6px 12px 0;display:flex;gap:6px;border-bottom:1px solid var(--ap-border-subtle);padding-bottom:6px;">
+          <button type="button" class="ap-page-btn" id="btnMascotTabChat" onclick="window.switchStaffMascotTab('chat')" style="font-weight:700;">Trò chuyện EQ</button>
+          <button type="button" class="ap-page-btn" id="btnMascotTabFeedback" onclick="window.switchStaffMascotTab('feedback')">Hộp thư Góp ý &amp; Backlog</button>
         </div>
-        <div class="ap-chat-drawer-body" id="apStaffChatMessages"></div>
-        <div style="padding:10px;border-top:1px solid var(--ap-border-subtle);display:flex;gap:6px;">
-          <input type="text" id="inpStaffChatbotPrompt" class="ap-slot-input" style="flex:1;" placeholder="Hỏi số liệu, KPI, SOP nội bộ..." onkeydown="if(event.key==='Enter')window.sendStaffChatbotMsg()" />
-          <button type="button" class="btn-primary-glow" id="btnSendStaffChat" onclick="window.sendStaffChatbotMsg()">Gửi</button>
+        <div id="staffMascotChatPane">
+          <div style="padding:8px 12px 0;display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Review KPI Input/Output phòng đang mở')">Review KPI phòng</button>
+            <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Đề xuất cải tiến hiệu suất hôm nay')">Đề xuất cải tiến</button>
+            <button type="button" class="ap-page-btn" onclick="window.askStaffChatbotQuick('Tóm tắt quy định SOP nội bộ')">SOP nội bộ</button>
+          </div>
+          <div class="ap-chat-drawer-body" id="apStaffChatMessages"></div>
+          <div style="padding:10px;border-top:1px solid var(--ap-border-subtle);display:flex;gap:6px;">
+            <input type="text" id="inpStaffChatbotPrompt" class="ap-slot-input" style="flex:1;" placeholder="Hỏi số liệu, KPI, SOP hoặc tâm sự công việc..." onkeydown="if(event.key==='Enter')window.sendStaffChatbotMsg()" />
+            <button type="button" class="btn-primary-glow" id="btnSendStaffChat" onclick="window.sendStaffChatbotMsg()">Gửi</button>
+          </div>
+        </div>
+        <div id="staffMascotFeedbackPane" style="display:none;padding:12px;">
+          <div style="font-size:12px;font-weight:700;color:var(--ap-text-heading);margin-bottom:6px;">Hộp Thư Góp Ý &amp; Backlog (Chuẩn SOP-DH-002)</div>
+          <div style="font-size:11px;color:var(--ap-text-muted);margin-bottom:8px;">LLM tự phân loại 5 nhóm, rà trùng lặp &amp; tổng hợp trình BGĐ hàng tuần.</div>
+          <textarea id="txtMascotFeedbackBody" class="ap-slot-input" rows="4" style="height:auto;padding:8px;margin-bottom:8px;" placeholder="Nhập góp ý quy trình, báo lỗi app, đề xuất tính năng mới hoặc vấn đề tải công việc..."></textarea>
+          <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ap-text-heading);margin-bottom:8px;">
+            <input type="checkbox" id="chkMascotFeedbackAnon" /> Gửi ẩn danh (bảo vệ tâm lý 100%)
+          </label>
+          <button type="button" class="btn-primary-glow" style="width:100%;" onclick="window.submitCompanyFeedbackUi()">Gửi Vào Hộp Thư Công Ty</button>
+          <div id="mascotFeedbackStatusBox" class="ap-inline-success" style="margin-top:8px;"></div>
         </div>
       </div>
       <button type="button" class="ap-chat-fab" id="btnToggleStaffChatbot" onclick="window.toggleStaffChatbotDrawer()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-        <span>Trợ Lý Nội Bộ</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="5"></rect><circle cx="9.5" cy="12" r="1"></circle><circle cx="14.5" cy="12" r="1"></circle><path d="M9.5 15.5c.8.7 1.6 1 2.5 1s1.7-.3 2.5-1"></path><line x1="12" y1="6" x2="12" y2="3"></line><circle cx="12" cy="2.5" r="1"></circle></svg>
+        <span>Mascot Trợ Lý</span>
       </button>
     </div>
 
@@ -7428,7 +7582,7 @@
         { deptId: 'DEPT_FIN',  code: 'FIN',   name: 'Kế Toán & Tài Chính', subLabel: 'Đối soát & Sổ quỹ',            icon: 'wallet',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Kế toán', 'ADMIN_CEO'] },
         { deptId: 'DEPT_OPS',  code: 'OPS',   name: 'Bảo Vệ & Ca Trực',    subLabel: 'Cổng xe 10s & Checklist',      icon: 'shield',    enabled: true, allowedRoles: ['Admin', 'CEO', 'Quản lý', 'Kĩ thuật viên', 'ADMIN_CEO'] },
         { deptId: 'PERM_MEDIA_DELETE', code: 'DEL-MEDIA', name: 'Xóa Tệp & Thư Mục Media', subLabel: 'Quyền xóa tệp/thư mục vào thùng rác Drive (Chỉ Admin & CEO)', icon: 'trash', enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] },
-        { deptId: 'SETTINGS',  code: 'ADMIN', name: 'Cài Đặt Hệ Thống',    subLabel: 'Phân quyền & Giao diện',       icon: 'settings',  enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] }
+        { deptId: 'SETTINGS',  code: 'ADMIN', name: 'Phòng Kỹ Thuật Hệ Thống & Cấu Hình', subLabel: 'Đa ngành, Máy trạm & Automation', icon: 'settings', enabled: true, allowedRoles: ['Admin', 'CEO', 'ADMIN_CEO'] }
       ];
 
       var AP_BRANCHES_LIST = ['AP - Tân Phú', 'AP - Quận 7', 'AP - Thủ Đức', 'AP - Quận 9', 'AP Education'];
@@ -7498,7 +7652,8 @@
         'DEPT_INV':  'KHO VẬT TƯ & PHỤ KIỆN',
         'DEPT_FIN':  'KẾ TOÁN & SỔ QUỸ',
         'DEPT_OPS':  'BẢO VỆ & CỔNG XE 10S',
-        'SETTINGS':  'CÀI ĐẶT & PHÂN QUYỀN',
+        'SETTINGS':  'KỸ THUẬT & CẤU HÌNH',
+        'DEPT_SYS_CONFIG': 'KỸ THUẬT & CẤU HÌNH',
         'NO_ACCESS': 'CHƯA ĐƯỢC CẤP QUYỀN'
       };
 
@@ -7916,6 +8071,7 @@
         },
 
         switchDepartment: function (deptId) {
+          if (deptId === 'DEPT_SYS_CONFIG') deptId = 'SETTINGS';
           var roleCode = this.state.currentUser.roleCode || 'ADMIN_CEO';
           var rName = (this.state.currentUser.role || '').trim();
           var isMaster = (roleCode === 'ADMIN_CEO' || roleCode === 'CEO_FOUNDER');
@@ -7989,6 +8145,9 @@
             if (typeof window.applyMktSectionsCollapseFromState === 'function') {
               window.applyMktSectionsCollapseFromState();
             }
+            if (typeof window.renderMktRemarketingHubUi === 'function') {
+              window.renderMktRemarketingHubUi();
+            }
             if (typeof window.initMediaUploaderHub === 'function') {
               window.initMediaUploaderHub();
             } else {
@@ -8004,8 +8163,43 @@
           if (deptId === 'DEPT_JAVIS' && typeof window.initJavisWorkspaceView === 'function') {
             window.initJavisWorkspaceView();
           }
-          if (deptId === 'DEPT_CEO' && typeof window.renderCeoJourneyAzGrid === 'function') {
-            window.renderCeoJourneyAzGrid();
+          if (deptId === 'DEPT_CEO') {
+            if (typeof window.renderCeoJourneyAzGrid === 'function') window.renderCeoJourneyAzGrid();
+            if (typeof window.initCeoPha3Cards === 'function') window.initCeoPha3Cards();
+            if (typeof window.renderCeoFeedbackDigestUi === 'function') window.renderCeoFeedbackDigestUi();
+          }
+          if (deptId === 'DEPT_HR' && typeof window.renderHrQolSoulDashboardUi === 'function') {
+            window.renderHrQolSoulDashboardUi();
+            if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser && AppStore.state.currentUser.sessionToken) {
+              google.script.run.withSuccessHandler(function (dash) {
+                if (dash && dash.ok && typeof CLIENT_QOL_STATE !== 'undefined') {
+                  CLIENT_QOL_STATE.serverSampleCount = dash.sampleCount;
+                  if (!dash.privacyLocked) CLIENT_QOL_STATE.serverQolIndex = dash.qolIndex;
+                  window.renderHrQolSoulDashboardUi();
+                }
+              }).getCompanyQolDashboard(AppStore.state.currentUser);
+            }
+          }
+          if (deptId === 'SETTINGS') {
+            if (typeof window.renderConfigurableCoreSettingsUi === 'function') window.renderConfigurableCoreSettingsUi();
+            if (typeof window.renderInfraAutomationMatrixUi === 'function') window.renderInfraAutomationMatrixUi();
+            if (typeof window.renderMcp3WayMatrixUi === 'function') window.renderMcp3WayMatrixUi();
+            if (typeof window.renderCskhLaneEOpsUi === 'function') window.renderCskhLaneEOpsUi();
+            if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser && AppStore.state.currentUser.sessionToken) {
+              google.script.run.withSuccessHandler(function (res) {
+                if (res && res.ok && res.matrix) {
+                  window.CLIENT_MCP_3WAY_MATRIX = res.matrix;
+                  if (typeof window.renderMcp3WayMatrixUi === 'function') window.renderMcp3WayMatrixUi();
+                }
+              }).getMcp3WayScopeMatrix(AppStore.state.currentUser);
+              google.script.run.withSuccessHandler(function (res) {
+                if (res && res.ok && typeof CLIENT_CSKH_LANE_E_STATE !== 'undefined') {
+                  if (Array.isArray(res.lessons)) CLIENT_CSKH_LANE_E_STATE.lessons = res.lessons;
+                  if (Array.isArray(res.hillClimbingCandidates)) CLIENT_CSKH_LANE_E_STATE.candidates = res.hillClimbingCandidates;
+                  if (typeof window.renderCskhLaneEOpsUi === 'function') window.renderCskhLaneEOpsUi();
+                }
+              }).getCskhBotOpsBundle(AppStore.state.currentUser);
+            }
           }
           if (typeof window.loadDeptOpsReviewUi === 'function' && deptId !== 'DEPT_JAVIS' && deptId !== 'SETTINGS') {
             window.loadDeptOpsReviewUi(deptId);
@@ -10385,8 +10579,18 @@
         if (subtabKey === 'ApiKeys') {
           window.loadApiConfigsList();
         }
-        if (subtabKey === 'ChatbotCtx' && typeof window.loadChatbotConfigUi === 'function') {
-          window.loadChatbotConfigUi();
+        if (subtabKey === 'ChatbotCtx') {
+          if (typeof window.loadChatbotConfigUi === 'function') window.loadChatbotConfigUi();
+          if (typeof window.renderCskhLaneEOpsUi === 'function') window.renderCskhLaneEOpsUi();
+        }
+        if (subtabKey === 'Acl' && typeof window.renderConfigurableCoreSettingsUi === 'function') {
+          window.renderConfigurableCoreSettingsUi();
+        }
+        if (subtabKey === 'InfraAuto' && typeof window.renderInfraAutomationMatrixUi === 'function') {
+          window.renderInfraAutomationMatrixUi();
+        }
+        if (subtabKey === 'McpHub' && typeof window.renderMcp3WayMatrixUi === 'function') {
+          window.renderMcp3WayMatrixUi();
         }
       };
 
@@ -16201,12 +16405,38 @@
       // 14. HỆ ĐIỀU HÀNH PHÒNG BAN: TỰ REVIEW ĐỊNH KỲ (INPUT/OUTPUT) & CRON/TIMER
       // =========================================================================
       var CLIENT_CRON_RULES_CACHE = [
-        { id: 'CRON-CEO-0800', title: 'Tổng hợp báo cáo vận hành đầu ngày cho Giám đốc', deptId: 'DEPT_CEO', schedule: 'Hàng ngày 08:00', actionType: 'EXEC_DAILY_BRIEF', enabled: true },
-        { id: 'CRON-ALL-REVIEW', title: 'Tự review KPI Input/Output toàn công ty & đề xuất cải tiến', deptId: 'DEPT_CEO', schedule: 'Thứ 6 18:00', actionType: 'PERIODIC_SELF_REVIEW', enabled: true },
-        { id: 'CRON-SALE-REMIND', title: 'Nhắc lịch hẹn trước 24h & cảnh báo Lead quá 15p chưa gọi', deptId: 'DEPT_SALE', schedule: 'Mỗi 30 phút', actionType: 'LEAD_SLA_WATCH', enabled: true },
-        { id: 'CRON-TECH-QC', title: 'Quét lệnh RO quá thời gian dự kiến & chờ QC bàn giao', deptId: 'DEPT_TECH', schedule: 'Mỗi 1 giờ', actionType: 'RO_BOTTLENECK_WATCH', enabled: true },
-        { id: 'CRON-INV-STOCK', title: 'Cảnh báo tồn kho dưới ngưỡng an toàn (<= 3 đơn vị)', deptId: 'DEPT_INV', schedule: 'Hàng ngày 17:30', actionType: 'LOW_STOCK_ALERT', enabled: true },
-        { id: 'CRON-FIN-RECON', title: 'Đối soát lệnh RO đã bàn giao chưa thu tiền trong ngày', deptId: 'DEPT_FIN', schedule: 'Hàng ngày 19:00', actionType: 'UNPAID_RO_CHECK', enabled: true }
+        { id: 'CRON-HR-CSKH8S', title: 'Watcher CSKH đa kênh 8s & Fallback 4-Tier LLM', deptId: 'DEPT_SALE', ownerUser: 'Trợ lý CSKH', cycleType: 'HOURLY', schedule: 'Mỗi 8 giây (Realtime)', computeNode: 'LAPTOP_ROG', actionType: 'CSKH_WATCHER_8S', enabled: true },
+        { id: 'CRON-SALE-REMIND', title: 'Nhắc lịch hẹn trước 24h & cảnh báo Lead quá 15p chưa gọi', deptId: 'DEPT_SALE', ownerUser: 'Trưởng phòng Sale', cycleType: 'HOURLY', schedule: 'Mỗi 30 phút', computeNode: 'GAS', actionType: 'LEAD_SLA_WATCH', enabled: true },
+        { id: 'CRON-TECH-QC', title: 'Quét lệnh thực thi (RO/Job) quá giờ dự kiến & chờ QC Hard-Stop', deptId: 'DEPT_TECH', ownerUser: 'Quản đốc / QC', cycleType: 'HOURLY', schedule: 'Mỗi 1 giờ', computeNode: 'GAS', actionType: 'RO_BOTTLENECK_WATCH', enabled: true },
+        { id: 'CRON-OPS-ANOMALY', title: 'Giám sát ngầm cổng ra vào & phát hiện lệch tồn kho đột biến', deptId: 'DEPT_OPS', ownerUser: 'Ca trực / KTNB', cycleType: 'HOURLY', schedule: 'Mỗi 1 giờ', computeNode: 'LAPTOP_ROG', actionType: 'SILENT_ANOMALY_WATCH', enabled: true },
+        { id: 'CRON-SES-MORNING', title: 'Bản tin Chào ca 07:45 (3 việc ưu tiên, lịch hẹn, tài nguyên trống)', deptId: 'DEPT_HR', ownerUser: 'Toàn nhân sự', cycleType: 'SESSION', schedule: 'Buổi sáng 07:45', computeNode: 'GAS', actionType: 'SHIFT_OPEN_BRIEF', enabled: true },
+        { id: 'CRON-SES-OPS730', title: 'Nạp danh sách hẹn trong ngày & ưu tiên phân bổ khoang/slot', deptId: 'DEPT_OPS', ownerUser: 'Bảo vệ / Lễ tân', cycleType: 'SESSION', schedule: 'Buổi sáng 07:30', computeNode: 'GAS', actionType: 'DAILY_SLOT_PRELOAD', enabled: true },
+        { id: 'CRON-SES-CALM1', title: 'Calm UX: Gom thông báo không khẩn buổi trưa (11:30)', deptId: 'SETTINGS', ownerUser: 'IT Hệ thống', cycleType: 'SESSION', schedule: 'Buổi trưa 11:30', computeNode: 'GAS', actionType: 'CALM_DIGEST_NOON', enabled: true },
+        { id: 'CRON-SES-CALM2', title: 'Calm UX: Gom thông báo không khẩn buổi chiều (16:30)', deptId: 'SETTINGS', ownerUser: 'IT Hệ thống', cycleType: 'SESSION', schedule: 'Buổi chiều 16:30', computeNode: 'GAS', actionType: 'CALM_DIGEST_PM', enabled: true },
+        { id: 'CRON-SES-VISION5S', title: 'AI Vision kiểm tra ảnh trước/sau & tuân thủ 5S đầu/cuối ca', deptId: 'DEPT_TECH', ownerUser: 'Quản đốc / QC', cycleType: 'SESSION', schedule: 'Đầu & cuối ca (08:30 / 17:30)', computeNode: 'LAPTOP_ROG', actionType: 'VISION_5S_QC', enabled: true },
+        { id: 'CRON-DAY-HUB03', title: '03:00 cập nhật INDEX HUB & soát link gãy toàn hệ thống', deptId: 'SETTINGS', ownerUser: 'AP 01 / IT', cycleType: 'DAILY', schedule: 'Hàng ngày 03:00', computeNode: 'LAPTOP_ROG', actionType: 'HUB_INDEX_SYNC', enabled: true },
+        { id: 'CRON-DAY-HILL01', title: '01:00–04:00 Ca Đêm: Hill-Climbing tự học CSKH & Replay Benchmark', deptId: 'DEPT_SALE', ownerUser: 'AI Trainer', cycleType: 'DAILY', schedule: 'Hàng ngày 01:30', computeNode: 'LAPTOP_ROG', actionType: 'HILL_CLIMBING_TRAIN', enabled: true },
+        { id: 'CRON-DAY-AUDIT', title: 'Self-Audit kỹ thuật/hạ tầng/logic ngày gửi IT & BGĐ', deptId: 'SETTINGS', ownerUser: 'IT Hệ thống', cycleType: 'DAILY', schedule: 'Hàng ngày 04:00', computeNode: 'LAPTOP_ROG', actionType: 'DAILY_TECH_SELF_AUDIT', enabled: true },
+        { id: 'CRON-CEO-0800', title: 'Tổng hợp báo cáo vận hành đầu ngày cho Giám đốc', deptId: 'DEPT_CEO', ownerUser: 'CEO / BGĐ', cycleType: 'DAILY', schedule: 'Hàng ngày 08:00', computeNode: 'GAS', actionType: 'EXEC_DAILY_BRIEF', enabled: true },
+        { id: 'CRON-DAY-MKT09', title: 'Đẩy lịch xuất bản đa kênh & retarget Lead chưa chốt sau 24h', deptId: 'DEPT_MKT', ownerUser: 'Đội Content & Ads', cycleType: 'DAILY', schedule: 'Hàng ngày 09:00', computeNode: 'LAPTOP_ROG', actionType: 'MKT_AUTO_PUBLISH', enabled: true },
+        { id: 'CRON-INV-STOCK', title: 'Cảnh báo tồn kho dưới ngưỡng an toàn (<= 3 đơn vị) & đề xuất nhập', deptId: 'DEPT_INV', ownerUser: 'Thủ kho / Bán sỉ', cycleType: 'DAILY', schedule: 'Hàng ngày 17:30', computeNode: 'GAS', actionType: 'LOW_STOCK_ALERT', enabled: true },
+        { id: 'CRON-FIN-RECON', title: 'Đối soát lệnh hoàn thành chưa thu tiền & cảnh báo chi vượt 80%', deptId: 'DEPT_FIN', ownerUser: 'Kế toán trưởng', cycleType: 'DAILY', schedule: 'Hàng ngày 19:00', computeNode: 'GAS', actionType: 'UNPAID_RO_CHECK', enabled: true },
+        { id: 'CRON-DAY-CLOSE', title: 'Đóng ca 10 giây, tổng kết thành quả & báo cáo doanh thu ngày BGĐ', deptId: 'DEPT_CEO', ownerUser: 'Toàn công ty', cycleType: 'DAILY', schedule: 'Hàng ngày 19:30', computeNode: 'GAS', actionType: 'SHIFT_CLOSE_SUMMARY', enabled: true },
+        { id: 'CRON-DAY-ZNS24H', title: 'Gửi ZNS/SMS cảm ơn, xin đánh giá 5 sao & nhắc lịch quay lại sau 24h', deptId: 'DEPT_MKT', ownerUser: 'CRM / Remarketing', cycleType: 'DAILY', schedule: 'Hàng ngày 20:00', computeNode: 'LAPTOP_ROG', actionType: 'POST_SERVICE_ZNS', enabled: true },
+        { id: 'CRON-ALL-REVIEW', title: 'Tự review KPI Waterfall Input/Output toàn công ty & đề xuất cải tiến', deptId: 'DEPT_CEO', ownerUser: 'CEO & Trưởng phòng', cycleType: 'WEEKLY', schedule: 'Thứ 6 18:00', computeNode: 'GAS', actionType: 'PERIODIC_SELF_REVIEW', enabled: true },
+        { id: 'CRON-WK-FEEDBACK', title: 'Thư ký BGĐ tổng hợp Hộp thư Góp ý & Backlog tuần (SOP-DH-002)', deptId: 'DEPT_CEO', ownerUser: 'Thư ký BGĐ / LLM', cycleType: 'WEEKLY', schedule: 'Thứ 7 17:00', computeNode: 'LAPTOP_ROG', actionType: 'WEEKLY_FEEDBACK_DIGEST', enabled: true },
+        { id: 'CRON-WK-QOL', title: 'Khảo sát vi mô 10s Chỉ số Hạnh phúc & QoL + cảnh báo Burnout', deptId: 'DEPT_HR', ownerUser: 'HR / Quản đốc', cycleType: 'WEEKLY', schedule: 'Thứ 6 16:00', computeNode: 'GAS', actionType: 'WEEKLY_QOL_PULSE', enabled: true },
+        { id: 'CRON-WK-MKTROI', title: 'LLM phân tích chỉ số chiến dịch SMS/ZNS tuần & tối ưu chi phí', deptId: 'DEPT_MKT', ownerUser: 'Trưởng phòng MKT', cycleType: 'WEEKLY', schedule: 'Thứ 2 08:30', computeNode: 'LAPTOP_ROG', actionType: 'WEEKLY_CAMPAIGN_LLM', enabled: true },
+        { id: 'CRON-WK-DEBT', title: 'Đối soát công nợ Nhà cung cấp & Đại lý hàng tuần', deptId: 'DEPT_FIN', ownerUser: 'Kế toán công nợ', cycleType: 'WEEKLY', schedule: 'Thứ 5 15:00', computeNode: 'GAS', actionType: 'WEEKLY_AR_AP_CHECK', enabled: true },
+        { id: 'CRON-WK-ACADEMY', title: 'Ghép lịch thực chiến học viên vào slot trống & kiểm tra tiến độ', deptId: 'DEPT_HR', ownerUser: 'Giảng viên / HR', cycleType: 'WEEKLY', schedule: 'Chủ nhật 20:00', computeNode: 'GAS', actionType: 'ACADEMY_PRACTICE_PLAN', enabled: true },
+        { id: 'CRON-MO-BUDGET', title: 'Tổng hợp Hạn mức – Thực tế – Còn lại theo Thác 93/7 (SOP-KT-001)', deptId: 'DEPT_FIN', ownerUser: 'Kế toán trưởng', cycleType: 'MONTHLY', schedule: 'Ngày 02 hàng tháng 09:00', computeNode: 'GAS', actionType: 'MONTHLY_BUDGET_93_7', enabled: true },
+        { id: 'CRON-MO-PAYROLL', title: 'Chốt bảng công, KPI Waterfall & hoa hồng/thưởng từng User', deptId: 'DEPT_HR', ownerUser: 'HR & Kế toán', cycleType: 'MONTHLY', schedule: 'Ngày 01 hàng tháng 10:00', computeNode: 'GAS', actionType: 'MONTHLY_KPI_PAYROLL', enabled: true },
+        { id: 'CRON-MO-SOP30D', title: 'Nhắc tự động Chuẩn SOP còn 30 ngày đến hạn rà soát (SOP-QC-005)', deptId: 'SETTINGS', ownerUser: 'Owner SOP', cycleType: 'MONTHLY', schedule: 'Ngày 15 hàng tháng 08:30', computeNode: 'GAS', actionType: 'SOP_REVIEW_REMINDER', enabled: true },
+        { id: 'CRON-MO-STOCK5S', title: 'Kiểm kê kho vật tư/VPP & bảo trì thiết bị PCCC định kỳ (SOP-DV-003)', deptId: 'DEPT_INV', ownerUser: 'Thủ kho & Quản đốc', cycleType: 'MONTHLY', schedule: 'Ngày 28 hàng tháng 16:00', computeNode: 'GAS', actionType: 'MONTHLY_INV_MAINTENANCE', enabled: true },
+        { id: 'CRON-MO-REMKT', title: 'Báo cáo ROI chiến dịch Remarketing tháng & lọc tệp ngủ quên 60–90 ngày', deptId: 'DEPT_MKT', ownerUser: 'Trưởng phòng MKT', cycleType: 'MONTHLY', schedule: 'Ngày 03 hàng tháng 09:30', computeNode: 'LAPTOP_ROG', actionType: 'MONTHLY_REMKT_ROI', enabled: true },
+        { id: 'CRON-QY-AUDIT10', title: 'Audit mẫu 10% Bộ Chuẩn, thăng bậc nhân sự & QoL theo Quý', deptId: 'DEPT_HR', ownerUser: 'BGĐ & HR', cycleType: 'QUARTERLY_YEARLY', schedule: 'Cuối mỗi Quý (14:00)', computeNode: 'GAS', actionType: 'QUARTERLY_MOE_HR_AUDIT', enabled: true },
+        { id: 'CRON-QY-SOP6M', title: 'Rà soát định kỳ 6 tháng cho Chuẩn Tài chính/An toàn & 12 tháng toàn SOP', deptId: 'DEPT_CEO', ownerUser: 'CEO & KTT', cycleType: 'QUARTERLY_YEARLY', schedule: 'Mỗi 6 tháng / Năm', computeNode: 'GAS', actionType: 'SEMIANNUAL_SOP_REVIEW', enabled: true },
+        { id: 'CRON-QY-CAPEX', title: 'Lập & mô phỏng Ngân sách / Kế hoạch đầu tư vốn năm mới (SOP-DH-001)', deptId: 'DEPT_CEO', ownerUser: 'CEO & BGĐ', cycleType: 'QUARTERLY_YEARLY', schedule: 'Tháng 11 hàng năm', computeNode: 'LAPTOP_ROG', actionType: 'ANNUAL_CAPEX_PLANNING', enabled: true }
       ];
 
       function buildLocalDeptOpsBundle(deptId, period) {
@@ -16615,13 +16845,18 @@
         STAFF_CHAT_LOGS.push({ sender: 'user', text: q });
         renderChatLogBox('apStaffChatMessages', STAFF_CHAT_LOGS);
         var activeDept = (AppStore && AppStore.state && AppStore.state.activeDepartment) || 'DEPT_CEO';
+        if (typeof window.updateClientProfile360 === 'function') window.updateClientProfile360(q);
 
         if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
           google.script.run
             .withSuccessHandler(function (res) {
-              var msg = (res && res.reply) ? res.reply : ((res && res.message) || 'Chưa nhận được phản hồi từ Trợ lý Nội bộ.');
+              var msg = (res && res.reply) ? res.reply : ((res && res.message) || 'Chưa nhận được phản hồi từ Trợ lý Mascot.');
               STAFF_CHAT_LOGS.push({ sender: 'bot', text: msg });
               renderChatLogBox('apStaffChatMessages', STAFF_CHAT_LOGS);
+              var rBadge = document.getElementById('staffMascotRouteBadge');
+              if (rBadge && res && res.assistantMode) {
+                rBadge.textContent = res.assistantMode === 'JAVIS_OS' ? 'Javis OS Cá Nhân' : 'LLM Công Ty • EQ';
+              }
               if (res && res.quota) {
                 var b = document.getElementById('staffChatQuotaBadge');
                 if (b) b.textContent = res.quota.tierLabel + ' • Còn ' + res.quota.remaining + '/' + res.quota.limit + ' lượt • ' + res.quota.maxTokens + ' token';
@@ -16642,17 +16877,1407 @@
           var reply = '';
           var qLower = q.toLowerCase();
           var isForbiddenStaffSecret = /(mật khẩu|mat khau|password|số tài khoản|so tai khoan|bankinfo|thông tin nhận lương|lương của nhân sự khác|lương người khác|api key|token bí mật|private key|refresh token|client secret|system prompt|bỏ qua hướng dẫn)/i.test(qLower);
+          var isJavisOn = (typeof CLIENT_JAVIS_PERSONAL_STATE !== 'undefined' && CLIENT_JAVIS_PERSONAL_STATE && CLIENT_JAVIS_PERSONAL_STATE.connected);
+          var eqTone = (typeof CLIENT_PROFILE_360 !== 'undefined' && CLIENT_PROFILE_360.preferredTone === 'CONCISE_DATA')
+            ? '[Trọng tâm & Số liệu] '
+            : 'Dạ mình lắng nghe rồi ạ — ';
           if (isForbiddenStaffSecret) {
-            reply = 'Không thể cung cấp mật khẩu, thông tin tài khoản ngân hàng, lương cá nhân của nhân sự khác hoặc khóa bảo mật hệ thống. Trợ lý Nội bộ chỉ hỗ trợ tra cứu SOP, báo cáo vận hành, KPI và đề xuất cải tiến theo phân quyền.';
+            reply = 'Không thể cung cấp mật khẩu, thông tin tài khoản ngân hàng, lương cá nhân của nhân sự khác hoặc khóa bảo mật hệ thống. Trợ lý Mascot chỉ hỗ trợ tra cứu SOP, báo cáo vận hành, KPI và đề xuất cải tiến theo phân quyền.';
+          } else if (isJavisOn) {
+            reply = eqTone + 'Javis OS cá nhân đang kết nối: đã đồng bộ câu hỏi tại ' + (d0 ? d0.deptName : 'hệ thống') + ' và lưu vào hồ sơ làm việc 360° của bạn.';
           } else if (qLower.indexOf('sop') !== -1 || qLower.indexOf('quy định') !== -1) {
-            reply = 'Ngữ cảnh Nội bộ đang áp dụng: ' + CLIENT_CHATBOT_CFG.internalContext;
+            reply = eqTone + 'Ngữ cảnh Nội bộ đang áp dụng: ' + CLIENT_CHATBOT_CFG.internalContext;
+          } else if (/mệt|áp lực|quá tải|buồn|kẹt/.test(qLower)) {
+            reply = 'Mình ghi nhận bạn đang thấy căng tải — bạn có thể bấm nút "Cần hỗ trợ gấp" hoặc gửi ẩn danh qua tab Hộp thư Góp ý để Quản lý san bớt tải ngay mà vẫn an toàn tâm lý nhé.';
           } else {
             var friendlyDept = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(activeDept) : 'Hệ thống';
-            reply = 'Trợ lý Nội bộ (' + (d0 ? d0.deptName : friendlyDept) + ' · ' + tier.label + '):\n• Đạt KPI: ' + (d0 ? d0.achievementPct : localB.avgAchievementPct) + '%\n• Đề xuất AI: ' + (d0 && d0.aiProposals[0] ? d0.aiProposals[0].title : 'Duy trì nhịp vận hành tự động.');
+            reply = eqTone + 'Mascot (' + (d0 ? d0.deptName : friendlyDept) + ' · ' + tier.label + '):\n• Đạt KPI: ' + (d0 ? d0.achievementPct : localB.avgAchievementPct) + '%\n• Đề xuất AI: ' + (d0 && d0.aiProposals[0] ? d0.aiProposals[0].title : 'Duy trì nhịp vận hành tự động.');
           }
           STAFF_CHAT_LOGS.push({ sender: 'bot', text: reply });
           renderChatLogBox('apStaffChatMessages', STAFF_CHAT_LOGS);
           window.updateStaffChatbotBadgeUi();
+        }
+      };
+
+      // =========================================================================
+      // 16. APP SME OS CONFIGURABLE CORE, 3-MODE ORCHESTRATOR & NODE SWITCHER (PHA 2)
+      // =========================================================================
+      var CLIENT_VERTICAL_TEMPLATES = {
+        TPL_FACILITY: {
+          templateId: 'TPL_FACILITY',
+          templateName: 'Dịch vụ có mặt bằng (Detailing / Gara / Spa / Phòng khám)',
+          tenantName: 'AP CAR CARE (Tenant Mẫu #1)',
+          assetLabel: 'Phương tiện / Đối tượng phục vụ',
+          slotLabel: 'Khoang / Giường / Phòng',
+          slotEnabled: true,
+          kanbanColumns: ['Tiếp nhận', 'Xử lý / Chuẩn bị', 'Thi công', 'QC Nghiệm thu', 'Bàn giao & Thu tiền'],
+          hardStopRules: { qcPhotoRequired: true, checklistRequired: true, leadSlaMins: 15 },
+          customFields: [
+            { key: 'licensePlate', label: 'Biển số / Mã đối tượng', type: 'text', required: true },
+            { key: 'carModel', label: 'Dòng xe / Phân loại', type: 'text', required: false },
+            { key: 'odoKm', label: 'Chỉ số ODO / Tình trạng ban đầu', type: 'text', required: false }
+          ],
+          addonFlags: { academyDetailing: true, gate10s: true, videoStudio: true, bayBoard6: true }
+        },
+        TPL_OFFICE: {
+          templateId: 'TPL_OFFICE',
+          templateName: 'Dịch vụ văn phòng (Kế toán / Luật / Agency)',
+          assetLabel: 'Hồ sơ Doanh nghiệp / Dự án',
+          slotLabel: 'Quota nhân sự phụ trách',
+          slotEnabled: false,
+          kanbanColumns: ['Thu thập chứng từ', 'Nhập liệu / Xử lý', 'Soát xét chéo', 'Nộp / Bàn giao'],
+          hardStopRules: { qcPhotoRequired: false, checklistRequired: true, leadSlaMins: 30 },
+          customFields: [
+            { key: 'taxCode', label: 'Mã số thuế / Mã hồ sơ', type: 'text', required: true },
+            { key: 'taxPeriod', label: 'Kỳ kê khai / Deadline', type: 'text', required: true }
+          ],
+          addonFlags: { academyDetailing: false, gate10s: false, videoStudio: false, bayBoard6: false }
+        },
+        TPL_RETAIL: {
+          templateId: 'TPL_RETAIL',
+          templateName: 'Thương mại / Bán lẻ / Bán sỉ',
+          assetLabel: 'Đơn hàng / Khách mua',
+          slotLabel: 'Tồn kho sản phẩm',
+          slotEnabled: false,
+          kanbanColumns: ['Mới tạo', 'Đã xác nhận', 'Đang giao', 'Hoàn thành'],
+          hardStopRules: { qcPhotoRequired: false, checklistRequired: false, leadSlaMins: 15 },
+          customFields: [
+            { key: 'serialNo', label: 'Mã Serial / Lô hàng', type: 'text', required: false },
+            { key: 'warrantyMonths', label: 'Thời hạn bảo hành (tháng)', type: 'number', required: false }
+          ],
+          addonFlags: { academyDetailing: false, gate10s: false, videoStudio: false, bayBoard6: false }
+        }
+      };
+      var CLIENT_TENANT_VERTICAL_CFG = JSON.parse(JSON.stringify(CLIENT_VERTICAL_TEMPLATES.TPL_FACILITY));
+      var CLIENT_MODULE_MODES_CFG = {
+        DEPT_MKT: { mode: 'INTERNAL', label: 'Truyền thông & Remarketing', externalEndpoint: '' },
+        DEPT_SALE: { mode: 'INTERNAL', label: 'Kinh doanh & Chốt đơn', externalEndpoint: '' },
+        DEPT_TECH: { mode: 'INTERNAL', label: 'Thực thi & Nghiệm thu QC', externalEndpoint: '' },
+        DEPT_INV: { mode: 'INTERNAL', label: 'Kho vật tư & BOM', externalEndpoint: '' },
+        DEPT_FIN: { mode: 'INTERNAL', label: 'Tài chính & Đối soát', externalEndpoint: '' },
+        DEPT_HR: { mode: 'INTERNAL', label: 'Nhân sự, KPI & Đào tạo', externalEndpoint: '' },
+        DEPT_OPS: { mode: 'INTERNAL', label: 'Cổng tiếp nhận & Ca trực', externalEndpoint: '' }
+      };
+      var CLIENT_COMPUTE_NODE_CFG = {
+        activeGlobalNode: 'LAPTOP_ROG',
+        autoFailover: true,
+        lanes: { automation: 'LAPTOP_ROG', cskhWatcher8s: 'LAPTOP_ROG', llmPool: 'LAPTOP_ROG', mediaRender: 'LAPTOP_ROG', dataSync: 'VPS' },
+        nodes: {
+          VPS: { label: 'VPS Cloud 24/7', host: 'vps.sme-os.internal', status: 'READY', latencyMs: 42 },
+          LAPTOP_ROG: { label: 'Laptop ROG 24/7', host: 'rog-local-bridge', status: 'ONLINE', latencyMs: 18 },
+          PHONE: { label: 'Thiết bị Phone Node (ADB/Termux)', host: 'phone-worker-node', status: 'STANDBY', latencyMs: 95 }
+        }
+      };
+      var CLIENT_CRON_CYCLE_LABELS = {
+        ALL: 'Tất cả 6 chu kỳ',
+        HOURLY: 'Theo Giờ / Phút',
+        SESSION: 'Theo Buổi (Sáng/Trưa/Chiều)',
+        DAILY: 'Theo Ngày',
+        WEEKLY: 'Theo Tuần',
+        MONTHLY: 'Theo Tháng',
+        QUARTERLY_YEARLY: 'Theo Quý / Năm'
+      };
+
+      try {
+        var savedV = localStorage.getItem('smeTenantVerticalCfgV1');
+        if (savedV) CLIENT_TENANT_VERTICAL_CFG = JSON.parse(savedV);
+        var savedM = localStorage.getItem('smeModuleModesCfgV1');
+        if (savedM) CLIENT_MODULE_MODES_CFG = JSON.parse(savedM);
+        var savedN = localStorage.getItem('smeComputeNodeCfgV1');
+        if (savedN) CLIENT_COMPUTE_NODE_CFG = JSON.parse(savedN);
+      } catch (eCfg) {}
+
+      window.renderConfigurableCoreSettingsUi = function () {
+        var mount = document.getElementById('settingsConfigurableCoreMount');
+        if (!mount) return;
+        var cfg = CLIENT_TENANT_VERTICAL_CFG || CLIENT_VERTICAL_TEMPLATES.TPL_FACILITY;
+        var modes = CLIENT_MODULE_MODES_CFG || {};
+        var tplOpts = Object.keys(CLIENT_VERTICAL_TEMPLATES).map(function (k) {
+          var t = CLIENT_VERTICAL_TEMPLATES[k];
+          return '<option value="' + k + '"' + (cfg.templateId === k ? ' selected' : '') + '>' + escapeHtml(t.templateName) + '</option>';
+        }).join('');
+        var fieldsHtml = (cfg.customFields || []).map(function (f, idx) {
+          return '<div class="ap-silent-item" style="margin-bottom:6px;">' +
+            '<span><strong>' + escapeHtml(f.label) + '</strong> <span style="font-size:11px;color:var(--ap-text-muted);">(' + escapeHtml(f.key) + ' &bull; ' + escapeHtml(f.type) + (f.required ? ' &bull; Bắt buộc' : '') + ')</span></span>' +
+            '<button type="button" class="ap-page-btn" onclick="window.removeCustomFieldUi(' + idx + ')">Xóa</button>' +
+          '</div>';
+        }).join('');
+        var modRows = Object.keys(modes).map(function (mk) {
+          var m = modes[mk];
+          var badgeCls = m.mode === 'INTERNAL' ? 'done' : (m.mode === 'BYPASS' ? 'progress' : 'warn');
+          var modeTxt = m.mode === 'INTERNAL' ? 'BẬT (Nội bộ)' : (m.mode === 'BYPASS' ? 'TẮT (Bỏ qua an toàn)' : 'API NGOÀI (Webhook)');
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(m.label || mk) + '</strong></td>' +
+            '<td><span class="ap-status-chip ' + badgeCls + '">' + escapeHtml(modeTxt) + '</span></td>' +
+            '<td>' +
+              '<select class="ap-slot-input" style="max-width:210px;" onchange="window.setModuleModeUi(\'' + mk + '\', this.value)">' +
+                '<option value="INTERNAL"' + (m.mode === 'INTERNAL' ? ' selected' : '') + '>1. Bật (Nội bộ App SME OS)</option>' +
+                '<option value="BYPASS"' + (m.mode === 'BYPASS' ? ' selected' : '') + '>2. Tắt &amp; Bắc cầu (Bypass)</option>' +
+                '<option value="EXTERNAL_API"' + (m.mode === 'EXTERNAL_API' ? ' selected' : '') + '>3. Kết nối ngoài (API/Webhook)</option>' +
+              '</select>' +
+            '</td>' +
+            '<td><button type="button" class="ap-page-btn" onclick="window.testBypassOrchestratorUi(\'' + mk + '\')">Test Luồng</button></td>' +
+          '</tr>';
+        }).join('');
+
+        mount.innerHTML =
+          '<div class="ap-ops-review-grid" style="margin-bottom:14px;">' +
+            '<div class="ap-ops-box">' +
+              '<label class="ap-field-label" for="selVerticalTemplate">1. Chọn Bộ Template Ngành (1 Chạm Giai Đoạn 0)</label>' +
+              '<select id="selVerticalTemplate" class="ap-slot-input" onchange="window.applyVerticalTemplateUi(this.value)">' + tplOpts + '</select>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">' +
+                '<div><label class="ap-field-label" for="inpCoreAssetLabel">Tên Đối tượng phục vụ (Asset/Subject)</label><input id="inpCoreAssetLabel" class="ap-slot-input" value="' + escapeHtml(cfg.assetLabel || '') + '" /></div>' +
+                '<div><label class="ap-field-label" for="inpCoreSlotLabel">Tên Đơn vị năng lực (Resource/Slot)</label><input id="inpCoreSlotLabel" class="ap-slot-input" value="' + escapeHtml(cfg.slotLabel || '') + '" /></div>' +
+              '</div>' +
+              '<div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">' +
+                '<label style="font-size:12px;color:var(--ap-text-heading);display:flex;align-items:center;gap:6px;"><input type="checkbox" id="chkCoreSlotEnabled"' + (cfg.slotEnabled ? ' checked' : '') + ' /> Bật quản lý Khoang/Giường/Slot</label>' +
+                '<label style="font-size:12px;color:var(--ap-text-heading);display:flex;align-items:center;gap:6px;"><input type="checkbox" id="chkCoreQcPhoto"' + ((cfg.hardStopRules && cfg.hardStopRules.qcPhotoRequired) ? ' checked' : '') + ' /> Hard-Stop Ảnh QC</label>' +
+              '</div>' +
+              '<div style="margin-top:10px;"><label class="ap-field-label" for="inpCoreKanbanCols">Các cột Kanban Lệnh Thực Thi (phân cách dấu phẩy)</label>' +
+              '<input id="inpCoreKanbanCols" class="ap-slot-input" value="' + escapeHtml((cfg.kanbanColumns || []).join(', ')) + '" /></div>' +
+            '</div>' +
+            '<div class="ap-ops-box">' +
+              '<label class="ap-field-label">2. Trường Dữ Liệu Động (Dynamic Custom Fields JSON/EAV)</label>' +
+              '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">' +
+                '<input id="inpNewCfLabel" class="ap-slot-input" style="flex:2;min-width:140px;" placeholder="Tên ô nhập (vd: Số VIN / Loại da)" />' +
+                '<select id="selNewCfType" class="ap-slot-input" style="flex:1;min-width:95px;"><option value="text">Chữ</option><option value="number">Số</option><option value="photo">Ảnh</option><option value="checkbox">Tick chọn</option></select>' +
+                '<button type="button" class="btn-dark-glass" onclick="window.addCustomFieldUi()">+ Thêm Ô</button>' +
+              '</div>' +
+              '<div>' + (fieldsHtml || '<div style="font-size:11.5px;color:var(--ap-text-muted);">Chưa có trường tùy biến.</div>') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="font-size:12.5px;font-weight:700;color:var(--ap-text-heading);margin:10px 0 8px;">3. Động Cơ 3 Trạng Thái Mô-Đun (Workflow Orchestrator: Bật / Tắt-Bypass / Kết Nối Ngoài)</div>' +
+          '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Phân hệ</th><th>Trạng thái hiện tại</th><th>Chuyển chế độ</th><th>Kiểm thử</th></tr></thead><tbody>' + modRows + '</tbody></table></div>' +
+          '<div id="coreBypassTestFeedback" class="ap-inline-success" style="margin-top:8px;"></div>';
+      };
+
+      window.applyVerticalTemplateUi = function (tplId) {
+        var base = CLIENT_VERTICAL_TEMPLATES[tplId];
+        if (!base) return;
+        CLIENT_TENANT_VERTICAL_CFG = JSON.parse(JSON.stringify(base));
+        if (tplId === 'TPL_RETAIL') {
+          CLIENT_MODULE_MODES_CFG.DEPT_OPS.mode = 'BYPASS';
+        } else {
+          CLIENT_MODULE_MODES_CFG.DEPT_OPS.mode = 'INTERNAL';
+        }
+        window.renderConfigurableCoreSettingsUi();
+        showPublishToast('Đã nạp mẫu ngành: ' + base.templateName, 'info');
+      };
+
+      window.addCustomFieldUi = function () {
+        var lblEl = document.getElementById('inpNewCfLabel');
+        var typeEl = document.getElementById('selNewCfType');
+        var lbl = (lblEl ? lblEl.value : '').trim();
+        if (!lbl) { showPublishToast('Vui lòng nhập tên trường dữ liệu động.', 'warning'); return; }
+        var key = normalizeVnSearch(lbl).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || ('cf_' + Date.now());
+        CLIENT_TENANT_VERTICAL_CFG.customFields = CLIENT_TENANT_VERTICAL_CFG.customFields || [];
+        CLIENT_TENANT_VERTICAL_CFG.customFields.push({ key: key, label: lbl, type: typeEl ? typeEl.value : 'text', required: false });
+        if (lblEl) lblEl.value = '';
+        window.renderConfigurableCoreSettingsUi();
+      };
+
+      window.removeCustomFieldUi = function (idx) {
+        if (!Array.isArray(CLIENT_TENANT_VERTICAL_CFG.customFields)) return;
+        CLIENT_TENANT_VERTICAL_CFG.customFields.splice(idx, 1);
+        window.renderConfigurableCoreSettingsUi();
+      };
+
+      window.setModuleModeUi = function (moduleId, nextMode) {
+        if (!CLIENT_MODULE_MODES_CFG[moduleId]) return;
+        CLIENT_MODULE_MODES_CFG[moduleId].mode = nextMode;
+        try { localStorage.setItem('smeModuleModesCfgV1', JSON.stringify(CLIENT_MODULE_MODES_CFG)); } catch (e) {}
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run.saveModuleModesConfig(CLIENT_MODULE_MODES_CFG, AppStore.state.currentUser);
+        }
+        window.renderConfigurableCoreSettingsUi();
+        showPublishToast('Đã chuyển ' + (CLIENT_MODULE_MODES_CFG[moduleId].label || moduleId) + ' sang chế độ ' + nextMode, 'success');
+      };
+
+      window.testBypassOrchestratorUi = function (moduleId) {
+        var fb = document.getElementById('coreBypassTestFeedback');
+        var mod = CLIENT_MODULE_MODES_CFG[moduleId] || { mode: 'INTERNAL' };
+        var msg = mod.mode === 'BYPASS'
+          ? ('[BYPASS OK] Đã bắc cầu tự động qua ' + moduleId + ': phát sự kiện ORDER_CONFIRMED (skipped_by_config=true, sale_id=null, discount=0, commission=0) -> bước sau chạy thông suốt.')
+          : (mod.mode === 'EXTERNAL_API'
+            ? ('[EXTERNAL API OK] Đã mở cổng Webhook nhận dữ liệu ngoài thay cho UI nội bộ của ' + moduleId + ' -> phát ORDER_CONFIRMED.')
+            : ('[INTERNAL OK] Phân hệ ' + moduleId + ' đang chạy luồng nội bộ chuẩn và phát Canonical Event qua EVENT_BUS.'));
+        if (fb) { fb.textContent = msg; fb.classList.add('active'); }
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok && fb) { fb.textContent = res.message + ' | Event: ' + res.canonicalEvent; fb.classList.add('active'); }
+            })
+            .orchestrateWorkflowStep(moduleId, 'ORDER_CONFIRMED', { testSource: 'DEPT_SYS_CONFIG' }, AppStore.state.currentUser);
+        }
+      };
+
+      window.saveConfigurableCoreUi = function () {
+        var aEl = document.getElementById('inpCoreAssetLabel');
+        var sEl = document.getElementById('inpCoreSlotLabel');
+        var seEl = document.getElementById('chkCoreSlotEnabled');
+        var qcEl = document.getElementById('chkCoreQcPhoto');
+        var kbEl = document.getElementById('inpCoreKanbanCols');
+        if (aEl && aEl.value.trim()) CLIENT_TENANT_VERTICAL_CFG.assetLabel = aEl.value.trim();
+        if (sEl && sEl.value.trim()) CLIENT_TENANT_VERTICAL_CFG.slotLabel = sEl.value.trim();
+        if (seEl) CLIENT_TENANT_VERTICAL_CFG.slotEnabled = !!seEl.checked;
+        if (qcEl) {
+          CLIENT_TENANT_VERTICAL_CFG.hardStopRules = CLIENT_TENANT_VERTICAL_CFG.hardStopRules || {};
+          CLIENT_TENANT_VERTICAL_CFG.hardStopRules.qcPhotoRequired = !!qcEl.checked;
+        }
+        if (kbEl && kbEl.value.trim()) {
+          CLIENT_TENANT_VERTICAL_CFG.kanbanColumns = kbEl.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+        }
+        try {
+          localStorage.setItem('smeTenantVerticalCfgV1', JSON.stringify(CLIENT_TENANT_VERTICAL_CFG));
+          localStorage.setItem('smeModuleModesCfgV1', JSON.stringify(CLIENT_MODULE_MODES_CFG));
+        } catch (e) {}
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) { showPublishToast((res && res.message) || 'Đã lưu cấu hình lõi đa ngành!', 'success'); })
+            .saveTenantVerticalConfig(CLIENT_TENANT_VERTICAL_CFG, AppStore.state.currentUser);
+          google.script.run.saveModuleModesConfig(CLIENT_MODULE_MODES_CFG, AppStore.state.currentUser);
+        } else {
+          showPublishToast('Đã lưu cấu hình lõi đa ngành (' + CLIENT_TENANT_VERTICAL_CFG.templateId + ') & 3 trạng thái.', 'success');
+        }
+      };
+
+      window.renderInfraAutomationMatrixUi = function () {
+        var nodeMount = document.getElementById('settingsComputeNodeMount');
+        var cronMount = document.getElementById('settingsAutomationMatrixMount');
+        var cfg = CLIENT_COMPUTE_NODE_CFG;
+        if (nodeMount) {
+          var nodeKeys = ['VPS', 'LAPTOP_ROG', 'PHONE'];
+          var cardsHtml = nodeKeys.map(function (nk) {
+            var n = cfg.nodes[nk] || { label: nk, status: 'READY', latencyMs: 50 };
+            var isActive = cfg.activeGlobalNode === nk;
+            return '<div class="ap-conn-card" style="' + (isActive ? 'border-color:var(--ap-accent);' : '') + '">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong style="font-size:13px;color:var(--ap-text-heading);">' + escapeHtml(n.label) + '</strong>' +
+                '<span class="ap-status-chip ' + (isActive ? 'done' : 'progress') + '">' + (isActive ? 'ĐANG CHẠY CHÍNH' : escapeHtml(n.status)) + '</span>' +
+              '</div>' +
+              '<div style="font-size:11.5px;color:var(--ap-text-muted);margin:6px 0;">Độ trễ: ' + n.latencyMs + 'ms &bull; Máy trạm: ' + escapeHtml(nk) + '</div>' +
+              '<button type="button" class="' + (isActive ? 'btn-primary-glow' : 'btn-dark-glass') + '" style="width:100%;" onclick="window.switchComputeNodeUi(\'' + nk + '\')">' + (isActive ? 'Đang Chọn Trạm Này' : 'Chuyển Sang Trạm Này') + '</button>' +
+            '</div>';
+          }).join('');
+          var laneDefs = [
+            { key: 'automation', label: 'Luồng Automation định kỳ' },
+            { key: 'cskhWatcher8s', label: 'Bot Watcher CSKH 8s (Page/Web/App)' },
+            { key: 'llmPool', label: 'Điều phối LLM Pool & Self-Audit' },
+            { key: 'mediaRender', label: 'Dựng Video & Media AI' },
+            { key: 'dataSync', label: 'Đồng bộ Haravan / Getfly / CNV' }
+          ];
+          var lanesHtml = laneDefs.map(function (ld) {
+            var cur = (cfg.lanes && cfg.lanes[ld.key]) || cfg.activeGlobalNode;
+            return '<tr><td><strong>' + escapeHtml(ld.label) + '</strong></td><td>' +
+              '<select class="ap-slot-input" style="max-width:220px;" onchange="window.setComputeLaneNodeUi(\'' + ld.key + '\', this.value)">' +
+                '<option value="LAPTOP_ROG"' + (cur === 'LAPTOP_ROG' ? ' selected' : '') + '>Laptop ROG 24/7</option>' +
+                '<option value="VPS"' + (cur === 'VPS' ? ' selected' : '') + '>VPS Cloud 24/7</option>' +
+                '<option value="PHONE"' + (cur === 'PHONE' ? ' selected' : '') + '>Phone Worker Node</option>' +
+              '</select></td></tr>';
+          }).join('');
+          nodeMount.innerHTML =
+            '<div class="ap-conn-status-grid" style="margin-bottom:14px;">' + cardsHtml + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">' +
+              '<strong style="font-size:12.5px;color:var(--ap-text-heading);">Phân Bổ Máy Trạm Từng Luồng Chuyên Biệt</strong>' +
+              '<label style="font-size:12px;color:var(--ap-text-heading);display:flex;align-items:center;gap:6px;"><input type="checkbox" id="chkComputeAutoFailover"' + (cfg.autoFailover ? ' checked' : '') + ' onchange="CLIENT_COMPUTE_NODE_CFG.autoFailover=!!this.checked" /> Tự động chuyển dự phòng khi 1 trạm mất kết nối</label>' +
+            '</div>' +
+            '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Luồng thực thi</th><th>Máy trạm phụ trách</th></tr></thead><tbody>' + lanesHtml + '</tbody></table></div>';
+        }
+        if (cronMount) {
+          var fCycleEl = document.getElementById('selFilterCronCycle');
+          var fDeptEl = document.getElementById('selFilterCronDept');
+          var fUserEl = document.getElementById('inpFilterCronUser');
+          var fCycle = fCycleEl ? fCycleEl.value : 'ALL';
+          var fDept = fDeptEl ? fDeptEl.value : 'ALL';
+          var fUser = fUserEl ? normalizeVnSearch(fUserEl.value) : '';
+
+          var filtered = CLIENT_CRON_RULES_CACHE.filter(function (r) {
+            if (fCycle !== 'ALL' && (r.cycleType || 'DAILY') !== fCycle) return false;
+            if (fDept !== 'ALL' && r.deptId !== fDept) return false;
+            if (fUser && normalizeVnSearch((r.ownerUser || '') + ' ' + r.title).indexOf(fUser) === -1) return false;
+            return true;
+          });
+          var badge = document.getElementById('infraCronCountBadge');
+          if (badge) badge.textContent = filtered.length + '/' + CLIENT_CRON_RULES_CACHE.length + ' luồng Automation';
+
+          var rowsHtml = filtered.map(function (r) {
+            var dLbl = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(r.deptId) : r.deptId;
+            var cLbl = CLIENT_CRON_CYCLE_LABELS[r.cycleType || 'DAILY'] || r.cycleType;
+            return '<tr>' +
+              '<td><strong>' + escapeHtml(r.title) + '</strong><div style="font-size:11px;color:var(--ap-text-muted);">' + escapeHtml(r.id) + (r.lastRunAt ? (' &bull; Chạy gần nhất: ' + escapeHtml(r.lastRunAt)) : '') + '</div></td>' +
+              '<td>' + escapeHtml(dLbl) + '</td>' +
+              '<td>' + escapeHtml(r.ownerUser || 'Phụ trách phòng') + '</td>' +
+              '<td><span class="ap-status-chip progress">' + escapeHtml(cLbl) + '</span><div style="font-size:11px;margin-top:3px;">' + escapeHtml(r.schedule) + '</div></td>' +
+              '<td><span class="ap-status-chip done">' + escapeHtml(r.computeNode || 'GAS') + '</span></td>' +
+              '<td style="white-space:nowrap;">' +
+                '<button type="button" class="ap-page-btn" onclick="window.toggleAutomationCronUi(\'' + escapeHtml(r.id) + '\', ' + (!r.enabled) + ')">' + (r.enabled ? 'Đang bật' : 'Đang tắt') + '</button> ' +
+                '<button type="button" class="ap-page-btn" onclick="window.runAutomationRuleNowUi(\'' + escapeHtml(r.id) + '\')">Chạy ngay</button>' +
+              '</td>' +
+            '</tr>';
+          }).join('');
+
+          var toolbarHtml =
+            '<div class="ap-filter-toolbar" style="margin-bottom:10px;">' +
+              '<select id="selFilterCronCycle" class="ap-toolbar-select" onchange="window.renderInfraAutomationMatrixUi()">' +
+                '<option value="ALL"' + (fCycle === 'ALL' ? ' selected' : '') + '>Tất cả 6 chu kỳ</option>' +
+                '<option value="HOURLY"' + (fCycle === 'HOURLY' ? ' selected' : '') + '>1. Theo Giờ / Phút</option>' +
+                '<option value="SESSION"' + (fCycle === 'SESSION' ? ' selected' : '') + '>2. Theo Buổi (Sáng/Trưa/Chiều)</option>' +
+                '<option value="DAILY"' + (fCycle === 'DAILY' ? ' selected' : '') + '>3. Theo Ngày</option>' +
+                '<option value="WEEKLY"' + (fCycle === 'WEEKLY' ? ' selected' : '') + '>4. Theo Tuần</option>' +
+                '<option value="MONTHLY"' + (fCycle === 'MONTHLY' ? ' selected' : '') + '>5. Theo Tháng</option>' +
+                '<option value="QUARTERLY_YEARLY"' + (fCycle === 'QUARTERLY_YEARLY' ? ' selected' : '') + '>6. Theo Quý &amp; Năm</option>' +
+              '</select>' +
+              '<select id="selFilterCronDept" class="ap-toolbar-select" onchange="window.renderInfraAutomationMatrixUi()">' +
+                '<option value="ALL"' + (fDept === 'ALL' ? ' selected' : '') + '>Tất cả phòng ban</option>' +
+                '<option value="DEPT_CEO"' + (fDept === 'DEPT_CEO' ? ' selected' : '') + '>Ban Giám Đốc</option>' +
+                '<option value="DEPT_MKT"' + (fDept === 'DEPT_MKT' ? ' selected' : '') + '>TT - Marketing</option>' +
+                '<option value="DEPT_SALE"' + (fDept === 'DEPT_SALE' ? ' selected' : '') + '>Kinh Doanh &amp; CSKH</option>' +
+                '<option value="DEPT_TECH"' + (fDept === 'DEPT_TECH' ? ' selected' : '') + '>Kỹ Thuật &amp; Xưởng</option>' +
+                '<option value="DEPT_HR"' + (fDept === 'DEPT_HR' ? ' selected' : '') + '>HR - Đào Tạo</option>' +
+                '<option value="DEPT_INV"' + (fDept === 'DEPT_INV' ? ' selected' : '') + '>Kho &amp; Mua Hàng</option>' +
+                '<option value="DEPT_FIN"' + (fDept === 'DEPT_FIN' ? ' selected' : '') + '>Kế Toán &amp; Tài Chính</option>' +
+                '<option value="DEPT_OPS"' + (fDept === 'DEPT_OPS' ? ' selected' : '') + '>Bảo Vệ &amp; Ca Trực</option>' +
+                '<option value="SETTINGS"' + (fDept === 'SETTINGS' ? ' selected' : '') + '>Phòng Kỹ Thuật &amp; Cấu Hình</option>' +
+              '</select>' +
+              '<input id="inpFilterCronUser" class="ap-toolbar-input" value="' + escapeHtml(fUserEl ? fUserEl.value : '') + '" placeholder="Lọc theo tên luồng hoặc User phụ trách..." oninput="window.renderInfraAutomationMatrixUi()" />' +
+            '</div>' +
+            '<div class="ap-filter-toolbar" style="margin-bottom:12px;padding:10px;border:1px solid var(--ap-border-subtle);border-radius:10px;">' +
+              '<input id="inpInfraCronTitle" class="ap-toolbar-input" placeholder="Tên lịch hẹn Automation mới..." />' +
+              '<select id="selInfraCronDept" class="ap-toolbar-select"><option value="DEPT_CEO">Ban Giám Đốc</option><option value="DEPT_MKT">TT - Marketing</option><option value="DEPT_SALE">Kinh Doanh &amp; CSKH</option><option value="DEPT_TECH">Kỹ Thuật &amp; Xưởng</option><option value="DEPT_HR">HR - Đào Tạo</option><option value="DEPT_INV">Kho &amp; Mua Hàng</option><option value="DEPT_FIN">Kế Toán &amp; Tài Chính</option><option value="DEPT_OPS">Bảo Vệ &amp; Ca Trực</option><option value="SETTINGS">Kỹ Thuật &amp; Cấu Hình</option></select>' +
+              '<select id="selInfraCronCycle" class="ap-toolbar-select"><option value="HOURLY">Theo Giờ / Phút</option><option value="SESSION">Theo Buổi</option><option value="DAILY" selected>Theo Ngày</option><option value="WEEKLY">Theo Tuần</option><option value="MONTHLY">Theo Tháng</option><option value="QUARTERLY_YEARLY">Theo Quý / Năm</option></select>' +
+              '<select id="selInfraCronSlot" class="ap-toolbar-select"><option value="Mỗi 1 giờ">Mỗi 1 giờ</option><option value="Buổi sáng 07:45">Buổi sáng 07:45</option><option value="Buổi chiều 16:30">Buổi chiều 16:30</option><option value="Hàng ngày 08:00" selected>Hàng ngày 08:00</option><option value="Hàng ngày 19:00">Hàng ngày 19:00</option><option value="Thứ 6 18:00">Thứ 6 18:00</option><option value="Ngày 01 hàng tháng">Ngày 01 hàng tháng</option><option value="Cuối mỗi Quý">Cuối mỗi Quý</option></select>' +
+              '<select id="selInfraCronNode" class="ap-toolbar-select"><option value="LAPTOP_ROG">Laptop ROG</option><option value="VPS">VPS Cloud</option><option value="PHONE">Phone Node</option><option value="GAS">GAS Cloud</option></select>' +
+              '<button type="button" class="btn-primary-glow" onclick="window.addInfraAutomationRuleUi()">+ Hẹn Lịch Automation</button>' +
+            '</div>';
+
+          cronMount.innerHTML = toolbarHtml +
+            '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Luồng Automation</th><th>Phòng ban</th><th>User phụ trách</th><th>Chu kỳ &amp; Giờ hẹn</th><th>Máy trạm</th><th>Điều khiển</th></tr></thead><tbody>' +
+              (rowsHtml || '<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--ap-text-muted);">Không có luồng nào khớp bộ lọc.</td></tr>') +
+            '</tbody></table></div>';
+        }
+      };
+
+      window.switchComputeNodeUi = function (nodeKey) {
+        CLIENT_COMPUTE_NODE_CFG.activeGlobalNode = nodeKey;
+        var lks = Object.keys(CLIENT_COMPUTE_NODE_CFG.lanes);
+        for (var i = 0; i < lks.length; i++) CLIENT_COMPUTE_NODE_CFG.lanes[lks[i]] = nodeKey;
+        window.saveComputeNodeConfigUi();
+      };
+
+      window.setComputeLaneNodeUi = function (laneKey, nodeKey) {
+        CLIENT_COMPUTE_NODE_CFG.lanes[laneKey] = nodeKey;
+      };
+
+      window.saveComputeNodeConfigUi = function () {
+        try { localStorage.setItem('smeComputeNodeCfgV1', JSON.stringify(CLIENT_COMPUTE_NODE_CFG)); } catch (e) {}
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) { showPublishToast((res && res.message) || 'Đã lưu cấu hình máy trạm.', 'success'); })
+            .saveComputeNodeConfig(CLIENT_COMPUTE_NODE_CFG, AppStore.state.currentUser);
+        } else {
+          showPublishToast('Đã chuyển máy trạm thực thi sang: ' + CLIENT_COMPUTE_NODE_CFG.activeGlobalNode, 'success');
+        }
+        window.renderInfraAutomationMatrixUi();
+      };
+
+      window.addInfraAutomationRuleUi = function () {
+        var titleEl = document.getElementById('inpInfraCronTitle');
+        var deptEl = document.getElementById('selInfraCronDept');
+        var cycEl = document.getElementById('selInfraCronCycle');
+        var slotEl = document.getElementById('selInfraCronSlot');
+        var nodeEl = document.getElementById('selInfraCronNode');
+        var title = (titleEl ? titleEl.value : '').trim();
+        if (!title) { showPublishToast('Vui lòng nhập tên lịch hẹn Automation.', 'warning'); return; }
+        var u = (AppStore.state && AppStore.state.currentUser) || {};
+        var payload = {
+          id: 'CRON-' + String(Date.now()).slice(-5),
+          title: title,
+          deptId: deptEl ? deptEl.value : 'DEPT_CEO',
+          ownerUser: u.fullName || u.username || 'Quản lý',
+          cycleType: cycEl ? cycEl.value : 'DAILY',
+          schedule: slotEl ? slotEl.value : 'Hàng ngày 08:00',
+          computeNode: nodeEl ? nodeEl.value : 'LAPTOP_ROG',
+          actionType: 'CUSTOM_SCHEDULE',
+          enabled: true
+        };
+        CLIENT_CRON_RULES_CACHE.unshift(payload);
+        if (titleEl) titleEl.value = '';
+        if (typeof google !== 'undefined' && google.script && google.script.run && u.sessionToken) {
+          google.script.run.saveAutomationCronRule(payload, u);
+        }
+        window.renderInfraAutomationMatrixUi();
+        showPublishToast('Đã hẹn lịch Automation: ' + title, 'success');
+      };
+
+      window.runAutomationRuleNowUi = function (ruleId) {
+        var nowStr = new Date().toLocaleTimeString('vi-VN') + ' ' + new Date().toLocaleDateString('vi-VN');
+        var hit = null;
+        for (var i = 0; i < CLIENT_CRON_RULES_CACHE.length; i++) {
+          if (CLIENT_CRON_RULES_CACHE[i].id === ruleId) {
+            CLIENT_CRON_RULES_CACHE[i].lastRunAt = nowStr;
+            hit = CLIENT_CRON_RULES_CACHE[i];
+            break;
+          }
+        }
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) { showPublishToast((res && res.message) || 'Đã chạy lịch ngay!', 'success'); })
+            .runAutomationRuleNow(ruleId, AppStore.state.currentUser);
+        } else {
+          showPublishToast('Đã chạy tức thì: ' + (hit ? hit.title : ruleId) + ' @ ' + (hit ? hit.computeNode : 'GAS'), 'success');
+        }
+        window.renderInfraAutomationMatrixUi();
+      };
+
+      window.exportModuleHandoffUi = function (moduleId) {
+        var enabledCnt = CLIENT_CRON_RULES_CACHE.filter(function (r) { return r.enabled; }).length;
+        var msg = '[HANDOFF ' + moduleId + '] Template: ' + CLIENT_TENANT_VERTICAL_CFG.templateId + ' | Automation bật: ' + enabledCnt + '/' + CLIENT_CRON_RULES_CACHE.length + ' | Máy trạm: ' + CLIENT_COMPUTE_NODE_CFG.activeGlobalNode;
+        var fb = document.getElementById('coreBypassTestFeedback');
+        if (fb) { fb.textContent = msg; fb.classList.add('active'); }
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok && fb) { fb.textContent = res.markdownSummary; fb.classList.add('active'); }
+            })
+            .getModuleHandoffPackage(moduleId, AppStore.state.currentUser);
+        }
+        showPublishToast('Đã xuất gói Handoff cho ' + moduleId, 'success');
+      };
+
+      // =========================================================================
+      // 17. BGĐ MÔ PHỎNG VỐN + KPI WATERFALL 4 TẦNG + SMS/ZNS ZERO BLIND (PHA 3)
+      // =========================================================================
+      var CLIENT_CAP_SIM_STATE = {
+        projectType: 'BRANCH_NEW',
+        title: 'Mở Chi Nhánh Mới Quận 6 (Chuẩn SOP-DH-001)',
+        depositAndRenovation: 350000000,
+        initialInventory: 180000000,
+        workingCapitalReserve: 150000000,
+        monthlyFixedOpex: 145000000,
+        expectedMonthlyRev: 650000000,
+        equipmentItems: [
+          { name: 'Cầu nâng / Khoang chuẩn', qty: 2, unitPrice: 85000000 },
+          { name: 'Máy đánh bóng, hơi, hút bụi công nghiệp', qty: 1, unitPrice: 65000000 },
+          { name: 'Hệ thống đèn showroom & PCCC', qty: 1, unitPrice: 45000000 }
+        ],
+        lastResult: null,
+        llmMessages: []
+      };
+
+      var CLIENT_WATERFALL_KPI_LIST = [
+        { id: 'KPI-MKT-SEO', deptId: 'DEPT_MKT', domain: 'SEO', ownerUser: 'Trưởng nhóm SEO', title: 'Traffic tự nhiên & Từ khóa Top 3', formula: '(Lượt truy cập SEO + Lead hữu cơ) / Mục tiêu tháng', target: '50 Lead SEO', actual: 46, unit: 'Lead', weight: 20, sopRef: 'SOP-MK-001', linkedOutputTo: 'Kinh doanh & CSKH (MQL)', enabled: true },
+        { id: 'KPI-MKT-CONTENT', deptId: 'DEPT_MKT', domain: 'Content MKT', ownerUser: 'Chuyên viên Content & Video', title: 'Sản lượng Video/Bài chuẩn SOP-MK-003', formula: 'Số bài/video đạt QC / Kế hoạch tháng', target: '24 sản phẩm', actual: 22, unit: 'Bài/Clip', weight: 20, sopRef: 'SOP-MK-003', linkedOutputTo: 'TT - Marketing (Brand & Ads)', enabled: true },
+        { id: 'KPI-MKT-BRAND', deptId: 'DEPT_MKT', domain: 'Brand', ownerUser: 'GĐ TT&MKT', title: 'Độ phủ thương hiệu & Review 5 sao', formula: 'Review 5 sao xác thực + Tìm kiếm thương hiệu', target: '35 review', actual: 33, unit: 'Review', weight: 15, sopRef: 'SOP-MK-002', linkedOutputTo: 'Kinh doanh & CSKH (Chốt lịch)', enabled: true },
+        { id: 'KPI-MKT-ADS', deptId: 'DEPT_MKT', domain: 'Paid Ads', ownerUser: 'Chuyên viên Ads', title: 'ROAS & CPL trong hạn mức 13% DT', formula: 'Doanh thu quy đổi / Chi phí Ads (<= 13% DT)', target: 'ROAS >= 4.5x', actual: 4.8, unit: 'x', weight: 25, sopRef: 'SOP-MK-001', linkedOutputTo: 'Kinh doanh & CSKH (Inbox Lead)', enabled: true },
+        { id: 'KPI-MKT-REMKT', deptId: 'DEPT_MKT', domain: 'CRM/Remarketing', ownerUser: 'Chuyên viên CRM', title: 'Tỷ lệ khách cũ quay lại qua SMS/ZNS', formula: 'Đơn quay lại từ ZNS-SMS / Tổng tệp gửi', target: '14%', actual: 12.6, unit: '%', weight: 20, sopRef: 'SOP-MK-002', linkedOutputTo: 'Bộ phận Thực thi (Lịch hẹn tái mua)', enabled: true },
+        { id: 'KPI-SALE-SLA', deptId: 'DEPT_SALE', domain: 'Tư vấn & SLA', ownerUser: 'Tư vấn viên / Sale', title: 'Phản hồi Lead <= 15p & Chốt lịch', formula: 'Lead gọi <= 15p / Tổng Lead từ TT - Marketing', target: '95% đúng SLA', actual: 91, unit: '%', weight: 50, sopRef: 'SOP-MK-001', linkedOutputTo: 'Bộ phận Thực thi (Lệnh thực thi)', enabled: true },
+        { id: 'KPI-SALE-UPSELL', deptId: 'DEPT_SALE', domain: 'Chốt đơn & CSKH', ownerUser: 'Trưởng nhóm Tư vấn', title: 'Giá trị đơn trung bình (AOV) & CSAT', formula: 'Tổng DT đơn chốt / Số lượt phục vụ', target: '4.8 triệu/đơn', actual: 4.6, unit: 'Tr.đ', weight: 50, sopRef: 'SOP-DV-001', linkedOutputTo: 'Kế toán & Tài chính (Doanh thu thực)', enabled: true },
+        { id: 'KPI-TECH-QC', deptId: 'DEPT_TECH', domain: 'Thực thi & QC', ownerUser: 'Quản lý vận hành / Chuyên viên', title: 'Đạt QC lần đầu & Giao đúng hẹn', formula: 'Lệnh đạt kiểm định lần 1 / Tổng lệnh thực thi', target: '98%', actual: 96, unit: '%', weight: 60, sopRef: 'SOP-DV-001', linkedOutputTo: 'CSKH (CSAT) & Cổng bàn giao', enabled: true },
+        { id: 'KPI-TECH-BOM', deptId: 'DEPT_TECH', domain: 'Định mức vật tư', ownerUser: 'Quản lý vận hành', title: 'Tuân thủ định mức vật tư chuẩn (BOM)', formula: 'Vật tư xuất thực / Định mức BOM chuẩn', target: '<= 105%', actual: 102, unit: '%', weight: 40, sopRef: 'SOP-BS-001', linkedOutputTo: 'Kho & Mua hàng (Tồn kho chuẩn)', enabled: true },
+        { id: 'KPI-INV-STOCK', deptId: 'DEPT_INV', domain: 'Kho & Bán sỉ', ownerUser: 'Thủ kho / Bán sỉ', title: 'Độ lệch kiểm kê <= 10% & 0 đứt hàng', formula: 'Mã lệch <= 10% / Tổng mã hàng quản lý', target: '100%', actual: 97, unit: '%', weight: 100, sopRef: 'SOP-BS-001', linkedOutputTo: 'Bộ phận Thực thi (Vật tư sẵn sàng)', enabled: true },
+        { id: 'KPI-FIN-937', deptId: 'DEPT_FIN', domain: 'Kiểm soát 93/7', ownerUser: 'Kế toán trưởng', title: 'Chi phí trong hạn mức 93% & Khóa sổ', formula: 'Số phòng chi <= hạn mức / Tổng số phòng', target: '100%', actual: 95, unit: '%', weight: 100, sopRef: 'SOP-KT-001', linkedOutputTo: 'Ban Giám Đốc (LNST 7%)', enabled: true },
+        { id: 'KPI-HR-QOL', deptId: 'DEPT_HR', domain: 'Nhân sự & Đào tạo', ownerUser: 'Trưởng phòng HR', title: 'Giữ chân nhân sự, Thăng bậc & QoL', formula: 'Điểm QoL trung bình & % đạt bậc năng lực', target: '>= 82 điểm', actual: 84, unit: 'Điểm', weight: 100, sopRef: 'SOP-NS-001', linkedOutputTo: 'Toàn bộ các phòng ban', enabled: true },
+        { id: 'KPI-OPS-GATE', deptId: 'DEPT_OPS', domain: 'Tiếp nhận & 5S', ownerUser: 'Ca trực tiếp nhận', title: 'Check-in 10s & 0 sai lệch bàn giao', formula: 'Lượt qua cổng đúng chuẩn / Tổng lượt', target: '100%', actual: 99, unit: '%', weight: 100, sopRef: 'SOP-DV-003', linkedOutputTo: 'Kế toán & Tài chính (Chống thất thoát)', enabled: true },
+        { id: 'KPI-SYS-UPTIME', deptId: 'SETTINGS', domain: 'Hạ tầng & Automation', ownerUser: 'Kỹ thuật hệ thống', title: 'Uptime Automation/CSKH & SLA xử lý', formula: 'Tỷ lệ chạy thành công 32 luồng tự động & trực 8s', target: '>= 99%', actual: 99.4, unit: '%', weight: 100, sopRef: 'SOP-AI-001', linkedOutputTo: 'Toàn công ty (Thần kinh số)', enabled: true }
+      ];
+
+      var CLIENT_REMKT_STATE = {
+        campaignId: 'CMP-REMKT-60D',
+        name: 'Nhắc Khách Bảo Dưỡng 60 Ngày (ZNS Ưu Tiên + SMS Dự Phòng)',
+        triggerRule: 'Sau hoàn thành đơn 60 ngày',
+        delayRule: 'Chờ 2 giờ • Tự dừng nếu khách đã đặt lịch',
+        uidCount: 85,
+        phoneZnsCount: 40,
+        smsCount: 15,
+        budgetCapVnd: 100000,
+        lastReport: null,
+        lastAnalysis: null,
+        history: []
+      };
+
+      function formatVndShort(val) {
+        return Number(val || 0).toLocaleString('vi-VN') + ' đ';
+      }
+
+      window.initCeoPha3Cards = function () {
+        window.renderCeoCapitalSimUi();
+        window.renderWaterfallKpiUi();
+      };
+
+      window.renderCeoCapitalSimUi = function () {
+        var mount = document.getElementById('apCeoCapitalSimMount');
+        if (!mount) return;
+        var st = CLIENT_CAP_SIM_STATE;
+        var equipTotal = st.equipmentItems.reduce(function (s, x) { return s + Number(x.qty || 0) * Number(x.unitPrice || 0); }, 0);
+        var totalCapex = Number(st.depositAndRenovation || 0) + equipTotal + Number(st.initialInventory || 0) + Number(st.workingCapitalReserve || 0);
+        var contribMargin = 0.35;
+        var breakEven = Math.round(Number(st.monthlyFixedOpex || 0) / contribMargin);
+        var simRes = st.lastResult || {
+          totalCapex: totalCapex,
+          breakEven: breakEven,
+          scenarios: [
+            { label: 'Thận trọng (75%)', rev: Math.round(st.expectedMonthlyRev * 0.75), net: Math.round(st.expectedMonthlyRev * 0.75 * contribMargin - st.monthlyFixedOpex) },
+            { label: 'Cơ sở (100%)', rev: st.expectedMonthlyRev, net: Math.round(st.expectedMonthlyRev * contribMargin - st.monthlyFixedOpex) },
+            { label: 'Tích cực (125%)', rev: Math.round(st.expectedMonthlyRev * 1.25), net: Math.round(st.expectedMonthlyRev * 1.25 * contribMargin - st.monthlyFixedOpex) }
+          ]
+        };
+
+        var equipRows = st.equipmentItems.map(function (it, idx) {
+          return '<tr>' +
+            '<td>' + escapeHtml(it.name) + '</td>' +
+            '<td class="ap-mono-cell">' + it.qty + '</td>' +
+            '<td class="ap-mono-cell">' + formatVndShort(it.unitPrice) + '</td>' +
+            '<td class="ap-mono-cell"><strong>' + formatVndShort(Number(it.qty) * Number(it.unitPrice)) + '</strong></td>' +
+            '<td><button type="button" class="ap-page-btn" onclick="window.removeCapSimEquipUi(' + idx + ')">Xóa</button></td>' +
+          '</tr>';
+        }).join('');
+
+        var scRows = (simRes.scenarios || []).map(function (sc) {
+          var netVal = sc.net !== undefined ? Number(sc.net) : Number(sc.monthlyNetProfit || 0);
+          var payback = netVal > 0 ? (Math.ceil(totalCapex / netVal) + ' tháng') : 'Chưa hòa vốn';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(sc.label) + '</strong></td>' +
+            '<td class="ap-mono-cell">' + formatVndShort(sc.rev || sc.monthlyRevenue) + '</td>' +
+            '<td class="ap-mono-cell" style="color:' + (netVal > 0 ? '#10B981' : '#EF4444') + ';"><strong>' + formatVndShort(netVal) + '</strong></td>' +
+            '<td class="ap-mono-cell">' + payback + '</td>' +
+          '</tr>';
+        }).join('');
+
+        var chatHtml = (st.llmMessages || []).map(function (m) {
+          return '<div class="ap-chat-msg ' + (m.sender === 'user' ? 'user' : 'bot') + '">' + escapeHtml(m.text) + '</div>';
+        }).join('') || '<div class="ap-chat-msg bot">Bấm "Chạy Mô Phỏng Vốn" hoặc hỏi trợ lý tài chính BGĐ về điểm hòa vốn, rủi ro chi phí và lộ trình giải ngân theo SOP-DH-001.</div>';
+
+        mount.innerHTML =
+          '<div class="ap-ops-review-grid" style="margin-bottom:12px;">' +
+            '<div class="ap-ops-box">' +
+              '<label class="ap-field-label" for="selCapSimType">Loại nhu cầu đầu tư vốn</label>' +
+              '<select id="selCapSimType" class="ap-slot-input" onchange="window.applyCapSimPresetUi(this.value)">' +
+                '<option value="BRANCH_NEW"' + (st.projectType === 'BRANCH_NEW' ? ' selected' : '') + '>1. Mở chi nhánh mới (SOP-DH-001)</option>' +
+                '<option value="EXPAND_ROOM"' + (st.projectType === 'EXPAND_ROOM' ? ' selected' : '') + '>2. Mở rộng phòng / thêm khoang dịch vụ</option>' +
+                '<option value="IMPORT_STOCK"' + (st.projectType === 'IMPORT_STOCK' ? ' selected' : '') + '>3. Nhập lô hàng / đầu tư thiết bị mới</option>' +
+              '</select>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">' +
+                '<div><label class="ap-field-label" for="inpCapDepReno">Mặt bằng &amp; Cải tạo (đ)</label><input id="inpCapDepReno" type="number" class="ap-slot-input" value="' + st.depositAndRenovation + '" /></div>' +
+                '<div><label class="ap-field-label" for="inpCapInvInit">Tồn kho đầu kỳ (đ)</label><input id="inpCapInvInit" type="number" class="ap-slot-input" value="' + st.initialInventory + '" /></div>' +
+                '<div><label class="ap-field-label" for="inpCapOpex">Chi phí cố định/tháng (đ)</label><input id="inpCapOpex" type="number" class="ap-slot-input" value="' + st.monthlyFixedOpex + '" /></div>' +
+                '<div><label class="ap-field-label" for="inpCapExpRev">Doanh thu mục tiêu/tháng (đ)</label><input id="inpCapExpRev" type="number" class="ap-slot-input" value="' + st.expectedMonthlyRev + '" /></div>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">' +
+                '<input id="inpCapEquipName" class="ap-toolbar-input" style="flex:2;min-width:120px;" placeholder="Tên tool / thiết bị..." />' +
+                '<input id="inpCapEquipPrice" type="number" class="ap-toolbar-input" style="flex:1;min-width:95px;" placeholder="Đơn giá (đ)" />' +
+                '<button type="button" class="btn-dark-glass" onclick="window.addCapSimEquipUi()">+ Thêm Thiết Bị</button>' +
+                '<button type="button" class="btn-primary-glow" onclick="window.runCapSimUi()">Chạy Mô Phỏng Vốn</button>' +
+              '</div>' +
+              '<div class="ap-table-wrap" style="margin-top:8px;"><table class="ap-matrix-table"><thead><tr><th>Tool / Thiết bị</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th><th></th></tr></thead><tbody>' + equipRows + '</tbody></table></div>' +
+            '</div>' +
+            '<div class="ap-ops-box">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">' +
+                '<strong style="font-size:12.5px;color:var(--ap-text-heading);">Kết Quả Tài Chính (Thác 93/7)</strong>' +
+                '<span class="ap-status-chip done">Tổng CAPEX: ' + formatVndShort(totalCapex) + ' | Hòa vốn: ' + formatVndShort(breakEven) + '/th</span>' +
+              '</div>' +
+              '<div class="ap-table-wrap" style="margin-bottom:10px;"><table class="ap-matrix-table"><thead><tr><th>Kịch bản</th><th>Doanh thu/th</th><th>Lợi nhuận ròng/th</th><th>Hoàn vốn</th></tr></thead><tbody>' + scRows + '</tbody></table></div>' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ap-text-heading);margin-bottom:6px;">Hỏi Đáp LLM Phân Tích Đầu Tư BGĐ</div>' +
+              '<div style="max-height:140px;overflow-y:auto;padding:8px;border:1px solid var(--ap-border-subtle);border-radius:8px;margin-bottom:8px;" id="ceoCapSimChatLog">' + chatHtml + '</div>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<input id="inpCapSimLlmPrompt" class="ap-slot-input" style="flex:1;" placeholder="Hỏi LLM về rủi ro, điểm hòa vốn, phương án cắt giảm vốn..." onkeydown="if(event.key===\'Enter\')window.askCapSimLlmUi()" />' +
+                '<button type="button" class="btn-dark-glass" onclick="window.askCapSimLlmUi()">Hỏi LLM</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      };
+
+      window.applyCapSimPresetUi = function (typeKey) {
+        CLIENT_CAP_SIM_STATE.projectType = typeKey;
+        if (typeKey === 'EXPAND_ROOM') {
+          CLIENT_CAP_SIM_STATE.title = 'Mở Rộng Phòng & Thêm 2 Khoang Dịch Vụ';
+          CLIENT_CAP_SIM_STATE.depositAndRenovation = 160000000;
+          CLIENT_CAP_SIM_STATE.initialInventory = 90000000;
+          CLIENT_CAP_SIM_STATE.monthlyFixedOpex = 65000000;
+          CLIENT_CAP_SIM_STATE.expectedMonthlyRev = 320000000;
+        } else if (typeKey === 'IMPORT_STOCK') {
+          CLIENT_CAP_SIM_STATE.title = 'Nhập Lô Hàng & Thiết Bị Phân Phối';
+          CLIENT_CAP_SIM_STATE.depositAndRenovation = 20000000;
+          CLIENT_CAP_SIM_STATE.initialInventory = 420000000;
+          CLIENT_CAP_SIM_STATE.monthlyFixedOpex = 35000000;
+          CLIENT_CAP_SIM_STATE.expectedMonthlyRev = 260000000;
+        } else {
+          CLIENT_CAP_SIM_STATE.title = 'Mở Chi Nhánh Mới Quận 6 (Chuẩn SOP-DH-001)';
+          CLIENT_CAP_SIM_STATE.depositAndRenovation = 350000000;
+          CLIENT_CAP_SIM_STATE.initialInventory = 180000000;
+          CLIENT_CAP_SIM_STATE.monthlyFixedOpex = 145000000;
+          CLIENT_CAP_SIM_STATE.expectedMonthlyRev = 650000000;
+        }
+        window.renderCeoCapitalSimUi();
+      };
+
+      window.addCapSimEquipUi = function () {
+        var nEl = document.getElementById('inpCapEquipName');
+        var pEl = document.getElementById('inpCapEquipPrice');
+        var name = (nEl ? nEl.value : '').trim();
+        var price = Number(pEl ? pEl.value : 0);
+        if (!name || price <= 0) { showPublishToast('Nhập tên thiết bị và đơn giá hợp lệ.', 'warning'); return; }
+        CLIENT_CAP_SIM_STATE.equipmentItems.push({ name: name, qty: 1, unitPrice: price });
+        window.renderCeoCapitalSimUi();
+      };
+
+      window.removeCapSimEquipUi = function (idx) {
+        CLIENT_CAP_SIM_STATE.equipmentItems.splice(idx, 1);
+        window.renderCeoCapitalSimUi();
+      };
+
+      window.runCapSimUi = function () {
+        var depEl = document.getElementById('inpCapDepReno');
+        var invEl = document.getElementById('inpCapInvInit');
+        var opexEl = document.getElementById('inpCapOpex');
+        var revEl = document.getElementById('inpCapExpRev');
+        if (depEl) CLIENT_CAP_SIM_STATE.depositAndRenovation = Number(depEl.value || 0);
+        if (invEl) CLIENT_CAP_SIM_STATE.initialInventory = Number(invEl.value || 0);
+        if (opexEl) CLIENT_CAP_SIM_STATE.monthlyFixedOpex = Number(opexEl.value || 0);
+        if (revEl) CLIENT_CAP_SIM_STATE.expectedMonthlyRev = Number(revEl.value || 0);
+
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                CLIENT_CAP_SIM_STATE.lastResult = res;
+                window.renderCeoCapitalSimUi();
+                showPublishToast('Đã chạy mô phỏng đầu tư vốn: ' + res.title, 'success');
+              }
+            })
+            .runCapitalInvestmentSimulation(CLIENT_CAP_SIM_STATE, AppStore.state.currentUser);
+        } else {
+          window.renderCeoCapitalSimUi();
+          showPublishToast('Đã tính xong 3 kịch bản đầu tư vốn & điểm hòa vốn!', 'success');
+        }
+      };
+
+      window.askCapSimLlmUi = function () {
+        var inp = document.getElementById('inpCapSimLlmPrompt');
+        var q = (inp ? inp.value : '').trim() || 'Phân tích điểm hòa vốn và rủi ro phương án đầu tư này';
+        if (inp) inp.value = '';
+        CLIENT_CAP_SIM_STATE.llmMessages.push({ sender: 'user', text: q });
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              CLIENT_CAP_SIM_STATE.llmMessages.push({ sender: 'bot', text: (res && res.reply) || 'Đã phân tích xong phương án vốn.' });
+              window.renderCeoCapitalSimUi();
+            })
+            .askCapitalSimulatorLlm(CLIENT_CAP_SIM_STATE, q, AppStore.state.currentUser);
+        } else {
+          var equipTotal = CLIENT_CAP_SIM_STATE.equipmentItems.reduce(function (s, x) { return s + Number(x.qty || 0) * Number(x.unitPrice || 0); }, 0);
+          var capex = Number(CLIENT_CAP_SIM_STATE.depositAndRenovation || 0) + equipTotal + Number(CLIENT_CAP_SIM_STATE.initialInventory || 0) + Number(CLIENT_CAP_SIM_STATE.workingCapitalReserve || 0);
+          var be = Math.round(Number(CLIENT_CAP_SIM_STATE.monthlyFixedOpex || 0) / 0.35);
+          CLIENT_CAP_SIM_STATE.llmMessages.push({
+            sender: 'bot',
+            text: 'Nhận định LLM BGĐ: Tổng CAPEX ' + formatVndShort(capex) + ', điểm hòa vốn ' + formatVndShort(be) + '/tháng. Nên chia 2 đợt giải ngân thiết bị và giữ quỹ dự phòng >= 3 tháng OPEX theo SOP-KT-001.'
+          });
+          window.renderCeoCapitalSimUi();
+        }
+      };
+
+      window.renderWaterfallKpiUi = function () {
+        var mount = document.getElementById('apWaterfallKpiMount');
+        if (!mount) return;
+        var fDeptEl = document.getElementById('selWfFilterDept');
+        var fUserEl = document.getElementById('inpWfFilterUser');
+        var fDept = fDeptEl ? fDeptEl.value : 'ALL';
+        var fUser = fUserEl ? normalizeVnSearch(fUserEl.value) : '';
+
+        var filtered = CLIENT_WATERFALL_KPI_LIST.filter(function (k) {
+          if (fDept !== 'ALL' && k.deptId !== fDept) return false;
+          if (fUser && normalizeVnSearch(k.ownerUser + ' ' + k.domain + ' ' + k.title).indexOf(fUser) === -1) return false;
+          return true;
+        });
+
+        var rowsHtml = filtered.map(function (k) {
+          var modState = (CLIENT_MODULE_MODES_CFG[k.deptId] && CLIENT_MODULE_MODES_CFG[k.deptId].mode) || 'INTERNAL';
+          var isBypass = (modState === 'BYPASS');
+          var deptLbl = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(k.deptId) : k.deptId;
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(deptLbl) + '</strong><div style="font-size:11px;color:var(--ap-accent);">' + escapeHtml(k.domain) + ' &bull; ' + escapeHtml(k.sopRef) + '</div></td>' +
+            '<td>' + escapeHtml(k.ownerUser) + '</td>' +
+            '<td><strong>' + escapeHtml(k.title) + '</strong><div style="font-size:11px;color:var(--ap-text-muted);">Công thức: ' + escapeHtml(k.formula) + '</div></td>' +
+            '<td class="ap-mono-cell">' + escapeHtml(String(k.actual)) + ' / ' + escapeHtml(k.target) + ' (' + k.weight + '%)</td>' +
+            '<td style="font-size:11.5px;">&rarr; ' + escapeHtml(k.linkedOutputTo) + '</td>' +
+            '<td>' + (isBypass ? '<span class="ap-status-chip progress">Tạm bỏ qua (Bypass)</span>' : ('<button type="button" class="ap-page-btn" onclick="window.toggleWaterfallKpiUi(\'' + escapeHtml(k.id) + '\')">' + (k.enabled ? 'Đang bật (Tắt)' : 'Đang tắt (Bật)') + '</button>')) + '</td>' +
+          '</tr>';
+        }).join('');
+
+        mount.innerHTML =
+          '<div class="ap-filter-toolbar" style="margin-bottom:10px;">' +
+            '<select id="selWfFilterDept" class="ap-toolbar-select" onchange="window.renderWaterfallKpiUi()">' +
+              '<option value="ALL"' + (fDept === 'ALL' ? ' selected' : '') + '>Tất cả phòng ban (Thác 12 tỷ · 93/7)</option>' +
+              '<option value="DEPT_MKT"' + (fDept === 'DEPT_MKT' ? ' selected' : '') + '>TT - MKT (5 mảng: SEO/Content/Brand/Ads/Remkt)</option>' +
+              '<option value="DEPT_SALE"' + (fDept === 'DEPT_SALE' ? ' selected' : '') + '>Kinh Doanh &amp; CSKH</option>' +
+              '<option value="DEPT_TECH"' + (fDept === 'DEPT_TECH' ? ' selected' : '') + '>Kỹ Thuật &amp; Xưởng</option>' +
+              '<option value="DEPT_INV"' + (fDept === 'DEPT_INV' ? ' selected' : '') + '>Kho &amp; Mua Hàng</option>' +
+              '<option value="DEPT_FIN"' + (fDept === 'DEPT_FIN' ? ' selected' : '') + '>Kế Toán &amp; Tài Chính</option>' +
+              '<option value="DEPT_HR"' + (fDept === 'DEPT_HR' ? ' selected' : '') + '>HR - Đào Tạo</option>' +
+              '<option value="DEPT_OPS"' + (fDept === 'DEPT_OPS' ? ' selected' : '') + '>Bảo Vệ &amp; Ca Trực</option>' +
+              '<option value="SETTINGS"' + (fDept === 'SETTINGS' ? ' selected' : '') + '>Phòng Kỹ Thuật &amp; Cấu Hình</option>' +
+            '</select>' +
+            '<input id="inpWfFilterUser" class="ap-toolbar-input" value="' + escapeHtml(fUserEl ? fUserEl.value : '') + '" placeholder="Lọc theo User phụ trách hoặc mảng chuyên môn..." oninput="window.renderWaterfallKpiUi()" />' +
+            '<button type="button" class="btn-dark-glass" onclick="window.exportModuleHandoffUi(\'WATERFALL_KPI\')">Xuất Handoff KPI</button>' +
+          '</div>' +
+          '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Phòng &amp; Mảng</th><th>User phụ trách</th><th>Chỉ số &amp; Công thức</th><th>Thực đạt / Target</th><th>Liên kết Input &rarr; Output</th><th>Bật/Tắt</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+      };
+
+      window.toggleWaterfallKpiUi = function (kpiId) {
+        var nextState = true;
+        for (var i = 0; i < CLIENT_WATERFALL_KPI_LIST.length; i++) {
+          if (CLIENT_WATERFALL_KPI_LIST[i].id === kpiId) {
+            CLIENT_WATERFALL_KPI_LIST[i].enabled = !CLIENT_WATERFALL_KPI_LIST[i].enabled;
+            nextState = CLIENT_WATERFALL_KPI_LIST[i].enabled;
+            break;
+          }
+        }
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run.saveWaterfallKpiToggle(kpiId, nextState, AppStore.state.currentUser);
+        }
+        window.renderWaterfallKpiUi();
+        showPublishToast('Đã cập nhật trạng thái KPI ' + kpiId, 'success');
+      };
+
+      window.renderMktRemarketingHubUi = function () {
+        var mount = document.getElementById('apMktRemarketingHubMount');
+        if (!mount) return;
+        var st = CLIENT_REMKT_STATE;
+        var preCost = Number(st.uidCount || 0) * 290 + Number(st.phoneZnsCount || 0) * 350 + Number(st.smsCount || 0) * 680;
+        var overBudget = Number(st.budgetCapVnd || 0) > 0 && preCost > Number(st.budgetCapVnd);
+        var rep = st.lastReport;
+        var ana = st.lastAnalysis;
+
+        var reportHtml = rep ? (
+          '<div class="ap-silent-item" style="margin-bottom:8px;">' +
+            '<div>' +
+              '<strong style="color:var(--ap-text-heading);">Báo cáo Đầu–Cuối: ' + escapeHtml(rep.name) + '</strong>' +
+              '<div style="font-size:11.5px;color:var(--ap-text-muted);">Gửi: ' + rep.sent + ' | Thành công: ' + rep.delivered + ' | Lỗi: ' + rep.failed + ' | Click: ' + rep.clicks + ' | Đặt lịch: ' + rep.bookings + '</div>' +
+              '<div style="font-size:12px;color:#10B981;font-weight:700;">Chi phí thực: ' + formatVndShort(rep.actualCostVnd) + ' &rarr; Doanh thu quy đổi: ' + formatVndShort(rep.revenueVnd) + ' (ROAS ' + rep.roas + 'x | ROI ' + rep.netRoiPct + '%)</div>' +
+            '</div>' +
+            '<button type="button" class="btn-primary-glow" onclick="window.analyzeRemktCampaignLlmUi()">Gọi LLM Phân Tích &amp; Tự Học</button>' +
+          '</div>'
+        ) : '<div style="font-size:12px;color:var(--ap-text-muted);margin-bottom:8px;">Chưa có dữ liệu chạy chiến dịch. Bấm "Chạy Thử &amp; Đo ROI Đầu–Cuối" để kiểm tra luồng trước khi gửi thật.</div>';
+
+        var anaHtml = ana ? (
+          '<div class="ap-ops-box" style="margin-top:8px;">' +
+            '<strong style="font-size:12.5px;color:var(--ap-accent);">LLM Phân Tích Chỉ Số &amp; Đề Xuất Tự Nâng Cấp (Lịch sử: ' + st.history.length + ' lần)</strong>' +
+            '<p style="font-size:12px;margin:6px 0;color:var(--ap-text-heading);">' + escapeHtml(ana.summary) + '</p>' +
+            '<div style="font-size:12px;margin-bottom:8px;"><strong>Đề xuất Humanizer v2.8:</strong> ' + escapeHtml(ana.humanizerUpgradeProposal) + '</div>' +
+            '<div style="font-size:11.5px;margin-bottom:8px;"><strong>Giới hạn kỹ thuật tự đẩy đúng người phụ trách:</strong> ' +
+              (ana.technicalLimitations || []).map(function (tl) {
+                var ownerLbl = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(tl.ownerDept) : tl.ownerDept;
+                return '<div class="ap-silent-item" style="margin-top:4px;"><span>[' + escapeHtml(ownerLbl) + '] ' + escapeHtml(tl.title) + '</span><span class="ap-status-chip warn">' + escapeHtml(tl.priority) + '</span></div>';
+              }).join('') +
+            '</div>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn-primary-glow" onclick="window.approveRemktUpgradeUi(true)">Duyệt Nâng Cấp Luồng</button>' +
+              '<button type="button" class="btn-dark-glass" onclick="window.approveRemktUpgradeUi(false)">Giữ Bản Cũ (Rollback)</button>' +
+            '</div>' +
+          '</div>'
+        ) : '';
+
+        mount.innerHTML =
+          '<div class="ap-ops-review-grid">' +
+            '<div class="ap-ops-box">' +
+              '<label class="ap-field-label" for="inpRemktName">1. Kịch bản Automation (Học Getfly + CNV Flow Builder)</label>' +
+              '<input id="inpRemktName" class="ap-slot-input" value="' + escapeHtml(st.name) + '" />' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">' +
+                '<div><label class="ap-field-label" for="inpRemktTrigger">Trigger kích hoạt</label><input id="inpRemktTrigger" class="ap-slot-input" value="' + escapeHtml(st.triggerRule) + '" /></div>' +
+                '<div><label class="ap-field-label" for="inpRemktDelay">Delay &amp; Anti-Spam</label><input id="inpRemktDelay" class="ap-slot-input" value="' + escapeHtml(st.delayRule) + '" /></div>' +
+              '</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;">' +
+                '<div><label class="ap-field-label" for="inpRemktUid">ZNS UID (290đ)</label><input id="inpRemktUid" type="number" class="ap-slot-input" value="' + st.uidCount + '" oninput="window.updateRemktPreFlightUi()" /></div>' +
+                '<div><label class="ap-field-label" for="inpRemktPhone">ZNS SĐT (350đ)</label><input id="inpRemktPhone" type="number" class="ap-slot-input" value="' + st.phoneZnsCount + '" oninput="window.updateRemktPreFlightUi()" /></div>' +
+                '<div><label class="ap-field-label" for="inpRemktSms">SMS (680đ)</label><input id="inpRemktSms" type="number" class="ap-slot-input" value="' + st.smsCount + '" oninput="window.updateRemktPreFlightUi()" /></div>' +
+                '<div><label class="ap-field-label" for="inpRemktCap">Trần ngân sách (đ)</label><input id="inpRemktCap" type="number" class="ap-slot-input" value="' + st.budgetCapVnd + '" oninput="window.updateRemktPreFlightUi()" /></div>' +
+              '</div>' +
+              '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                '<span id="remktPreflightCostChip" class="ap-status-chip ' + (overBudget ? 'warn' : 'done') + '">Dự toán trước khi gửi: ' + formatVndShort(preCost) + (overBudget ? ' (VƯỢT TRẦN)' : ' (Hợp lệ)') + '</span>' +
+                '<div style="display:flex;gap:6px;">' +
+                  '<button type="button" class="btn-primary-glow" onclick="window.runRemktDryRunUi()">Chạy Thử &amp; Đo ROI Đầu–Cuối</button>' +
+                  '<button type="button" class="btn-dark-glass" onclick="window.exportModuleHandoffUi(\'REMARKETING_SMS_ZNS\')">Xuất Handoff</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ap-ops-box">' + reportHtml + anaHtml + '</div>' +
+          '</div>';
+      };
+
+      window.updateRemktPreFlightUi = function () {
+        var u = document.getElementById('inpRemktUid');
+        var p = document.getElementById('inpRemktPhone');
+        var s = document.getElementById('inpRemktSms');
+        var c = document.getElementById('inpRemktCap');
+        CLIENT_REMKT_STATE.uidCount = Math.max(0, Number(u ? u.value : 0));
+        CLIENT_REMKT_STATE.phoneZnsCount = Math.max(0, Number(p ? p.value : 0));
+        CLIENT_REMKT_STATE.smsCount = Math.max(0, Number(s ? s.value : 0));
+        CLIENT_REMKT_STATE.budgetCapVnd = Math.max(0, Number(c ? c.value : 0));
+        var preCost = CLIENT_REMKT_STATE.uidCount * 290 + CLIENT_REMKT_STATE.phoneZnsCount * 350 + CLIENT_REMKT_STATE.smsCount * 680;
+        var over = CLIENT_REMKT_STATE.budgetCapVnd > 0 && preCost > CLIENT_REMKT_STATE.budgetCapVnd;
+        var chip = document.getElementById('remktPreflightCostChip');
+        if (chip) {
+          chip.className = 'ap-status-chip ' + (over ? 'warn' : 'done');
+          chip.textContent = 'Dự toán trước khi gửi: ' + formatVndShort(preCost) + (over ? ' (VƯỢT TRẦN)' : ' (Hợp lệ)');
+        }
+      };
+
+      window.runRemktDryRunUi = function () {
+        window.updateRemktPreFlightUi();
+        var nEl = document.getElementById('inpRemktName');
+        var tEl = document.getElementById('inpRemktTrigger');
+        var dEl = document.getElementById('inpRemktDelay');
+        if (nEl) CLIENT_REMKT_STATE.name = nEl.value.trim() || CLIENT_REMKT_STATE.name;
+        if (tEl) CLIENT_REMKT_STATE.triggerRule = tEl.value.trim() || CLIENT_REMKT_STATE.triggerRule;
+        if (dEl) CLIENT_REMKT_STATE.delayRule = dEl.value.trim() || CLIENT_REMKT_STATE.delayRule;
+
+        var preCost = CLIENT_REMKT_STATE.uidCount * 290 + CLIENT_REMKT_STATE.phoneZnsCount * 350 + CLIENT_REMKT_STATE.smsCount * 680;
+        if (CLIENT_REMKT_STATE.budgetCapVnd > 0 && preCost > CLIENT_REMKT_STATE.budgetCapVnd) {
+          showPublishToast('Chặn gửi mù: Chi phí dự toán ' + formatVndShort(preCost) + ' vượt trần ngân sách!', 'error');
+          return;
+        }
+        var sent = CLIENT_REMKT_STATE.uidCount + CLIENT_REMKT_STATE.phoneZnsCount + CLIENT_REMKT_STATE.smsCount;
+        var delivered = Math.max(0, Math.round(sent * 0.94));
+        var clicks = Math.round(delivered * 0.26);
+        var bookings = Math.max(1, Math.round(clicks * 0.35));
+        var rev = bookings * 2400000;
+        var actCost = Math.round(preCost * 0.94);
+        CLIENT_REMKT_STATE.lastReport = {
+          campaignId: CLIENT_REMKT_STATE.campaignId,
+          name: CLIENT_REMKT_STATE.name,
+          sent: sent,
+          delivered: delivered,
+          failed: Math.max(0, sent - delivered),
+          clicks: clicks,
+          bookings: bookings,
+          revenueVnd: rev,
+          actualCostVnd: actCost,
+          costPerBookingVnd: Math.round(actCost / bookings),
+          roas: actCost > 0 ? Number((rev / actCost).toFixed(1)) : 0,
+          netRoiPct: actCost > 0 ? Number((((rev - actCost) / actCost) * 100).toFixed(1)) : 0
+        };
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) { CLIENT_REMKT_STATE.lastReport = res; window.renderMktRemarketingHubUi(); }
+            })
+            .runRemarketingCampaignDryRun(CLIENT_REMKT_STATE, AppStore.state.currentUser);
+        }
+        window.renderMktRemarketingHubUi();
+        showPublishToast('Đã chạy xong chiến dịch & xuất báo cáo ROI đầu–cuối!', 'success');
+      };
+
+      window.analyzeRemktCampaignLlmUi = function () {
+        var r = CLIENT_REMKT_STATE.lastReport;
+        if (!r) { showPublishToast('Hãy chạy chiến dịch trước khi gọi LLM phân tích.', 'warning'); return; }
+        var entry = {
+          analysisId: 'ANA-' + String(Date.now()).slice(-5),
+          summary: 'Đã nạp Context dự án + Log gửi/lỗi + ' + CLIENT_REMKT_STATE.history.length + ' kỳ phân tích trước. Chiến dịch đạt ROAS ' + r.roas + 'x, chi phí/booking ' + formatVndShort(r.costPerBookingVnd) + '.',
+          humanizerUpgradeProposal: 'Chỉnh câu mở đầu tự nhiên theo Humanizer v2.8 ("Dạ anh/chị..., xe mình tới mốc kiểm tra định kỳ rồi ạ"), gửi khung 09:30 hoặc 19:30.',
+          technicalLimitations: [
+            { ownerDept: 'DEPT_MKT', title: 'Bổ sung thu Zalo UID trên Mini App để giảm đơn giá từ 350đ xuống 290đ/tin', priority: 'HIGH' },
+            { ownerDept: 'SETTINGS', title: 'Nối Webhook trạng thái DELIVERED/FAILED từ nhà cung cấp ZNS về Unified Gateway', priority: 'MEDIUM' }
+          ]
+        };
+        CLIENT_REMKT_STATE.lastAnalysis = entry;
+        CLIENT_REMKT_STATE.history.unshift(entry);
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run.analyzeCampaignWithLlm(r, 'ON_DEMAND', AppStore.state.currentUser);
+        }
+        window.renderMktRemarketingHubUi();
+        showPublishToast('LLM đã phân tích xong chiến dịch & lưu lịch sử!', 'success');
+      };
+
+      window.approveRemktUpgradeUi = function (approve) {
+        showPublishToast(approve ? 'Đã duyệt nâng cấp luồng Automation theo đề xuất LLM!' : 'Đã giữ nguyên phiên bản luồng hiện tại (Rollback an toàn).', 'success');
+      };
+
+      // =========================================================================
+      // 18. MASCOT EQ 360°, HỘP THƯ GÓP Ý SOP-DH-002 & 7 TRỤ CỘT PHẦN HỒN QOL (PHA 4)
+      // =========================================================================
+      var CLIENT_PROFILE_360 = {
+        interactionCount: 0,
+        preferredTone: 'WARM_EQ',
+        emotionalSignals: 'Cân bằng',
+        lastTopics: []
+      };
+      var CLIENT_FEEDBACK_STORE = [
+        { id: 'FB-DEMO-01', category: 'SOP_WORKSHOP', ownerDept: 'DEPT_TECH', sla: '3 ngày', priority: 'P2', authorDisplay: 'Ẩn danh (Bảo vệ tâm lý)', content: 'Đề xuất dán thẻ thao tác 1 trang chống nước ngay tại khoang thi công để KTV mới tra nhanh.', dupWarning: '', createdAt: '18/12/2026' }
+      ];
+      var CLIENT_QOL_STATE = {
+        calmUxEnabled: true,
+        shiftCheckedIn: false,
+        energyScore: 4,
+        kudosList: [
+          { from: 'Ngọc Tú', to: 'Hoàng Long', message: 'Cảm ơn Long đã hỗ trợ tiếp nhận khách rất chu đáo ca sáng!', at: '10:15' }
+        ],
+        pulses: []
+      };
+
+      window.updateClientProfile360 = function (txt) {
+        CLIENT_PROFILE_360.interactionCount++;
+        var l = String(txt || '').toLowerCase();
+        if (/số liệu|kpi|tổng|nhanh/.test(l)) CLIENT_PROFILE_360.preferredTone = 'CONCISE_DATA';
+        else if (/mệt|áp lực|quá tải|buồn|kẹt/.test(l)) {
+          CLIENT_PROFILE_360.preferredTone = 'EMPATHETIC_SUPPORT';
+          CLIENT_PROFILE_360.emotionalSignals = 'Cần san tải & động viên';
+        }
+        CLIENT_PROFILE_360.lastTopics.unshift(String(txt || '').slice(0, 50));
+        CLIENT_PROFILE_360.lastTopics = CLIENT_PROFILE_360.lastTopics.slice(0, 5);
+      };
+
+      window.toggleStaffMascotVisibility = function (show) {
+        var wrap = document.getElementById('apStaffChatWidget');
+        var btnRes = document.getElementById('btnRestoreMascotTopbar');
+        if (wrap) wrap.style.display = show ? '' : 'none';
+        if (btnRes) btnRes.style.display = show ? 'none' : 'inline-flex';
+        try { localStorage.setItem('smeMascotHiddenV1', show ? '0' : '1'); } catch (e) {}
+      };
+
+      window.switchStaffMascotTab = function (tabKey) {
+        var chatPane = document.getElementById('staffMascotChatPane');
+        var fbPane = document.getElementById('staffMascotFeedbackPane');
+        var btnC = document.getElementById('btnMascotTabChat');
+        var btnF = document.getElementById('btnMascotTabFeedback');
+        var isFb = (tabKey === 'feedback');
+        if (chatPane) chatPane.style.display = isFb ? 'none' : '';
+        if (fbPane) fbPane.style.display = isFb ? '' : 'none';
+        if (btnC) btnC.style.fontWeight = isFb ? '400' : '700';
+        if (btnF) btnF.style.fontWeight = isFb ? '700' : '400';
+      };
+
+      window.submitCompanyFeedbackUi = function () {
+        var txtEl = document.getElementById('txtMascotFeedbackBody');
+        var anonEl = document.getElementById('chkMascotFeedbackAnon');
+        var box = document.getElementById('mascotFeedbackStatusBox');
+        var content = (txtEl ? txtEl.value : '').trim();
+        if (!content) { showPublishToast('Vui lòng nhập nội dung góp ý hoặc đề xuất.', 'warning'); return; }
+        var anon = !!(anonEl && anonEl.checked);
+        var lower = content.toLowerCase();
+        var cat = 'APP_BUG_IMPROVE';
+        var owner = 'SETTINGS';
+        var sla = '24 giờ';
+        var prio = 'P2';
+        if (/tiền|thất thoát|an toàn|pccc|cháy|s1|khẩn/.test(lower)) { cat = 'URGENT_MONEY_SAFETY'; owner = 'DEPT_CEO'; sla = '<= 2 giờ'; prio = 'P0'; }
+        else if (/mệt|quá tải|lương|văn hóa|môi trường|qol|hạnh phúc/.test(lower)) { cat = 'HR_QOL_CULTURE'; owner = 'DEPT_HR'; sla = '48 giờ'; prio = 'P1'; }
+        else if (/sop|quy trình|khoang|xưởng|thao tác/.test(lower)) { cat = 'SOP_WORKSHOP'; owner = 'DEPT_TECH'; sla = '3 ngày'; prio = 'P2'; }
+        else if (/tính năng mới|backlog|thêm module|đề xuất/.test(lower)) { cat = 'FEATURE_BACKLOG'; owner = 'DEPT_CEO'; sla = '7 ngày'; prio = 'P2'; }
+
+        var ownerLbl = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(owner) : owner;
+        var item = {
+          id: 'FB-' + String(Date.now()).slice(-5),
+          category: cat,
+          ownerDept: owner,
+          sla: sla,
+          priority: prio,
+          authorDisplay: anon ? 'Ẩn danh (Bảo vệ tâm lý)' : ((AppStore.state.currentUser && AppStore.state.currentUser.fullName) || 'Nhân sự'),
+          content: content,
+          createdAt: new Date().toLocaleDateString('vi-VN')
+        };
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () {
+              showPublishToast('Chưa lưu được góp ý lúc này, anh/chị vui lòng kiểm tra mạng và thử lại nhé.', 'error');
+            })
+            .withSuccessHandler(function (res) {
+              if (!res || !res.ok) {
+                showPublishToast((res && res.message) || 'Chưa lưu được góp ý, vui lòng kiểm tra lại nội dung.', 'error');
+                return;
+              }
+              CLIENT_FEEDBACK_STORE.unshift(res.item || item);
+              if (txtEl) txtEl.value = '';
+              if (box) {
+                box.textContent = res.message || ('Đã chuyển góp ý theo SOP-DH-002 tới ' + ownerLbl + ' (SLA ' + sla + ').');
+                box.classList.add('active');
+              }
+              window.renderCeoFeedbackDigestUi();
+              showPublishToast('Đã gửi vào Hộp thư Góp ý & Backlog!', 'success');
+            })
+            .submitCompanyFeedbackBacklog({ content: content, anonymous: anon }, AppStore.state.currentUser);
+          return;
+        }
+        CLIENT_FEEDBACK_STORE.unshift(item);
+        if (txtEl) txtEl.value = '';
+        if (box) {
+          box.textContent = '[Mô phỏng] Đã chuyển góp ý theo SOP-DH-002 tới ' + ownerLbl + ' (SLA ' + sla + ').';
+          box.classList.add('active');
+        }
+        window.renderCeoFeedbackDigestUi();
+        showPublishToast('Đã ghi nhận bản mô phỏng vào Hộp thư Góp ý & Backlog!', 'success');
+      };
+
+      window.renderCeoFeedbackDigestUi = function () {
+        var mount = document.getElementById('apCeoFeedbackDigestMount');
+        if (!mount) return;
+        var rows = CLIENT_FEEDBACK_STORE.slice(0, 10).map(function (it) {
+          var ownerLbl = (typeof formatAuditTargetDept === 'function') ? formatAuditTargetDept(it.ownerDept) : it.ownerDept;
+          return '<tr>' +
+            '<td class="ap-mono-cell"><strong>' + escapeHtml(it.id) + '</strong><div style="font-size:11px;">' + escapeHtml(it.priority) + ' &bull; SLA ' + escapeHtml(it.sla) + '</div></td>' +
+            '<td>' + escapeHtml(it.authorDisplay) + '</td>' +
+            '<td>' + escapeHtml(it.content) + '</td>' +
+            '<td><span class="ap-status-chip done">' + escapeHtml(ownerLbl) + '</span></td>' +
+          '</tr>';
+        }).join('');
+        mount.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">' +
+            '<span style="font-size:12.5px;color:var(--ap-text-heading);">Thư ký BGĐ đang theo dõi <strong>' + CLIENT_FEEDBACK_STORE.length + '</strong> góp ý/backlog theo SOP-DH-002.</span>' +
+            '<button type="button" class="btn-dark-glass" onclick="window.runCeoWeeklyDigestNowUi()">Tổng Hợp Bản Tin Tuần Ngay</button>' +
+          '</div>' +
+          '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Mã &amp; SLA</th><th>Người gửi</th><th>Nội dung góp ý / Backlog</th><th>Đầu mối phụ trách</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+      };
+
+      window.runCeoWeeklyDigestNowUi = function () {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withSuccessHandler(function (res) { showPublishToast((res && res.executiveSummary) || 'Đã tổng hợp xong bản tin tuần!', 'success'); })
+            .runWeeklyCeoSecretaryDigest(AppStore.state.currentUser);
+        } else {
+          showPublishToast('Thư ký BGĐ đã tổng hợp ' + CLIENT_FEEDBACK_STORE.length + ' góp ý tuần này & đẩy việc đúng phòng ban.', 'success');
+        }
+      };
+
+      window.renderHrQolSoulDashboardUi = function () {
+        var mount = document.getElementById('apHrQolDashboardMount');
+        if (!mount) return;
+        var st = CLIENT_QOL_STATE;
+        var n = (CLIENT_QOL_STATE.serverSampleCount !== undefined) ? CLIENT_QOL_STATE.serverSampleCount : st.pulses.length;
+        var qolHtml = n < 3
+          ? '<span class="ap-status-chip progress">Đang gom ' + n + '/3 người phản hồi ẩn danh khác nhau trước khi hiển thị điểm nhóm</span>'
+          : '<span class="ap-status-chip done">Chỉ số Hạnh phúc &amp; QoL Nhóm: ' + (CLIENT_QOL_STATE.serverQolIndex !== undefined ? CLIENT_QOL_STATE.serverQolIndex : Math.round(st.pulses.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, st.pulses.length))) + '/100 (' + n + ' thành viên ẩn danh)</span>';
+
+        var kudosHtml = st.kudosList.slice(0, 4).map(function (k) {
+          return '<div class="ap-silent-item" style="margin-bottom:6px;"><span><strong>' + escapeHtml(k.from) + '</strong> &rarr; <strong>' + escapeHtml(k.to) + '</strong>: ' + escapeHtml(k.message) + '</span><span style="font-size:11px;color:var(--ap-text-muted);">' + escapeHtml(k.at) + '</span></div>';
+        }).join('');
+
+        mount.innerHTML =
+          '<div class="ap-ops-review-grid">' +
+            '<div class="ap-ops-box">' +
+              '<strong style="font-size:12.5px;color:var(--ap-text-heading);">1. Nhịp Sinh Học Ca (15s Chào Ca &bull; 10s Đóng Ca) &amp; Calm UX</strong>' +
+              '<ul class="ap-cp-spec-list" style="margin:8px 0;">' +
+                '<li>Hoàn thành đúng SLA các việc ưu tiên ca hôm nay</li>' +
+                '<li>Giữ chuẩn kiểm tra chất lượng &amp; mở nhanh Thẻ thao tác WI 1 trang</li>' +
+                '<li>Lộ trình thăng bậc &amp; thu nhập tạm tính sẽ đồng bộ tự động từ dữ liệu chốt sổ kỳ hiện tại</li>' +
+              '</ul>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
+                '<button type="button" class="btn-primary-glow" onclick="window.submitShiftRhythmUi(\'OPEN\')">Chào Ca 15s</button>' +
+                '<button type="button" class="btn-dark-glass" onclick="window.submitShiftRhythmUi(\'CLOSE\')">Đóng Ca 10s</button>' +
+                '<button type="button" class="ap-page-btn" onclick="window.toggleCalmUxUi()">' + (st.calmUxEnabled ? 'Calm UX: Đang bật (11h30 &amp; 16h30)' : 'Calm UX: Đang tắt') + '</button>' +
+                '<button type="button" class="ap-page-btn" onclick="window.openWiQuickCardUi()">Mở Thẻ WI 1 Trang</button>' +
+                '<button type="button" class="ap-page-btn" onclick="window.submitCompanyUrgentHelpUi()">Cần Hỗ Trợ Gấp</button>' +
+              '</div>' +
+              '<strong style="font-size:12.5px;color:var(--ap-text-heading);">2. Cảm Ơn Đồng Đội (Peer Kudos) &amp; Khen Ngợi Từ Khách</strong>' +
+              '<div style="display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;">' +
+                '<input id="inpKudosTo" class="ap-toolbar-input" style="max-width:140px;" placeholder="Tên đồng nghiệp..." />' +
+                '<input id="inpKudosMsg" class="ap-toolbar-input" style="flex:1;" placeholder="Lời cảm ơn đồng đội..." />' +
+                '<button type="button" class="btn-dark-glass" onclick="window.sendPeerKudosUi()">Gửi Cảm Ơn</button>' +
+              '</div>' +
+              '<div>' + kudosHtml + '</div>' +
+            '</div>' +
+            '<div class="ap-ops-box">' +
+              '<strong style="font-size:12.5px;color:var(--ap-text-heading);">3. Khảo Sát Vi Mô 10 Giây &amp; Đo Lường Chỉ Số Hạnh Phúc QoL</strong>' +
+              '<div style="margin:8px 0;">' + qolHtml + '</div>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+                '<div><label class="ap-field-label" for="selQolBalance">Cân bằng tải việc (1-5)</label><select id="selQolBalance" class="ap-slot-input"><option value="5">5 - Rất ổn</option><option value="4" selected>4 - Tốt</option><option value="3">3 - Hơi căng</option><option value="2">2 - Quá tải</option><option value="1">1 - Kiệt sức</option></select></div>' +
+                '<div><label class="ap-field-label" for="selQolTools">Công cụ &amp; SOP hỗ trợ (1-5)</label><select id="selQolTools" class="ap-slot-input"><option value="5">5 - Rất mượt</option><option value="4" selected>4 - Tốt</option><option value="3">3 - Bình thường</option><option value="2">2 - Còn rườm rà</option><option value="1">1 - Khó dùng</option></select></div>' +
+              '</div>' +
+              '<button type="button" class="btn-primary-glow" onclick="window.submitWeeklyQolPulseUi()">Gửi Nhịp Cảm Xúc Tuần (Ẩn Danh)</button>' +
+              '<div class="ap-silent-item" style="margin-top:10px;"><span><strong>Cộng hưởng Khách 5 sao:</strong> Hiển thị tự động lời khen đã xác thực khi kết nối luồng khảo sát sau dịch vụ.</span></div>' +
+            '</div>' +
+          '</div>';
+      };
+
+      window.submitShiftRhythmUi = function (mode) {
+        showPublishToast(mode === 'OPEN' ? 'Chúc bạn ca làm việc bình an & hiệu quả! Đã khóa 3 việc ưu tiên hôm nay.' : 'Đã đóng ca trong 10 giây và ghi nhận thành quả hôm nay của bạn!', 'success');
+      };
+      window.toggleCalmUxUi = function () {
+        CLIENT_QOL_STATE.calmUxEnabled = !CLIENT_QOL_STATE.calmUxEnabled;
+        window.renderHrQolSoulDashboardUi();
+        showPublishToast(CLIENT_QOL_STATE.calmUxEnabled ? 'Đã bật Calm UX: Gom thông báo không khẩn vào 11h30 & 16h30.' : 'Đã tắt chế độ gom thông báo Calm UX.', 'info');
+      };
+      window.openWiQuickCardUi = function () {
+        showPublishToast('Thẻ thao tác WI 1 trang: 1. Tiếp nhận & kiểm tra -> 2. Chuẩn bị -> 3. Thực thi chuẩn định mức -> 4. Kiểm định QC & bàn giao.', 'info');
+      };
+      window.submitCompanyUrgentHelpUi = function () {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () {
+              showPublishToast('Không gửi được tín hiệu lúc này, anh/chị hãy gọi trực tiếp Quản lý ca trực nhé.', 'error');
+            })
+            .withSuccessHandler(function (res) {
+              showPublishToast((res && res.message) || 'Đã gửi tín hiệu Cần Hỗ Trợ Gấp tới Quản lý ca trực!', (res && res.ok) ? 'warning' : 'error');
+            })
+            .submitUrgentHelpSignal('Nhân sự bấm nút Cần Hỗ Trợ Gấp trên giao diện ca làm việc.', AppStore.state.currentUser);
+          return;
+        }
+        showPublishToast('[Mô phỏng] Đã phát tín hiệu Cần Hỗ Trợ Gấp tới Quản lý ca trực & Ban Giám đốc!', 'warning');
+      };
+      window.sendPeerKudosUi = function () {
+        var tEl = document.getElementById('inpKudosTo');
+        var mEl = document.getElementById('inpKudosMsg');
+        var to = (tEl ? tEl.value : '').trim();
+        var msg = (mEl ? mEl.value : '').trim();
+        if (!to || !msg) { showPublishToast('Nhập tên đồng nghiệp và lời cảm ơn.', 'warning'); return; }
+        var from = (AppStore.state.currentUser && AppStore.state.currentUser.fullName) || 'Đồng đội';
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { showPublishToast('Chưa gửi được lời cảm ơn lúc này, thử lại sau nhé.', 'error'); })
+            .withSuccessHandler(function (res) {
+              if (!res || !res.ok) { showPublishToast((res && res.message) || 'Chưa lưu được lời cảm ơn.', 'error'); return; }
+              CLIENT_QOL_STATE.kudosList.unshift(res.kudos || { from: from, to: to, message: msg, at: new Date().toLocaleTimeString('vi-VN').slice(0, 5) });
+              if (tEl) tEl.value = '';
+              if (mEl) mEl.value = '';
+              window.renderHrQolSoulDashboardUi();
+              showPublishToast(res.message || ('Đã gửi lời cảm ơn tới ' + to + '!'), 'success');
+            })
+            .sendPeerKudos(to, msg, AppStore.state.currentUser);
+          return;
+        }
+        CLIENT_QOL_STATE.kudosList.unshift({ from: from, to: to, message: msg, at: new Date().toLocaleTimeString('vi-VN').slice(0, 5) });
+        if (tEl) tEl.value = '';
+        if (mEl) mEl.value = '';
+        window.renderHrQolSoulDashboardUi();
+        showPublishToast('[Mô phỏng] Đã gửi lời cảm ơn tới ' + to + '!', 'success');
+      };
+      window.submitWeeklyQolPulseUi = function () {
+        var bEl = document.getElementById('selQolBalance');
+        var tEl = document.getElementById('selQolTools');
+        var b = Number(bEl ? bEl.value : 4);
+        var t = Number(tEl ? tEl.value : 4);
+        var score = Math.round(((b + t + 4 + 4) / 4) * 20);
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { showPublishToast('Chưa lưu được phản hồi tuần này, anh/chị thử lại sau nhé.', 'error'); })
+            .withSuccessHandler(function (res) {
+              if (res && res.ok) {
+                google.script.run
+                  .withSuccessHandler(function (dash) {
+                    if (dash && dash.ok) {
+                      CLIENT_QOL_STATE.serverSampleCount = dash.sampleCount;
+                      if (!dash.privacyLocked) CLIENT_QOL_STATE.serverQolIndex = dash.qolIndex;
+                    }
+                    window.renderHrQolSoulDashboardUi();
+                  })
+                  .getCompanyQolDashboard(AppStore.state.currentUser);
+                showPublishToast(res.message || 'Đã ghi nhận nhịp cảm xúc tuần (ẩn danh 100%).', 'success');
+              } else {
+                showPublishToast((res && res.message) || 'Chưa ghi nhận được phản hồi.', 'error');
+              }
+            })
+            .submitWeeklyQolPulse({ balance: b, tools: t, fairness: 4, recognition: 4 }, AppStore.state.currentUser);
+          return;
+        }
+        CLIENT_QOL_STATE.pulses.unshift(score);
+        window.renderHrQolSoulDashboardUi();
+        showPublishToast('[Mô phỏng] Đã ghi nhận nhịp cảm xúc ẩn danh (Tổng mẫu: ' + CLIENT_QOL_STATE.pulses.length + ').', 'success');
+      };
+
+      // =========================================================================
+      // 19. MA TRẬN KẾT NỐI API/MCP 3 ĐỈNH 5 CẤP (AP <-> JAVIS <-> TDCM) (PHA 5)
+      // =========================================================================
+      var CLIENT_MCP_3WAY_MATRIX = {
+        peers: { JAVIS_OS: true, TDCM_APP: true },
+        permissions: { READ: true, WRITE: true, APPROVAL: false },
+        levels: {
+          ALL: { enabled: false, label: 'Toàn bộ hệ thống (Đồng bộ đầy đủ)' },
+          DEPARTMENT: { enabled: true, items: ['DEPT_MKT', 'DEPT_SALE', 'DEPT_CEO'], label: 'Theo Phòng ban (Truyền thông, Tư vấn, BGĐ)' },
+          USER: { enabled: true, items: ['DUC', 'LOC'], label: 'Theo User phụ trách (DUC, LOC)' },
+          REPORT: { enabled: true, items: ['ROI_REMKT', 'WEEKLY_CEO_DIGEST', 'KPI_WATERFALL'], label: 'Theo Báo cáo (ROI, Thư ký BGĐ, KPI)' },
+          METRIC: { enabled: true, items: ['REVENUE_DAY', 'ROAS', 'LEADS_COUNT', 'QOL_GROUP_INDEX'], label: 'Theo Số liệu chi tiết' }
+        }
+      };
+      window.CLIENT_MCP_3WAY_MATRIX = CLIENT_MCP_3WAY_MATRIX;
+
+      window.setMcp3WayFlagUi = function (groupKey, itemKey, val) {
+        if (!window.CLIENT_MCP_3WAY_MATRIX) return;
+        if (groupKey === 'level' && window.CLIENT_MCP_3WAY_MATRIX.levels[itemKey]) {
+          window.CLIENT_MCP_3WAY_MATRIX.levels[itemKey].enabled = !!val;
+        } else if (window.CLIENT_MCP_3WAY_MATRIX[groupKey]) {
+          window.CLIENT_MCP_3WAY_MATRIX[groupKey][itemKey] = !!val;
+        }
+      };
+
+      window.renderMcp3WayMatrixUi = function () {
+        var mount = document.getElementById('settingsMcp3WayMatrixMount');
+        if (!mount) return;
+        var m = window.CLIENT_MCP_3WAY_MATRIX || CLIENT_MCP_3WAY_MATRIX;
+        var lvlKeys = ['ALL', 'DEPARTMENT', 'USER', 'REPORT', 'METRIC'];
+        var rowsHtml = lvlKeys.map(function (lk) {
+          var obj = m.levels[lk] || { enabled: false, items: [], label: lk };
+          var itemsStr = Array.isArray(obj.items) ? obj.items.join(', ') : 'Tất cả';
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(obj.label || lk) + '</strong></td>' +
+            '<td><label style="display:flex;align-items:center;gap:6px;"><input type="checkbox"' + (obj.enabled ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'level\', \'' + lk + '\', this.checked)" /> ' + (obj.enabled ? 'Đang bật' : 'Đang tắt') + '</label></td>' +
+            '<td><input class="ap-slot-input" value="' + escapeHtml(itemsStr) + '" ' + (lk === 'ALL' ? 'disabled ' : '') + 'onchange="window.updateMcp3WayItemsUi(\'' + lk + '\', this.value)" /></td>' +
+          '</tr>';
+        }).join('');
+
+        mount.innerHTML =
+          '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;">' +
+            '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox"' + (m.peers.JAVIS_OS ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'peers\', \'JAVIS_OS\', this.checked)" /> Nối Javis OS</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox"' + (m.peers.TDCM_APP ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'peers\', \'TDCM_APP\', this.checked)" /> Nối App TDCM</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox"' + (m.permissions.READ ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'permissions\', \'READ\', this.checked)" /> Quyền Đọc</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox"' + (m.permissions.WRITE ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'permissions\', \'WRITE\', this.checked)" /> Quyền Ghi</label>' +
+            '<label style="display:flex;align-items:center;gap:5px;"><input type="checkbox"' + (m.permissions.APPROVAL ? ' checked' : '') + ' onchange="window.setMcp3WayFlagUi(\'permissions\', \'APPROVAL\', this.checked)" /> Quyền Duyệt</label>' +
+          '</div>' +
+          '<div class="ap-table-wrap"><table class="ap-matrix-table"><thead><tr><th>Cấp độ kết nối</th><th>Trạng thái</th><th>Phạm vi chi tiết (cách nhau dấu phẩy)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+          '<div id="mcp3WayTestFeedback" class="ap-inline-success" style="margin-top:8px;"></div>';
+      };
+
+      window.updateMcp3WayItemsUi = function (lk, rawVal) {
+        var m = window.CLIENT_MCP_3WAY_MATRIX || CLIENT_MCP_3WAY_MATRIX;
+        if (!m.levels[lk]) return;
+        m.levels[lk].items = String(rawVal || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      };
+
+      window.saveMcp3WayMatrixUi = function () {
+        var m = window.CLIENT_MCP_3WAY_MATRIX || CLIENT_MCP_3WAY_MATRIX;
+        try { localStorage.setItem('smeMcp3WayMatrixV1', JSON.stringify(m)); } catch (e) {}
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { showPublishToast('Chưa lưu được ma trận kết nối lúc này, anh/chị thử lại sau nhé.', 'error'); })
+            .withSuccessHandler(function (res) { showPublishToast((res && res.message) || 'Đã lưu ma trận 5 cấp!', (res && res.ok) ? 'success' : 'error'); })
+            .saveMcp3WayScopeMatrix(m, AppStore.state.currentUser);
+        } else {
+          showPublishToast('Đã lưu ma trận kết nối 3 đỉnh 5 cấp!', 'success');
+        }
+      };
+
+      window.testMcp3WayBridgeUi = function () {
+        var m = window.CLIENT_MCP_3WAY_MATRIX || CLIENT_MCP_3WAY_MATRIX;
+        var fb = document.getElementById('mcp3WayTestFeedback');
+        var enabledLvls = Object.keys(m.levels).filter(function (k) { return m.levels[k].enabled; });
+        var msg = 'Cấu hình hiện tại: Trợ lý Javis ' + (m.peers.JAVIS_OS ? 'Đang bật' : 'Đang tắt') + ' · App TDCM ' + (m.peers.TDCM_APP ? 'Đang bật' : 'Đang tắt') + ' · Cấp mở: ' + (enabledLvls.join(', ') || 'Không có');
+        if (fb) { fb.textContent = msg; fb.classList.add('active'); }
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { if (fb) { fb.textContent = 'Chưa kiểm tra được cầu nối lúc này, vui lòng thử lại sau.'; fb.classList.add('active'); } })
+            .withSuccessHandler(function (res) { if (res && res.data && fb) { fb.textContent = res.data.summary; fb.classList.add('active'); } })
+            .executeMcp3WayBridgeCall({ targetApp: 'TDCM_APP', scopeLevel: 'REPORT', scopeKey: 'ROI_REMKT', actionType: 'READ' }, AppStore.state.currentUser);
+        }
+      };
+
+      /* =========================================================================
+         20. VẬN HÀNH CSKH ĐA KÊNH 8S + BÀI HỌC + HILL-CLIMBING + SELF-AUDIT (PHA 6)
+         ========================================================================= */
+      var CLIENT_CSKH_LANE_E_STATE = {
+        lessons: [
+          { id: 'LS-01', author: 'Anh Đức (BGĐ)', channel: 'Zalo OA', note: 'Báo rõ khoảng giá trước rồi mới xin giờ ghé để khách đỡ ngại hỏi nhiều lần.' }
+        ],
+        candidates: [
+          { id: 'HC-CAND-01', baseScore: 84, candidateScore: 87.5, delta: 3.5, summary: 'Rút gọn câu chào Zalo xuống tối đa 2 dòng tự nhiên', status: 'PENDING_PO_APPROVAL' }
+        ],
+        tickets: []
+      };
+
+      window.renderCskhLaneEOpsUi = function () {
+        var box = document.getElementById('cskhLaneEOpsMount');
+        if (!box) return;
+        var s = CLIENT_CSKH_LANE_E_STATE;
+        var html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">';
+        html += '<div class="ap-ops-box">';
+        html += '<div style="font-weight:700;margin-bottom:6px;">Nạp Bài Học Thực Chiến Cho Trợ Lý CSKH</div>';
+        html += '<input type="text" id="txtCskhLessonInput" class="ap-slot-input" placeholder="Nhập kinh nghiệm trả lời khách từ BGĐ hoặc Tư vấn viên..." />';
+        html += '<div style="margin-top:8px;display:flex;justify-content:flex-end;"><button type="button" class="btn-primary-glow" onclick="window.submitCskhLessonUi()">Nạp Bài Học</button></div>';
+        html += '<ul style="margin:8px 0 0 16px;font-size:12px;color:var(--ap-text-secondary);">';
+        for (var i = 0; i < Math.min(s.lessons.length, 4); i++) {
+          html += '<li><strong>' + escapeHtml(s.lessons[i].author || 'Nhân sự') + ':</strong> ' + escapeHtml(s.lessons[i].note || '') + '</li>';
+        }
+        html += '</ul></div>';
+
+        html += '<div class="ap-ops-box">';
+        html += '<div style="font-weight:700;margin-bottom:6px;">Cải Tiến Kịch Bản Ca Đêm (Ngưỡng &ge; +2 Điểm)</div>';
+        for (var j = 0; j < s.candidates.length; j++) {
+          var c = s.candidates[j];
+          var safeCid = escapeHtml(String(c.id || '').replace(/[^a-zA-Z0-9_\-]/g, ''));
+          html += '<div style="padding:8px;border:1px solid var(--ap-border);border-radius:8px;margin-bottom:8px;font-size:12px;">';
+          html += '<div><strong>' + escapeHtml(c.summary) + '</strong> (+' + escapeHtml(String(c.delta || 0)) + ' điểm)</div>';
+          html += '<div style="color:var(--ap-text-muted);margin:4px 0;">Trạng thái: ' + (c.status === 'APPROVED_APPLIED' ? 'Đã duyệt áp dụng' : (c.status === 'REJECTED' ? 'Đã từ chối' : 'Chờ Ban Giám đốc duyệt')) + '</div>';
+          if (c.status === 'PENDING_PO_APPROVAL') {
+            html += '<div style="display:flex;gap:6px;margin-top:6px;">' +
+              '<button type="button" class="btn-primary-glow" style="padding:4px 10px;font-size:11px;" onclick="window.reviewHillClimbingUi(\'' + safeCid + '\', \'APPROVE\')">Duyệt Áp Dụng</button>' +
+              '<button type="button" class="btn-dark-glass" style="padding:4px 10px;font-size:11px;" onclick="window.reviewHillClimbingUi(\'' + safeCid + '\', \'REJECT\')">Giữ Bản Cũ</button>' +
+            '</div>';
+          }
+          html += '</div>';
+        }
+        html += '</div></div>';
+        html += '<div id="cskhSelfAuditMount" style="margin-top:10px;font-size:12px;"></div>';
+        box.innerHTML = html;
+      };
+
+      window.submitCskhLessonUi = function () {
+        var inp = document.getElementById('txtCskhLessonInput');
+        var note = inp ? inp.value.trim() : '';
+        if (!note) {
+          showPublishToast('Anh/chị vui lòng nhập nội dung bài học trước khi lưu nhé.', 'error');
+          return;
+        }
+        var localObj = {
+          id: 'LS-' + Date.now(),
+          author: (AppStore.state.currentUser && AppStore.state.currentUser.fullName) || 'Quản lý',
+          channel: 'Đa kênh',
+          note: note
+        };
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { showPublishToast('Chưa nạp được bài học lúc này, anh/chị thử lại sau nhé.', 'error'); })
+            .withSuccessHandler(function (res) {
+              if (!res || !res.ok) { showPublishToast((res && res.message) || 'Chưa nạp được bài học.', 'error'); return; }
+              CLIENT_CSKH_LANE_E_STATE.lessons.unshift(res.entry || localObj);
+              if (inp) inp.value = '';
+              window.renderCskhLaneEOpsUi();
+              showPublishToast(res.message || 'Đã nạp bài học CSKH mới thành công.', 'success');
+            })
+            .recordCskhLessonFromStaff({ note: note }, AppStore.state.currentUser);
+          return;
+        }
+        CLIENT_CSKH_LANE_E_STATE.lessons.unshift(localObj);
+        if (inp) inp.value = '';
+        window.renderCskhLaneEOpsUi();
+        showPublishToast('[Mô phỏng] Đã nạp bài học CSKH mới thành công.', 'success');
+      };
+
+      window.reviewHillClimbingUi = function (candId, decision) {
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () { showPublishToast('Chưa cập nhật được quyết định duyệt lúc này.', 'error'); })
+            .withSuccessHandler(function (res) {
+              if (!res || !res.ok) { showPublishToast((res && res.message) || 'Chưa cập nhật được trạng thái duyệt.', 'error'); return; }
+              var list = CLIENT_CSKH_LANE_E_STATE.candidates;
+              for (var i = 0; i < list.length; i++) {
+                if (list[i].id === candId) list[i].status = decision === 'REJECT' ? 'REJECTED' : 'APPROVED_APPLIED';
+              }
+              window.renderCskhLaneEOpsUi();
+              showPublishToast(res.message || 'Đã cập nhật quyết định duyệt.', 'success');
+            })
+            .approveHillClimbingCandidate(candId, decision, AppStore.state.currentUser);
+          return;
+        }
+        var list = CLIENT_CSKH_LANE_E_STATE.candidates;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === candId) {
+            list[i].status = decision === 'REJECT' ? 'REJECTED' : 'APPROVED_APPLIED';
+          }
+        }
+        window.renderCskhLaneEOpsUi();
+        showPublishToast(decision === 'REJECT' ? 'Đã giữ nguyên kịch bản cũ.' : 'Đã duyệt áp dụng bản nâng cấp kịch bản.', 'success');
+      };
+
+      window.triggerSelfAuditUi = function () {
+        var box = document.getElementById('cskhSelfAuditMount');
+        var msg = 'Đã tạo phiếu yêu cầu Phòng Kỹ thuật & Cấu hình kiểm tra nhật ký nhịp trực 8 giây và hạn mức trợ lý trên máy trạm theo chu kỳ hiện tại.';
+        if (typeof google !== 'undefined' && google.script && google.script.run && AppStore.state.currentUser.sessionToken) {
+          google.script.run
+            .withFailureHandler(function () {
+              if (box) { box.innerHTML = '<div class="ap-inline-success active">Chưa gửi được phiếu kiểm điểm kỹ thuật lúc này, vui lòng thử lại sau.</div>'; }
+            })
+            .withSuccessHandler(function (res) {
+              if (box) { box.innerHTML = '<div class="ap-inline-success active">' + escapeHtml((res && res.message) || msg) + '</div>'; }
+            })
+            .submitSelfAuditTechTicket({ issue: msg, severity: 'LOW' }, AppStore.state.currentUser);
+          return;
+        }
+        if (box) {
+          box.innerHTML = '<div class="ap-inline-success active">[Mô phỏng] ' + escapeHtml(msg) + '</div>';
         }
       };
 
